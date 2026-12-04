@@ -56,13 +56,35 @@ button{background:var(--surface);border:1px solid var(--grid);color:var(--ink);b
 .pop{background:var(--surface);border:1px solid var(--grid);border-radius:0.875rem;box-shadow:0 0.75rem 2.5rem rgba(0,0,0,.18);max-width:28.75rem;width:100%;padding:1.25rem 1.375rem;border-top:0.25rem solid var(--c1)}
 .pop h3{margin:0;font-size:1rem}.pop p{margin:2px 0 0.625rem;color:var(--ink2);font-size:0.7812rem}.pop ul{margin:0 0 0.875rem;padding-left:1.125rem;font-size:0.8125rem;max-height:45vh;overflow:auto}.pop li{margin:0.25rem 0}
 .pop button{background:var(--c1);color:#fff;border:0;border-radius:0.5rem;padding:0.4375rem 1rem;cursor:pointer;font:inherit;font-size:0.8125rem}
+.hd{flex:1;min-width:0}
+.pdfbtn{display:inline-flex;align-items:center;gap:.45rem;flex:none;background:#2563eb;color:#fff;border:0;border-radius:.6rem;padding:.55rem 1rem;font:inherit;font-size:.9rem;font-weight:600;cursor:pointer}
+.pdfbtn:hover{background:#1d4ed8}
+@media (max-width:640px){.pdfbtn{padding:.5rem .7rem;font-size:.8rem}}
+@media print{
+@page{size:A4;margin:10mm}
+html{font-size:11px!important}
+:root{color-scheme:light;--bg:#fff;--surface:#fff;--ink:#1f2937;--ink2:#6b7280;--grid:#e5e7eb;--track:#eceff4;--head:#eef3fb;--headink:#1e3a5f;--c1:#5b9bf0;--c2:#f59a68;--c3:#4fc9ad;--c4:#f4c24d;--c5:#f0a0c2;--c6:#9b88ee;--good:#4cbf65;--warn:#e9a526;--crit:#ec7172;--idle:#aab2c0;--goodink:#2f9a49;--warnink:#b7791f;--critink:#d24d4e}
+.logo{color:#2563eb!important}
+*{-webkit-print-color-adjust:exact;print-color-adjust:exact}
+body{background:#fff}
+main{max-width:none!important;padding:0!important}
+.pdfbtn,#tg,.tip,.ov,#upd{display:none!important}
+.kpis{grid-template-columns:repeat(5,1fr)!important}
+.donuts{grid-template-columns:repeat(3,1fr)!important}
+.dn{flex-direction:column!important;gap:.6rem!important}
+.dn svg{width:9rem!important;height:9rem!important}
+.task{grid-template-columns:minmax(0,1.5fr) minmax(0,1fr)!important;break-inside:avoid}
+.card,.kpi{break-inside:avoid;box-shadow:none!important}
+#list{display:block!important}#tbl{display:none!important}
+.tblwrap{display:none!important}
+}
 @media (max-width:900px){.kpis{grid-template-columns:repeat(3,1fr)}.donuts{grid-template-columns:1fr}.dn{justify-content:flex-start;gap:1.75rem}}
 @media (max-width:640px){main{padding:1rem 0.75rem 2.5rem}header{padding:1rem;gap:0.75rem}.logo{width:2.875rem;height:2.875rem;font-size:1.0625rem;border-radius:0.75rem}h1{font-size:1.1875rem}.card{padding:0.875rem 0.875rem}
 .kpis{grid-template-columns:repeat(2,1fr);gap:0.625rem}.kpi:last-child{grid-column:1/-1}.kpi .v{font-size:1.375rem}
 .dn{gap:1.125rem}.dn svg{width:7rem;height:7rem}
 .task{grid-template-columns:1fr;gap:0.625rem}.head{align-items:flex-start}}
 </style></head><body><main>
-<header><div class="logo">SDF</div><div><h1>Tiến độ dự án VNPT S-Defender</h1><p class="sub" id="sub"></p></div></header>
+<header><div class="logo">SDF</div><div class="hd"><h1>Tiến độ dự án VNPT S-Defender</h1><p class="sub" id="sub"></p></div><button id="pdf" class="pdfbtn" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>Xuất PDF</button></header>
 <div class="kpis" id="kpis"></div>
 <div class="donuts">
  <div class="card"><h2>Trạng thái đầu việc</h2><div class="dn" id="d1"></div></div>
@@ -152,6 +174,10 @@ async function check(){try{const nd=await fetchData();let old=null;try{old=JSON.
  const changed=sig(nd)!==sig(D);D=nd;if(changed)render();
  if(old&&ch.length)popup(ch);
  try{localStorage.setItem(KEY,JSON.stringify({tasks:nd.tasks}))}catch(e){}}catch(e){}}
+document.getElementById('pdf').onclick=()=>{const t=document.title,d=new Date(),p=n=>String(n).padStart(2,'0');
+ document.title='SDF-Tien-do-'+d.getFullYear()+'-'+p(d.getMonth()+1)+'-'+p(d.getDate());
+ const back=()=>{document.title=t;window.removeEventListener('afterprint',back)};window.addEventListener('afterprint',back);
+ setTimeout(()=>window.print(),50)};
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 render();check();setInterval(check,CFG.POLL_MS);document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});
 </script></body></html>'''
