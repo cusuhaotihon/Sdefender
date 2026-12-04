@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dashboard tiến độ VNPT S-Defender</title>
+<style>
+:root{color-scheme:light;--bg:#f3f5f9;--surface:#fff;--ink:#191919;--ink2:#666;--grid:#e6e8ec;--track:#e9ecf1;
+--c1:#257de0;--c2:#f47230;--c3:#00b894;--c4:#f2a600;--c5:#ee7fac;--c6:#6a4ce2;--good:#0aac23;--warn:#d98a00;--crit:#dc3c3d;--idle:#8a93a3}
+@media (prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#0f1115;--surface:#191b20;--ink:#efefef;--ink2:#9c9c9c;--grid:#2a2d33;--track:#2a2d33;
+--c1:#338ced;--c2:#e76624;--c3:#00a888;--c4:#d28e05;--c5:#e24d8b;--c6:#9887ef;--warn:#fbb315}}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+main{max-width:1040px;margin:0 auto;padding:24px 16px 48px}
+header{background:linear-gradient(120deg,var(--c1),var(--c6));color:#fff;border-radius:14px;padding:20px 22px;margin-bottom:16px}
+h1{font-size:22px;margin:0}.sub{opacity:.88;margin:2px 0 0;font-size:13px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:12px;margin-bottom:16px}
+.card{background:var(--surface);border:1px solid var(--grid);border-radius:12px;padding:14px 16px}
+.kpi{border-top:4px solid var(--a)}.kpi .v{font-size:28px;font-weight:650;line-height:1.1}.kpi .l{color:var(--ink2);font-size:12.5px;margin-top:4px}
+h2{font-size:15px;margin:0 0 10px}
+.donuts{display:grid;grid-template-columns:repeat(auto-fit,minmax(290px,1fr));gap:12px;margin-bottom:16px}
+.dn{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+.dn svg{width:150px;height:150px;flex:none}.dn circle{cursor:pointer;transition:opacity .15s}.dn svg:hover circle:not(:hover){opacity:.55}
+.ctr{font-size:22px;font-weight:650;fill:var(--ink)}.ctr2{font-size:10px;fill:var(--ink2)}
+.legend{font-size:13px;color:var(--ink2);display:grid;gap:5px}.legend i{display:inline-inline;display:inline-block;width:10px;height:10px;border-radius:3px;margin-right:7px}
+.legend b{color:var(--ink);font-weight:600}
+.task{padding:12px 0;border-top:1px solid var(--grid)}.task:first-of-type{border-top:0}
+.t1{display:flex;justify-content:space-between;gap:12px;align-items:baseline}.name{font-weight:560}
+.meta{color:var(--ink2);font-size:12.5px;margin:3px 0 8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}
+.bar{height:9px;background:var(--track);border-radius:5px;overflow:hidden}.bar div{height:100%;border-radius:5px}
+.pct{font-variant-numeric:tabular-nums;white-space:nowrap;font-size:13px;font-weight:600}
+.badge{font-size:11.5px;border-radius:999px;padding:1px 9px;color:#fff;white-space:nowrap}
+.chip{font-size:12px;display:inline-flex;align-items:center;gap:5px}.chip i{width:9px;height:9px;border-radius:50%;display:inline-block}
+.good{color:var(--good)}.warn{color:var(--warn)}.crit{color:var(--crit)}
+.out{font-size:12.5px;color:var(--ink2);margin-top:6px}
+.tip{position:fixed;pointer-events:none;background:#222;color:#fff;padding:6px 9px;border-radius:6px;font-size:12px;max-width:280px;display:none;z-index:9}
+table{width:100%;border-collapse:collapse;font-size:13px;display:none}th,td{text-align:left;padding:6px 8px;border-top:1px solid var(--grid);vertical-align:top}
+button{background:none;border:1px solid var(--grid);color:var(--ink);border-radius:6px;padding:4px 10px;cursor:pointer;font-size:12.5px}
+</style></head><body><main>
+<header><h1>Tiến độ dự án VNPT S-Defender</h1><p class="sub" id="sub"></p></header>
+<div class="kpis" id="kpis"></div>
+<div class="donuts">
+ <div class="card"><h2>Trạng thái đầu việc</h2><div class="dn" id="d1"></div></div>
+ <div class="card"><h2>Đầu việc theo người phụ trách</h2><div class="dn" id="d2"></div></div>
+ <div class="card"><h2>Tiến độ chung</h2><div class="dn" id="d3"></div></div>
+</div>
+<div class="card"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:6px"><h2 style="margin:0">Tiến độ từng đầu việc (sắp theo deadline)</h2><button id="tg">Xem dạng bảng</button></div>
+<div id="list"></div><table id="tbl"><thead><tr><th>Đầu việc</th><th>Phụ trách</th><th>Trạng thái</th><th>%</th><th>Bắt đầu</th><th>Deadline</th></tr></thead><tbody></tbody></table></div>
+<div class="tip" id="tip"></div>
+</main>
+<script>
+const D={"project": "VNPT S-Defender", "updated": "04/12/2026", "tasks": [{"name": "Bổ sung gói trả sau cho SCAM99 và SDE125; cộng thêm tháng khi gia hạn gói chu kỳ 6, 12 tháng", "owner": "Trần Thu Hà", "status": "Đang triển khai", "progress": 10, "start": "02/12/2026", "deadline": "25/12/2026", "output": "Phiếu yêu cầu (CR) IT360-1639031"}, {"name": "Rà soát thông tin và bổ sung gói trả sau cho SDE10", "owner": "Trần Thu Hà", "status": "Đang triển khai", "progress": 10, "start": "02/12/2026", "deadline": "25/12/2026", "output": "Phiếu yêu cầu (CR) IT360-1639031"}, {"name": "Rà soát điều kiện, thông tin SDE35 để cắt chuyển trên ODA", "owner": "Trần Thu Hà", "status": "Đang triển khai", "progress": 10, "start": "02/12/2026", "deadline": "25/12/2026", "output": "310 gói cước cắt chuyển ODA đợt 2 tháng 12"}, {"name": "Chuyển đổi kênh giao tiếp dịch vụ VNPT S-Defender từ SMS Brandname sang đầu số dịch vụ", "owner": "Trần Thu Hà", "status": "Đang triển khai", "progress": 30, "start": "03/12/2026", "deadline": "25/12/2026", "output": "Công văn /SP-DVSCN gửi VNPT Media, VNPT-IT; nội dung chuyển kênh SMS trong PYC IT360-1639031"}, {"name": "Xây dựng tài liệu và kế hoạch đào tạo DV cho 34 VNPT T/TP", "owner": "Nguyễn Thu Thủy", "status": "Hoàn thành", "progress": 100, "start": "03/12/2026", "deadline": "04/12/2026", "output": "VB số 7102/VNPT VNP-SP ngày 4/12/2026"}, {"name": "Đào tạo 34 VNPT T/TP", "owner": "Nguyễn Thu Thủy, Trần Thu Hà", "status": "Đang triển khai", "progress": null, "start": "03/12/2026", "deadline": "10/12/2026", "output": "Đã xây dựng tài liệu; 10/12: tổ chức tập huấn"}, {"name": "Xây dựng chương trình thúc đẩy tại địa bàn 2027", "owner": "Nguyễn Thu Thủy", "status": "Đang triển khai", "progress": 10, "start": "03/12/2026", "deadline": "20/12/2026", "output": "Đang triển khai"}]};
+const pd=s=>{const[a,b,c]=s.split('/').map(Number);return new Date(c,b-1,a)};
+const T=D.tasks.slice().sort((a,b)=>pd(a.deadline)-pd(b.deadline));
+const today=new Date();today.setHours(0,0,0,0);
+const n=T.length,done=T.filter(t=>t.status==='Hoàn thành').length;
+const avg=T.reduce((s,t)=>s+(t.progress||0),0)/n;
+const isLate=t=>t.status!=='Hoàn thành'&&pd(t.deadline)<today;
+const late=T.filter(isLate).length;
+const soon=T.filter(t=>t.status!=='Hoàn thành'&&pd(t.deadline)>=today&&(pd(t.deadline)-today)/864e5<=7).length;
+const last=T.map(t=>pd(t.deadline)).sort((a,b)=>b-a)[0];
+const f1=x=>x.toFixed(1).replace('.',',');
+document.getElementById('sub').textContent='Cập nhật '+D.updated+' · '+n+' đầu việc · deadline cuối '+last.toLocaleDateString('vi-VN');
+const k=(v,l,c)=>`<div class="card kpi" style="--a:${c}"><div class="v">${v}</div><div class="l">${l}</div></div>`;
+document.getElementById('kpis').innerHTML=k(n,'Tổng đầu việc','var(--c1)')+k(done+'/'+n,'Hoàn thành','var(--good)')+k(f1(avg)+'%','Tiến độ trung bình','var(--c6)')+k(soon,'Đến hạn trong 7 ngày','var(--warn)')+k(late,'Trễ hạn','var(--crit)');
+const tip=document.getElementById('tip');
+function show(e,h){tip.innerHTML=h;tip.style.display='block';tip.style.left=Math.min(e.clientX+12,innerWidth-300)+'px';tip.style.top=(e.clientY+14)+'px'}
+function hide(){tip.style.display='none'}
+function bind(sel){document.querySelectorAll(sel).forEach(el=>{el.onmousemove=e=>show(e,el.dataset.t);el.onmouseleave=hide})}
+function donut(id,items,cLabel,cSub){const tot=items.reduce((s,i)=>s+i.v,0),R=52,C=2*Math.PI*R;let off=0,svg='',lg='';
+ items.forEach(i=>{if(!i.v)return;const len=C*i.v/tot;
+  svg+=`<circle r="${R}" cx="75" cy="75" fill="none" stroke="${i.c}" stroke-width="22" stroke-dasharray="${Math.max(len-2,0.5)} ${C}" stroke-dashoffset="${-off}" transform="rotate(-90 75 75)" data-t="${i.l}: ${i.t||i.v}"/>`;off+=len;
+  lg+=`<div><i style="background:${i.c}"></i>${i.l} <b>${i.t||i.v}</b></div>`});
+ document.getElementById(id).innerHTML=`<svg viewBox="0 0 150 150"><circle r="${R}" cx="75" cy="75" fill="none" stroke="var(--track)" stroke-width="22" opacity="${tot?0:1}"/>${svg}<text class="ctr" x="75" y="77" text-anchor="middle">${cLabel}</text><text class="ctr2" x="75" y="93" text-anchor="middle">${cSub}</text></svg><div class="legend">${lg}</div>`}
+const SC={'Hoàn thành':'var(--good)','Đang triển khai':'var(--c1)','Chưa bắt đầu':'var(--idle)','Trễ':'var(--crit)','Tạm dừng':'var(--c4)'};
+donut('d1',Object.keys(SC).map(s=>({l:s,c:SC[s],v:T.filter(t=>t.status===s).length})),n,'đầu việc');
+const owners=[...new Set(T.map(t=>t.owner.split(',')[0].trim()))];
+const OC=['var(--c1)','var(--c2)','var(--c3)','var(--c5)','var(--c6)','var(--c4)'];
+const oc={};owners.forEach((o,i)=>oc[o]=OC[i%OC.length]);
+donut('d2',owners.map(o=>({l:o,c:oc[o],v:T.filter(t=>t.owner.split(',')[0].trim()===o).length})),owners.length,'người');
+donut('d3',[{l:'Đã hoàn thành',c:'var(--good)',v:avg,t:f1(avg)+'%'},{l:'Còn lại',c:'var(--track)',v:100-avg,t:f1(100-avg)+'%'}],f1(avg)+'%','trung bình');
+bind('.dn circle');
+const bc=t=>t.status==='Hoàn thành'?'var(--good)':isLate(t)?'var(--crit)':oc[t.owner.split(',')[0].trim()];
+document.getElementById('list').innerHTML=T.map(t=>{const p=t.progress,d=Math.round((pd(t.deadline)-today)/864e5),o=t.owner.split(',')[0].trim();
+ const dl=t.status==='Hoàn thành'?'Đã xong':(d<0?`Trễ ${-d} ngày`:d===0?'Hạn hôm nay':`Còn ${d} ngày`);
+ const dc=t.status==='Hoàn thành'?'var(--good)':d<0?'var(--crit)':d<=7?'var(--warn)':'var(--c3)';
+ return `<div class="task" data-t="Bắt đầu ${t.start} · Deadline ${t.deadline}"><div class="t1"><span class="name">${t.name}</span><span class="pct">${p==null?'chưa nhập':p+'%'}</span></div>
+ <div class="meta"><span class="chip"><i style="background:${oc[o]}"></i>${t.owner.replace(/,/g,' ·')}</span><span>Deadline ${t.deadline}</span><span class="badge" style="background:${dc}">${dl}</span><span class="badge" style="background:${SC[t.status]}">${t.status}</span></div>
+ <div class="bar"><div style="width:${p||0}%;background:${bc(t)}"></div></div><div class="out">${t.output}</div></div>`}).join('');
+bind('.task');
+document.querySelector('#tbl tbody').innerHTML=T.map(t=>`<tr><td>${t.name}</td><td>${t.owner}</td><td>${t.status}</td><td>${t.progress==null?'':t.progress}</td><td>${t.start}</td><td>${t.deadline}</td></tr>`).join('');
+document.getElementById('tg').onclick=()=>{const t=document.getElementById('tbl'),l=document.getElementById('list'),on=t.style.display==='table';t.style.display=on?'none':'table';l.style.display=on?'block':'none';document.getElementById('tg').textContent=on?'Xem dạng bảng':'Xem dạng danh sách'};
+</script></body></html>
