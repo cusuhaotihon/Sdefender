@@ -3,6 +3,7 @@ data=json.load(open('data.json'))
 html=r'''<!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Dashboard tiến độ VNPT S-Defender</title>
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23eaf2ff'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Arial' font-weight='700' font-size='24' fill='%232563eb'%3ESDF%3C/text%3E%3C/svg%3E">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -14,6 +15,9 @@ html=r'''<!DOCTYPE html>
 body{margin:0;background:var(--bg);color:var(--ink);font:14px/1.55 "Be Vietnam Pro",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
 main{max-width:1120px;margin:0 auto;padding:28px 24px 56px}
 header{background:var(--head);color:var(--headink);border-radius:14px;padding:20px 24px;margin-bottom:18px;border:1px solid var(--grid)}
+header{display:flex;align-items:center;gap:16px}
+.logo{flex:none;width:58px;height:58px;border-radius:14px;background:var(--surface);border:1px solid var(--grid);color:#2563eb;font-weight:800;font-size:21px;letter-spacing:.02em;display:flex;align-items:center;justify-content:center}
+@media (prefers-color-scheme:dark){.logo{color:#6ea8ff}}
 h1{font-size:22px;font-weight:700;margin:0;letter-spacing:-.01em}.sub{opacity:.8;margin:4px 0 0;font-size:13px}
 .kpis{display:grid;grid-template-columns:repeat(5,1fr);gap:14px;margin-bottom:18px}
 .card{background:var(--surface);border:1px solid var(--grid);border-radius:14px;padding:18px 20px}
@@ -43,12 +47,12 @@ button{background:var(--surface);border:1px solid var(--grid);color:var(--ink);b
 .pop h3{margin:0;font-size:16px}.pop p{margin:2px 0 10px;color:var(--ink2);font-size:12.5px}.pop ul{margin:0 0 14px;padding-left:18px;font-size:13px;max-height:45vh;overflow:auto}.pop li{margin:4px 0}
 .pop button{background:var(--c1);color:#fff;border:0;border-radius:8px;padding:7px 16px;cursor:pointer;font:inherit;font-size:13px}
 @media (max-width:900px){.kpis{grid-template-columns:repeat(3,1fr)}.donuts{grid-template-columns:1fr}.dn{justify-content:flex-start;gap:28px}}
-@media (max-width:640px){main{padding:16px 12px 40px}header{padding:16px}h1{font-size:19px}.card{padding:14px 14px}
+@media (max-width:640px){main{padding:16px 12px 40px}header{padding:16px;gap:12px}.logo{width:46px;height:46px;font-size:17px;border-radius:12px}h1{font-size:19px}.card{padding:14px 14px}
 .kpis{grid-template-columns:repeat(2,1fr);gap:10px}.kpi:last-child{grid-column:1/-1}.kpi .v{font-size:22px}
 .dn{gap:18px}.dn svg{width:112px;height:112px}
 .task{grid-template-columns:1fr;gap:10px}.head{align-items:flex-start}}
 </style></head><body><main>
-<header><h1>Tiến độ dự án VNPT S-Defender</h1><p class="sub" id="sub"></p></header>
+<header><div class="logo">SDF</div><div><h1>Tiến độ dự án VNPT S-Defender</h1><p class="sub" id="sub"></p></div></header>
 <div class="kpis" id="kpis"></div>
 <div class="donuts">
  <div class="card"><h2>Trạng thái đầu việc</h2><div class="dn" id="d1"></div></div>
