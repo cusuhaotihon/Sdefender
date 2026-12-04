@@ -1,13 +1,69 @@
 {
-  "project": "VNPT S-Defender",
-  "updated": "04/12/2026",
-  "tasks": [
-    {"name":"Bổ sung gói trả sau cho SCAM99 và SDE125; cộng thêm tháng khi gia hạn gói chu kỳ 6, 12 tháng","owner":"Trần Thu Hà","status":"Đang triển khai","progress":10,"start":"02/12/2026","deadline":"25/12/2026","output":"Phiếu yêu cầu (CR) IT360-1639031"},
-    {"name":"Rà soát thông tin và bổ sung gói trả sau cho SDE10","owner":"Trần Thu Hà","status":"Đang triển khai","progress":10,"start":"02/12/2026","deadline":"25/12/2026","output":"Phiếu yêu cầu (CR) IT360-1639031"},
-    {"name":"Rà soát điều kiện, thông tin SDE35 để cắt chuyển trên ODA","owner":"Trần Thu Hà","status":"Đang triển khai","progress":10,"start":"02/12/2026","deadline":"25/12/2026","output":"310 gói cước cắt chuyển ODA đợt 2 tháng 12"},
-    {"name":"Chuyển đổi kênh giao tiếp dịch vụ VNPT S-Defender từ SMS Brandname sang đầu số dịch vụ","owner":"Trần Thu Hà","status":"Đang triển khai","progress":30,"start":"03/12/2026","deadline":"25/12/2026","output":"Công văn /SP-DVSCN gửi VNPT Media, VNPT-IT; nội dung chuyển kênh SMS trong PYC IT360-1639031"},
-    {"name":"Xây dựng tài liệu và kế hoạch đào tạo DV cho 34 VNPT T/TP","owner":"Nguyễn Thu Thủy","status":"Hoàn thành","progress":100,"start":"03/12/2026","deadline":"04/12/2026","output":"VB số 7102/VNPT VNP-SP ngày 4/12/2026"},
-    {"name":"Đào tạo 34 VNPT T/TP","owner":"Nguyễn Thu Thủy, Trần Thu Hà","status":"Đang triển khai","progress":null,"start":"03/12/2026","deadline":"10/12/2026","output":"Đã xây dựng tài liệu; 10/12: tổ chức tập huấn"},
-    {"name":"Xây dựng chương trình thúc đẩy tại địa bàn 2027","owner":"Nguyễn Thu Thủy","status":"Đang triển khai","progress":10,"start":"03/12/2026","deadline":"20/12/2026","output":"Đang triển khai"}
-  ]
+ "project": "VNPT S-Defender",
+ "updated": "04/12/2026",
+ "tasks": [
+  {
+   "name": "Bổ sung gói trả sau cho SCAM99 và SDE125; cộng thêm tháng khi gia hạn gói chu kỳ 6, 12 tháng",
+   "owner": "Trần Thu Hà",
+   "status": "Đang triển khai",
+   "progress": 10,
+   "start": "02/12/2026",
+   "deadline": "25/12/2026",
+   "output": "Phiếu yêu cầu (CR) IT360-1639031"
+  },
+  {
+   "name": "Rà soát thông tin và bổ sung gói trả sau cho SDE10",
+   "owner": "Trần Thu Hà",
+   "status": "Đang triển khai",
+   "progress": 10,
+   "start": "02/12/2026",
+   "deadline": "25/12/2026",
+   "output": "Phiếu yêu cầu (CR) IT360-1639031"
+  },
+  {
+   "name": "Rà soát điều kiện, thông tin SDE35 để cắt chuyển trên ODA",
+   "owner": "Trần Thu Hà",
+   "status": "Đang triển khai",
+   "progress": 10,
+   "start": "02/12/2026",
+   "deadline": "25/12/2026",
+   "output": "310 gói cước cắt chuyển ODA đợt 2 tháng 12"
+  },
+  {
+   "name": "Chuyển đổi kênh giao tiếp dịch vụ VNPT S-Defender từ SMS Brandname sang đầu số dịch vụ",
+   "owner": "Trần Thu Hà",
+   "status": "Đang triển khai",
+   "progress": 30,
+   "start": "03/12/2026",
+   "deadline": "25/12/2026",
+   "output": "Công văn /SP-DVSCN gửi VNPT Media, VNPT-IT; nội dung chuyển kênh SMS trong PYC IT360-1639031"
+  },
+  {
+   "name": "Xây dựng tài liệu và kế hoạch đào tạo DV cho 34 VNPT T/TP",
+   "owner": "Nguyễn Thu Thủy",
+   "status": "Hoàn thành",
+   "progress": 100,
+   "start": "03/12/2026",
+   "deadline": "04/12/2026",
+   "output": "VB số 7102/VNPT VNP-SP ngày 4/12/2026"
+  },
+  {
+   "name": "Đào tạo 34 VNPT T/TP",
+   "owner": "Nguyễn Thu Thủy, Trần Thu Hà",
+   "status": "Đang triển khai",
+   "progress": 50,
+   "start": "03/12/2026",
+   "deadline": "10/12/2026",
+   "output": "Đã xây dựng tài liệu; 10/12: tổ chức tập huấn"
+  },
+  {
+   "name": "Xây dựng chương trình thúc đẩy tại địa bàn 2027",
+   "owner": "Nguyễn Thu Thủy",
+   "status": "Đang triển khai",
+   "progress": 10,
+   "start": "03/12/2026",
+   "deadline": "20/12/2026",
+   "output": "Đang triển khai"
+  }
+ ]
 }

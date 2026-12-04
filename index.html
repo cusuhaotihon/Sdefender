@@ -36,6 +36,10 @@ h2{font-size:14.5px;font-weight:600;margin:0 0 14px}
 .tip{position:fixed;pointer-events:none;background:#1f2937;color:#fff;padding:6px 10px;border-radius:6px;font-size:12px;max-width:280px;display:none;z-index:9}
 .tblwrap{overflow-x:auto}table{width:100%;border-collapse:collapse;font-size:13px;display:none;min-width:640px}th,td{text-align:left;padding:8px 10px;border-top:1px solid var(--grid);vertical-align:top}th{color:var(--ink2);font-weight:500}
 button{background:var(--surface);border:1px solid var(--grid);color:var(--ink);border-radius:8px;padding:5px 12px;cursor:pointer;font:inherit;font-size:12.5px;white-space:nowrap}
+.ov{position:fixed;inset:0;background:rgba(15,23,42,.35);display:flex;align-items:flex-start;justify-content:center;padding:72px 16px;z-index:20}
+.pop{background:var(--surface);border:1px solid var(--grid);border-radius:14px;box-shadow:0 12px 40px rgba(0,0,0,.18);max-width:460px;width:100%;padding:20px 22px;border-top:4px solid var(--c1)}
+.pop h3{margin:0;font-size:16px}.pop p{margin:2px 0 10px;color:var(--ink2);font-size:12.5px}.pop ul{margin:0 0 14px;padding-left:18px;font-size:13px;max-height:45vh;overflow:auto}.pop li{margin:4px 0}
+.pop button{background:var(--c1);color:#fff;border:0;border-radius:8px;padding:7px 16px;cursor:pointer;font:inherit;font-size:13px}
 @media (max-width:900px){.kpis{grid-template-columns:repeat(3,1fr)}.donuts{grid-template-columns:1fr}.dn{justify-content:flex-start;gap:28px}}
 @media (max-width:640px){main{padding:16px 12px 40px}header{padding:16px}h1{font-size:19px}.card{padding:14px 14px}
 .kpis{grid-template-columns:repeat(2,1fr);gap:10px}.kpi:last-child{grid-column:1/-1}.kpi .v{font-size:22px}
@@ -54,7 +58,8 @@ button{background:var(--surface);border:1px solid var(--grid);color:var(--ink);b
 <div class="tip" id="tip"></div>
 </main>
 <script>
-const D={"project": "VNPT S-Defender", "updated": "04/12/2026", "tasks": [{"name": "Bổ sung gói trả sau cho SCAM99 và SDE125; cộng thêm tháng khi gia hạn gói chu kỳ 6, 12 tháng", "owner": "Trần Thu Hà", "status": "Đang triển khai", "progress": 10, "start": "02/12/2026", "deadline": "25/12/2026", "output": "Phiếu yêu cầu (CR) IT360-1639031"}, {"name": "Rà soát thông tin và bổ sung gói trả sau cho SDE10", "owner": "Trần Thu Hà", "status": "Đang triển khai", "progress": 10, "start": "02/12/2026", "deadline": "25/12/2026", "output": "Phiếu yêu cầu (CR) IT360-1639031"}, {"name": "Rà soát điều kiện, thông tin SDE35 để cắt chuyển trên ODA", "owner": "Trần Thu Hà", "status": "Đang triển khai", "progress": 10, "start": "02/12/2026", "deadline": "25/12/2026", "output": "310 gói cước cắt chuyển ODA đợt 2 tháng 12"}, {"name": "Chuyển đổi kênh giao tiếp dịch vụ VNPT S-Defender từ SMS Brandname sang đầu số dịch vụ", "owner": "Trần Thu Hà", "status": "Đang triển khai", "progress": 30, "start": "03/12/2026", "deadline": "25/12/2026", "output": "Công văn /SP-DVSCN gửi VNPT Media, VNPT-IT; nội dung chuyển kênh SMS trong PYC IT360-1639031"}, {"name": "Xây dựng tài liệu và kế hoạch đào tạo DV cho 34 VNPT T/TP", "owner": "Nguyễn Thu Thủy", "status": "Hoàn thành", "progress": 100, "start": "03/12/2026", "deadline": "04/12/2026", "output": "VB số 7102/VNPT VNP-SP ngày 4/12/2026"}, {"name": "Đào tạo 34 VNPT T/TP", "owner": "Nguyễn Thu Thủy, Trần Thu Hà", "status": "Đang triển khai", "progress": null, "start": "03/12/2026", "deadline": "10/12/2026", "output": "Đã xây dựng tài liệu; 10/12: tổ chức tập huấn"}, {"name": "Xây dựng chương trình thúc đẩy tại địa bàn 2027", "owner": "Nguyễn Thu Thủy", "status": "Đang triển khai", "progress": 10, "start": "03/12/2026", "deadline": "20/12/2026", "output": "Đang triển khai"}]};
+let D={"project": "VNPT S-Defender", "updated": "04/12/2026", "tasks": [{"name": "Bổ sung gói trả sau cho SCAM99 và SDE125; cộng thêm tháng khi gia hạn gói chu kỳ 6, 12 tháng", "owner": "Trần Thu Hà", "status": "Đang triển khai", "progress": 10, "start": "02/12/2026", "deadline": "25/12/2026", "output": "Phiếu yêu cầu (CR) IT360-1639031"}, {"name": "Rà soát thông tin và bổ sung gói trả sau cho SDE10", "owner": "Trần Thu Hà", "status": "Đang triển khai", "progress": 10, "start": "02/12/2026", "deadline": "25/12/2026", "output": "Phiếu yêu cầu (CR) IT360-1639031"}, {"name": "Rà soát điều kiện, thông tin SDE35 để cắt chuyển trên ODA", "owner": "Trần Thu Hà", "status": "Đang triển khai", "progress": 10, "start": "02/12/2026", "deadline": "25/12/2026", "output": "310 gói cước cắt chuyển ODA đợt 2 tháng 12"}, {"name": "Chuyển đổi kênh giao tiếp dịch vụ VNPT S-Defender từ SMS Brandname sang đầu số dịch vụ", "owner": "Trần Thu Hà", "status": "Đang triển khai", "progress": 30, "start": "03/12/2026", "deadline": "25/12/2026", "output": "Công văn /SP-DVSCN gửi VNPT Media, VNPT-IT; nội dung chuyển kênh SMS trong PYC IT360-1639031"}, {"name": "Xây dựng tài liệu và kế hoạch đào tạo DV cho 34 VNPT T/TP", "owner": "Nguyễn Thu Thủy", "status": "Hoàn thành", "progress": 100, "start": "03/12/2026", "deadline": "04/12/2026", "output": "VB số 7102/VNPT VNP-SP ngày 4/12/2026"}, {"name": "Đào tạo 34 VNPT T/TP", "owner": "Nguyễn Thu Thủy, Trần Thu Hà", "status": "Đang triển khai", "progress": 50, "start": "03/12/2026", "deadline": "10/12/2026", "output": "Đã xây dựng tài liệu; 10/12: tổ chức tập huấn"}, {"name": "Xây dựng chương trình thúc đẩy tại địa bàn 2027", "owner": "Nguyễn Thu Thủy", "status": "Đang triển khai", "progress": 10, "start": "03/12/2026", "deadline": "20/12/2026", "output": "Đang triển khai"}]};
+function render(){
 const pd=s=>{const[a,b,c]=s.split('/').map(Number);return new Date(c,b-1,a)};
 const T=D.tasks.slice().sort((a,b)=>pd(a.deadline)-pd(b.deadline));
 const today=new Date();today.setHours(0,0,0,0);
@@ -97,4 +102,39 @@ document.getElementById('list').innerHTML=T.map(t=>{const p=t.progress,d=Math.ro
 bind('.task');
 document.querySelector('#tbl tbody').innerHTML=T.map(t=>`<tr><td>${t.name}</td><td>${t.owner}</td><td>${t.status}</td><td>${t.progress==null?'':t.progress}</td><td>${t.start}</td><td>${t.deadline}</td></tr>`).join('');
 document.getElementById('tg').onclick=()=>{const t=document.getElementById('tbl'),l=document.getElementById('list'),on=t.style.display==='table';t.style.display=on?'none':'table';l.style.display=on?'block':'none';document.getElementById('tg').textContent=on?'Xem dạng bảng':'Xem dạng danh sách'};
+}
+const CFG={SHEET_CSV:"",POLL_MS:60000};
+function csvParse(t){const rows=[];let r=[],c='',q=false;for(let i=0;i<t.length;i++){const ch=t[i];
+ if(q){if(ch==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}
+ else if(ch==='"')q=true;else if(ch===','){r.push(c);c=''}
+ else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&t[i+1]==='\n')i++;r.push(c);rows.push(r);r=[];c=''}else c+=ch}
+ if(c||r.length){r.push(c);rows.push(r)}return rows}
+function fromCSV(text){const rows=csvParse(text),h=rows.findIndex(r=>(r[0]||'').trim()==='STT');if(h<0)throw new Error('csv');
+ const tasks=rows.slice(h+1).filter(r=>(r[1]||'').trim()&&(r[0]||'').trim().toLowerCase()!=='x').map(r=>{const p=parseFloat((r[5]||'').replace('%','').replace(',','.'));
+  return{name:r[1].trim(),owner:(r[2]||'').trim().replace(/\s*\n\s*/g,', '),status:(r[4]||'').trim(),progress:isNaN(p)?null:p,start:(r[6]||'').trim(),deadline:(r[7]||'').trim(),output:(r[8]||'').trim().replace(/\s*\n\s*/g,' · ')}});
+ return{project:D.project,updated:new Date().toLocaleString('vi-VN'),tasks}}
+async function fetchData(){
+ if(CFG.SHEET_CSV){try{const u=CFG.SHEET_CSV+(CFG.SHEET_CSV.includes('?')?'&':'?')+'t='+Date.now();const r=await fetch(u,{cache:'no-store'});if(r.ok)return fromCSV(await r.text())}catch(e){}}
+ const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('data');return r.json()}
+const KEY='sd_snapshot_v1';
+const sig=d=>JSON.stringify(d.tasks);
+function diff(a,b){const out=[],m=new Map(a.map(t=>[t.name,t]));
+ b.forEach(t=>{const o=m.get(t.name);if(!o){out.push('Đầu việc mới: '+t.name);return}m.delete(t.name);
+  if(o.progress!==t.progress)out.push(`${t.name}: tiến độ ${o.progress==null?'–':o.progress+'%'} → ${t.progress==null?'–':t.progress+'%'}`);
+  if(o.status!==t.status)out.push(`${t.name}: trạng thái ${o.status} → ${t.status}`);
+  if(o.deadline!==t.deadline)out.push(`${t.name}: deadline ${o.deadline} → ${t.deadline}`);
+  if(o.owner!==t.owner||o.output!==t.output)out.push(`${t.name}: cập nhật thông tin`)});
+ m.forEach(t=>out.push('Đã xóa: '+t.name));return out}
+function popup(changes){const old=document.getElementById('upd');if(old)old.remove();
+ const el=document.createElement('div');el.id='upd';el.className='ov';
+ const esc=x=>x.replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+ el.innerHTML=`<div class="pop" role="dialog" aria-live="polite"><h3>Có cập nhật mới</h3><p>${new Date().toLocaleString('vi-VN')}</p><ul>${changes.slice(0,8).map(c=>'<li>'+esc(c)+'</li>').join('')}${changes.length>8?'<li>… và '+(changes.length-8)+' thay đổi khác</li>':''}</ul><button id="updok">Đã xem</button></div>`;
+ document.body.appendChild(el);document.getElementById('updok').onclick=()=>el.remove();el.onclick=e=>{if(e.target===el)el.remove()}}
+async function check(){try{const nd=await fetchData();let old=null;try{old=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+ if(sig(nd)===sig(D)&&old&&sig(old)===sig(nd))return;
+ const base=old||D,ch=diff(base.tasks,nd.tasks);
+ const changed=sig(nd)!==sig(D);D=nd;if(changed)render();
+ if(old&&ch.length)popup(ch);
+ try{localStorage.setItem(KEY,JSON.stringify({tasks:nd.tasks}))}catch(e){}}catch(e){}}
+render();check();setInterval(check,CFG.POLL_MS);document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});
 </script></body></html>
