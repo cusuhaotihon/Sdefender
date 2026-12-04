@@ -1,7 +1,13 @@
 <!DOCTYPE html>
 <html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Dashboard tiến độ VNPT S-Defender</title>
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%23eaf2ff'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='Arial' font-weight='700' font-size='24' fill='%232563eb'%3ESDF%3C/text%3E%3C/svg%3E">
+<title>SDF</title>
+<meta name="application-name" content="SDF"><meta name="apple-mobile-web-app-title" content="SDF">
+<meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="theme-color" content="#2563eb">
+<meta property="og:title" content="SDF"><meta property="og:site_name" content="SDF"><meta property="og:description" content="Tiến độ dự án VNPT S-Defender"><meta name="description" content="Tiến độ dự án VNPT S-Defender">
+<link rel="manifest" href="manifest.webmanifest"><link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" href="icon-192.png">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -140,5 +146,6 @@ async function check(){try{const nd=await fetchData();let old=null;try{old=JSON.
  const changed=sig(nd)!==sig(D);D=nd;if(changed)render();
  if(old&&ch.length)popup(ch);
  try{localStorage.setItem(KEY,JSON.stringify({tasks:nd.tasks}))}catch(e){}}catch(e){}}
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 render();check();setInterval(check,CFG.POLL_MS);document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});
 </script></body></html>
