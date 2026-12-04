@@ -125,7 +125,7 @@ function csvParse(t){const rows=[];let r=[],c='',q=false;for(let i=0;i<t.length;
  else if(ch==='"')q=true;else if(ch===','){r.push(c);c=''}
  else if(ch==='\n'||ch==='\r'){if(ch==='\r'&&t[i+1]==='\n')i++;r.push(c);rows.push(r);r=[];c=''}else c+=ch}
  if(c||r.length){r.push(c);rows.push(r)}return rows}
-function fromCSV(text){const rows=csvParse(text),h=rows.findIndex(r=>(r[0]||'').trim()==='STT'||(r[1]||'').trim()==='Tên đầu việc');if(h<0)throw new Error('csv');
+function fromCSV(text){const rows=csvParse(text),h=rows.findIndex(r=>/(^|\s)STT$/.test((r[0]||'').trim())||/Tên đầu việc$/.test((r[1]||'').trim()));if(h<0)throw new Error('csv');
  const tasks=rows.slice(h+1).filter(r=>(r[1]||'').trim()&&!(r[1]||'').trim().startsWith('[')&&(r[0]||'').trim().toLowerCase()!=='x').map(r=>{const p=parseFloat((r[5]||'').replace('%','').replace(',','.'));
   return{name:r[1].trim(),owner:(r[2]||'').trim().replace(/\s*\n\s*/g,', '),status:(r[4]||'').trim(),progress:isNaN(p)?null:p,start:(r[6]||'').trim(),deadline:(r[7]||'').trim(),output:(r[8]||'').trim().replace(/\s*\n\s*/g,' · ')}});
  return{project:D.project,updated:new Date().toLocaleString('vi-VN'),tasks}}
