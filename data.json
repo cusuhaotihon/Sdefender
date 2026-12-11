@@ -1,6 +1,6 @@
 {
  "project": "VNPT S-Defender",
- "updated": "07/12/2026",
+ "updated": "11/12/2026",
  "tasks": [
   {
    "name": "Bổ sung gói trả sau cho SCAM99 và SDE125; cộng thêm tháng khi gia hạn gói chu kỳ 6, 12 tháng",
@@ -10,7 +10,7 @@
    "progress": 10,
    "start": "02/12/2026",
    "deadline": "25/12/2026",
-   "output": "Phiếu yêu cầu (CR) IT360-1639031",
+   "output": "Phiếu yêu cầu (CR) IT360-1639031: https://cntt.vnpt.vn/browse/IT360-1639031",
    "issue": ""
   },
   {
@@ -21,7 +21,7 @@
    "progress": 10,
    "start": "02/12/2026",
    "deadline": "25/12/2026",
-   "output": "Phiếu yêu cầu (CR) IT360-1639031",
+   "output": "Phiếu yêu cầu (CR) IT360-1639031: https://cntt.vnpt.vn/browse/IT360-1639031",
    "issue": ""
   },
   {
@@ -32,7 +32,7 @@
    "progress": 10,
    "start": "02/12/2026",
    "deadline": "25/12/2026",
-   "output": "310 gói cước cắt chuyển ODA đợt 2 tháng 12",
+   "output": "310 GÓI CƯỚC CẮT CHUYỂN cắt chuyển ODA đợt 2 tháng 12",
    "issue": ""
   },
   {
@@ -43,7 +43,7 @@
    "progress": 30,
    "start": "03/12/2026",
    "deadline": "25/12/2026",
-   "output": "Công văn /SP-DVSCN gửi VNPT Media, VNPT-IT; nội dung chuyển kênh SMS trong PYC IT360-1639031",
+   "output": "Công văn /SP-DVSCN gửi VNPT Media, VNPT-IT; nội dung chuyển kênh SMS đưa vào PYC IT360-1639031: https://cntt.vnpt.vn/browse/IT360-1639031",
    "issue": ""
   },
   {
@@ -61,11 +61,11 @@
    "name": "Đào tạo 34 VNPT T/TP",
    "owner": "Nguyễn Thu Thủy, Trần Thu Hà",
    "dept": "Ban Sản phẩm",
-   "status": "Đang triển khai",
-   "progress": 50,
+   "status": "Hoàn thành",
+   "progress": 100,
    "start": "03/12/2026",
    "deadline": "10/12/2026",
-   "output": "Đã xây dựng tài liệu · 10/12: tổ chức tập huấn",
+   "output": "Đã xây dựng tài liệu · 10/12: Đã tổ chức tập huấn cho 34 T/TP",
    "issue": ""
   },
   {
@@ -73,21 +73,21 @@
    "owner": "Nguyễn Thu Thủy",
    "dept": "Ban Sản phẩm",
    "status": "Đang triển khai",
-   "progress": 10,
+   "progress": 50,
    "start": "03/12/2026",
    "deadline": "20/12/2026",
    "output": "Đang xây dựng",
    "issue": ""
   },
   {
-   "name": "Chương trình thúc đẩy địa bàn: CT thi đua; CT khuyến khích",
+   "name": "Chương trình thúc đẩy địa bàn: CT thi đua ; CT khuyến khích",
    "owner": "Nguyễn Thu Thủy",
    "dept": "Ban Sản phẩm",
    "status": "Đang triển khai",
-   "progress": 10,
+   "progress": 60,
    "start": "03/12/2026",
    "deadline": "20/12/2026",
-   "output": "Đang xây dựng",
+   "output": "Đã xây dựng dự thảo CT khuyến khích gửi LĐ Ban · Đang chờ duyệt nguồn từ TĐ để triển khai chính thức",
    "issue": ""
   },
   {
@@ -95,10 +95,21 @@
    "owner": "Nguyễn Thu Thủy",
    "dept": "Ban Sản phẩm",
    "status": "Đang triển khai",
-   "progress": 10,
+   "progress": 40,
    "start": "03/12/2026",
    "deadline": "20/12/2026",
    "output": "Đang xây dựng",
+   "issue": ""
+  },
+  {
+   "name": "Đề nghị phối hợp triển khai gói chu kỳ dài cho 2 gói đơn lẻ",
+   "owner": "Trần Thu Hà",
+   "dept": "Ban Sản phẩm",
+   "status": "Đang triển khai",
+   "progress": 0,
+   "start": "10/12/2026",
+   "deadline": "30/01/2027",
+   "output": "",
    "issue": ""
   }
  ]

@@ -188,7 +188,7 @@ let D=__DATA__;
 let CH={};
 const $=id=>document.getElementById(id);
 const esc=x=>String(x==null?'':x).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
-const pd=s=>{const[a,b,c]=String(s).split('/').map(Number);return new Date(c,b-1,a)};
+const pd=s=>{const[a,b,c]=String(s).split('/').map(Number);return(a&&b&&c)?new Date(c,b-1,a):new Date(2099,0,1)};
 const f2=d=>String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0');
 const pad=n=>String(n).padStart(2,'0');
 const IC={
