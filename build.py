@@ -43,7 +43,7 @@ svg{flex:none}
 .pulse{width:.5rem;height:.5rem;border-radius:50%;background:currentColor;animation:pulse 2s infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
 .pdfbtn{display:inline-flex;align-items:center;gap:.45rem;background:var(--blue);color:#fff;border:0;border-radius:.6rem;padding:.5rem .95rem;font:inherit;font-size:.82rem;font-weight:600;cursor:pointer}
-.pdfbtn:hover{background:#1d4ed8}
+.pdfbtn:hover{background:#1d4ed8}.pdfbtn:disabled{opacity:.6;cursor:wait}
 /* kpi */
 .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem;margin-bottom:1.1rem}
 .kpi{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:1.1rem 1.25rem;position:relative;overflow:hidden}
@@ -156,6 +156,7 @@ body{background:#fff;padding:0}.page{max-width:none}
  <div class="tright">
   <span class="pill" id="p-own"></span><span class="pill" id="p-week"></span><span class="pill" id="p-dept"></span>
   <span class="status" id="p-st"></span>
+  <button id="jpg" class="pdfbtn" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>Xuất ảnh JPG</span></button>
   <button id="pdf" class="pdfbtn" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>Xuất PDF</button>
  </div>
 </div>
@@ -274,6 +275,17 @@ function toImgs(){Object.keys(CH).forEach(id=>{const c=$(id);if(!c||c.parentNode
 function rmImgs(){document.querySelectorAll('.print-img').forEach(x=>x.remove())}
 window.addEventListener('beforeprint',toImgs);window.addEventListener('afterprint',rmImgs);
 $('tgd').onclick=()=>{const b=$('dbody'),o=b.hidden;b.hidden=!o;$('tgd').textContent=o?'Ẩn':'Hiện';$('tgd').setAttribute('aria-expanded',o)};
+
+function loadH2C(){return window.html2canvas?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';s.onload=ok;s.onerror=()=>no(new Error('load'));document.head.appendChild(s)})}
+$('jpg').onclick=async()=>{const b=$('jpg'),lb=b.querySelector('span'),old=lb.textContent,db=$('dbody'),was=db.hidden;
+ b.disabled=true;lb.textContent='Đang tạo ảnh…';
+ try{await loadH2C();db.hidden=false;await new Promise(r=>setTimeout(r,150));
+  const el=document.querySelector('.page'),d=new Date(),pp=el.style.padding;el.style.padding='20px';await new Promise(r=>setTimeout(r,100));
+  const cv=await html2canvas(el,{scale:Math.min(2,Math.max(1,2000/el.scrollWidth)),backgroundColor:'#eef2f7',useCORS:true,logging:false,ignoreElements:n=>n.classList&&(n.classList.contains('pdfbtn')||n.classList.contains('tgbtn')||n.classList.contains('ov'))});
+  const a=document.createElement('a');a.download='SDF-Tien-do-'+d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'.jpg';
+  el.style.padding=pp;a.href=cv.toDataURL('image/jpeg',.92);document.body.appendChild(a);a.click();a.remove()
+ }catch(e){try{document.querySelector('.page').style.padding=''}catch(_){}alert('Không tạo được ảnh, vui lòng thử lại.')}
+ db.hidden=was;b.disabled=false;lb.textContent=old};
 $('pdf').onclick=()=>{const t=document.title,d=new Date();
  document.title='SDF-Tien-do-'+d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
  const back=()=>{document.title=t;window.removeEventListener('afterprint',back)};window.addEventListener('afterprint',back);
