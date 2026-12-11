@@ -180,7 +180,6 @@ body{background:#fff;padding:0}.page{max-width:none}
   <div class="plan-leg"><span><i class="p-dot p-h"></i>Cao (≤ 7 ngày hoặc trễ)</span><span><i class="p-dot p-m"></i>Trung bình (≤ 14 ngày)</span><span><i class="p-dot p-l"></i>Bình thường</span></div></div></div>
 </div>
 
-<div class="footer-bar" id="foot"></div>
 
 <div class="card" style="margin-bottom:.9rem"><div class="card-head"><div class="card-title"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg>Danh sách chi tiết đầu việc</div><span class="count" id="c-all"></span></div>
  <div class="tw"><table class="detail"><thead><tr><th>STT</th><th>Đầu việc</th><th>Phụ trách</th><th>Trạng thái</th><th>Tiến độ</th><th>Bắt đầu</th><th>Deadline</th><th>Kết quả / Sản phẩm đầu ra</th></tr></thead><tbody id="all"></tbody></table></div><div class="dcards" id="allm"></div></div>
@@ -258,9 +257,6 @@ function render(){
  $('c-plan').textContent=open.length;
  $('plan').innerHTML=open.length?open.map(t=>{const d=days(t),c=d<=7?'p-h':d<=14?'p-m':'p-l',dl=d<0?'trễ '+(-d)+' ngày':d===0?'hạn hôm nay':'còn '+d+' ngày';
   return `<div class="plan-row"><span class="p-dot ${c}"></span><div><div class="plan-text">${esc(t.name)}</div><div class="plan-sub">Deadline: ${esc(t.deadline)} (${dl}) · ${esc(t.owner)}</div></div></div>`}).join(''):'<div class="empty">Không còn việc cần theo dõi.</div>';
- // footer
- const fc=(c,v,l)=>`<div class="fc"><div class="fc-num" style="color:var(--${c})">${v}</div><div class="fc-label">${l}</div></div>`;
- $('foot').innerHTML=fc('green',done.length,'Việc đã hoàn thành')+fc('blue',act.length,'Đang triển khai')+fc('yellow',soon.length+late.length,'Đến hạn ≤ 7 ngày / trễ')+fc('purple',open.length,'Việc cần theo dõi');
  // detail table
  $('c-all').textContent=n;
  $('all').innerHTML=T.map((t,i)=>{const p=t.progress;return `<tr><td>${i+1}</td><td class="n">${esc(t.name)}</td><td>${esc(t.owner)}</td><td><span class="sev ${SK[t.status]||'s-gray'}">${esc(t.status)}</span></td><td><div class="bar-mini"><div class="prog-bar"><div class="prog-fill" style="width:${p||0}%;background:${SC[t.status]||'#94a3b8'}"></div></div><span>${p==null?'–':p+'%'}</span></div></td><td>${esc(t.start)}</td><td>${esc(t.deadline)}</td><td>${esc(t.output)}</td></tr>`}).join('');
