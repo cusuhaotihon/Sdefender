@@ -333,7 +333,7 @@ function buildA4(){
  .a-ft{margin-top:auto;display:flex;justify-content:space-between;font-size:9px;color:#94a3b8;border-top:1px solid #e2e8f0;padding-top:6px}
  </style>`;
  let revStrip='';
- try{const M=REV.T.slice(1).filter(r=>/^\d{2}\/\d{4}$/.test(r[0])),tt=REV.T.slice(1).find(r=>/lũy/i.test(r[0])),h=REV.T[0],iD=h.findIndex(x=>/^DT dịch vụ/.test(x)),iG=h.findIndex(x=>/^DT gói cước/.test(x)),L=M[M.length-1],Pv=M[M.length-2];
+ try{const M=REV.T.slice(1).filter(r=>/^\d{2}\/\d{4}$/.test(r[0])),tt=revTot(M),h=REV.T[0],iD=h.findIndex(x=>/^DT dịch vụ/.test(x)),iG=h.findIndex(x=>/^DT gói cước/.test(x)),L=M[M.length-1],Pv=M[M.length-2];
   const cell=(t,v,s)=>`<div><div class="a-rl">${t}</div><div class="a-rv">${v}</div><div class="a-rs">${s}</div></div>`;
   revStrip=`<div class="a-c a-rev"><div class="a-h">Sản lượng &amp; doanh thu · T${parseInt(M[0][0])}–T${parseInt(L[0])}/${L[0].slice(3)}</div><div class="a-rg">${cell('DT gói cước lũy kế',fm(tt[iG]),'DT dịch vụ '+fm(tt[iD]))}${cell('Sản lượng lũy kế',nf(tt[1])+' gói','Trả sau: '+nf(tt[h.findIndex(x=>/trả sau/i.test(x))]))}${cell('DT gói cước T'+parseInt(L[0]),fm(L[iG]),sgn(pc(L[iG],Pv[iG]))+' so với T'+parseInt(Pv[0]))}${cell('Sản lượng T'+parseInt(L[0]),nf(L[1])+' gói',sgn(pc(L[1],Pv[1]))+' so với T'+parseInt(Pv[0]))}</div></div>`}catch(e){console.error('revStrip',e)}
  const html=css+`<div class="a-pg">
@@ -412,9 +412,10 @@ const fm=n=>n>=1e9?(n/1e9).toFixed(2).replace('.',',')+' tỷ':n>=1e6?Math.round
 const nf=n=>Math.round(n).toLocaleString('vi-VN');
 const pc=(a,b)=>b?((a-b)/b*100):0;
 const sgn=v=>(v>=0?'+':'−')+Math.abs(v).toFixed(1).replace('.',',')+'%';
+const revTot=M=>M[0].map((_,j)=>j?M.reduce((s,r)=>s+(+r[j]||0),0):'Lũy kế');
 function renderRev(){
  if(!REV||!REV.T||REV.T.length<3)return;
- const M=REV.T.slice(1).filter(r=>/^\d{2}\/\d{4}$/.test(r[0])),tot=REV.T.slice(1).find(r=>/lũy/i.test(r[0]))||[];
+ const M=REV.T.slice(1).filter(r=>/^\d{2}\/\d{4}$/.test(r[0])),tot=revTot(M);
  const last=M[M.length-1],prev=M[M.length-2];
  const iDV=REV.T[0].findIndex(h=>/^DT dịch vụ/.test(h)),iGC=REV.T[0].findIndex(h=>/^DT gói cước/.test(h)),iSL=1,iTS=REV.T[0].findIndex(h=>/trả sau/i.test(h));
  $('rv-range').textContent='Tháng '+M[0][0]+' – '+last[0];
