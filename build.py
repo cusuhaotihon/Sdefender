@@ -27,13 +27,21 @@ body{font-family:"Be Vietnam Pro","Segoe UI",system-ui,-apple-system,sans-serif;
 .page{max-width:78rem;margin:0 auto}
 svg{flex:none}
 /* topbar */
-.topbar{display:flex;align-items:center;justify-content:space-between;gap:.9rem 1.25rem;flex-wrap:wrap;margin-bottom:1.1rem;padding:1rem 1.25rem;background:var(--surface);border:1px solid var(--border);border-radius:var(--r)}
+.topbar{display:flex;flex-direction:column;gap:.85rem;margin-bottom:1.1rem;padding:1rem 1.25rem .9rem;background:linear-gradient(120deg,#eef5ff 0%,#fff 55%);border:1px solid var(--border);border-radius:var(--r);position:relative;z-index:5}
+.topbar::before{content:'';position:absolute;left:0;top:0;bottom:0;width:.28rem;border-radius:var(--r) 0 0 var(--r);background:linear-gradient(180deg,#3b82f6,#2563eb)}
+.tb-top{display:flex;align-items:center;justify-content:space-between;gap:.8rem 1rem;flex-wrap:wrap}
+.tb-act{display:flex;align-items:center;gap:.55rem}
+.tb-meta{display:flex;align-items:center;justify-content:space-between;gap:.6rem 1rem;flex-wrap:wrap;padding-top:.8rem;border-top:1px dashed #d5e2f5}
+.tb-pills{display:flex;align-items:center;gap:.5rem;flex-wrap:wrap;min-width:0}
+.tb-sync{display:inline-flex;align-items:center;gap:.45rem;font-size:.76rem;color:var(--muted);font-weight:500}.tb-sync .pulse{color:#22c55e}
+.pill.pl-own svg{color:#2563eb}.pill.pl-week svg{color:#7c3aed}.pill.pl-dept svg{color:#0d9488}
+.logo{box-shadow:0 4px 12px rgba(37,99,235,.18)}
 .brand{display:flex;align-items:center;gap:.9rem;min-width:0}
 .logo{width:3.1rem;height:3.1rem;border-radius:.8rem;background:#e2eeff;color:var(--blue);font-weight:800;font-size:1.05rem;letter-spacing:.02em;display:flex;align-items:center;justify-content:center}
 .eyebrow{font-size:.68rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin-bottom:.1rem}
 .title{font-size:1.35rem;font-weight:800;letter-spacing:-.01em;line-height:1.2}
 .tright{display:flex;align-items:center;gap:.55rem;flex-wrap:wrap}
-.pill{display:inline-flex;align-items:center;gap:.4rem;padding:.35rem .8rem;border-radius:999px;font-size:.78rem;font-weight:500;background:var(--surface2);color:var(--soft);border:1px solid var(--border)}
+.pill{display:inline-flex;align-items:center;gap:.45rem;padding:.38rem .85rem;border-radius:999px;font-size:.78rem;font-weight:500;background:#fff;box-shadow:0 1px 2px rgba(15,23,42,.04);color:var(--soft);border:1px solid var(--border)}
 .pill b{color:var(--text);font-weight:600}
 .pill svg{color:var(--muted)}
 .status{display:inline-flex;align-items:center;gap:.45rem;padding:.4rem .9rem;border-radius:999px;font-size:.82rem;font-weight:700;border:1px solid}
@@ -42,7 +50,7 @@ svg{flex:none}
 .status.red{background:var(--red-g);color:var(--red);border-color:rgba(220,38,38,.3)}
 .pulse{width:.5rem;height:.5rem;border-radius:50%;background:currentColor;animation:pulse 2s infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
-.pdfbtn{display:inline-flex;align-items:center;gap:.45rem;background:var(--blue);color:#fff;border:0;border-radius:.6rem;padding:.5rem .95rem;font:inherit;font-size:.82rem;font-weight:600;cursor:pointer}
+.pdfbtn{white-space:nowrap;display:inline-flex;align-items:center;gap:.45rem;background:var(--blue);color:#fff;border:0;border-radius:.6rem;padding:.5rem .95rem;font:inherit;font-size:.82rem;font-weight:600;cursor:pointer}
 .dvt{width:100%;border-collapse:collapse;font-size:.84rem}.dvt th{font-size:.7rem;text-transform:uppercase;letter-spacing:.04em;color:#64748b;text-align:right;padding:.6rem .8rem;background:#f8fafc;border-bottom:1px solid var(--border);white-space:nowrap}.dvt th:first-child,.dvt td:first-child{text-align:left}.dvt td{text-align:right;padding:.55rem .8rem;border-bottom:1px solid #f1f5f9;font-variant-numeric:tabular-nums}.dvt td:first-child{font-weight:600;color:#0f172a}.dvt tr.tot td{font-weight:800;background:#f1f5f9;border-bottom:0}.dvt .up{color:#15803d;font-weight:700}.dvt .dn{color:#b91c1c;font-weight:700}.dvt .bar{display:inline-block;height:.4rem;border-radius:99px;background:#3b82f6;vertical-align:middle;margin-left:.4rem}
 .dvt .bar{display:inline-block}@media(max-width:640px){.dvt th:nth-child(2),.dvt td:nth-child(2),.dvt th:nth-child(3),.dvt td:nth-child(3),.dvt th:nth-child(8),.dvt td:nth-child(8),.dvt .bar{display:none}.dvt{font-size:.76rem}.dvt th,.dvt td{padding:.5rem .45rem}.dvt th{font-size:.62rem;white-space:normal}.dvt td:first-child{font-size:.72rem;word-break:break-all}}
 .k2{--a:#2563eb;--t:#eff6ff;--g1:#3b82f6;--g2:#2563eb;position:relative;display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"ic main side" "sub sub sub";align-items:center;gap:.15rem .8rem;padding:.8rem 1rem .7rem;border-radius:var(--r);border:1px solid var(--c20);background:linear-gradient(135deg,var(--t) 0%,#fff 75%);box-shadow:0 1px 2px rgba(15,23,42,.04);overflow:hidden;opacity:0;transform:translateY(10px);animation:k2in .55s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--d,0)*80ms);transition:transform .2s,box-shadow .2s}
@@ -155,7 +163,7 @@ td.n{color:var(--text);font-weight:600}
 /* responsive */
 @media (max-width:960px){.kpi-row{grid-template-columns:repeat(2,1fr)}.grid-main,.grid-2{grid-template-columns:1fr}.footer-bar{grid-template-columns:repeat(2,1fr)}.fc:nth-child(2){border-right:0}.fc:nth-child(-n+2){border-bottom:1px solid var(--border)}}
 @media (max-width:640px){.detail,.tw:has(.detail){display:none}.dcards{display:block}.plan-list{grid-template-columns:1fr}body{padding:.75rem .6rem 1.5rem}.topbar{padding:.85rem .9rem}.title{font-size:1.15rem}.logo{width:2.6rem;height:2.6rem}
-.tright{width:100%}.kpi{padding:.9rem 1rem}.kpi-num{font-size:1.8rem}.card-body{padding:.9rem}.card-head{padding:.75rem .9rem}.chart-wrap{height:13rem}.donut-wrap{width:10rem;height:10rem}}
+.tb-act{width:100%;gap:.45rem}.tb-act .pdfbtn{padding:.5rem .6rem}.tb-act .jwrap,.tb-act #pdf{flex:1}.tb-act .pdfbtn{width:100%;justify-content:center}.tb-sync{width:100%}.kpi{padding:.9rem 1rem}.kpi-num{font-size:1.8rem}.card-body{padding:.9rem}.card-head{padding:.75rem .9rem}.chart-wrap{height:13rem}.donut-wrap{width:10rem;height:10rem}}
 /* print */
 .print-img{display:none}
 @media print{
@@ -177,15 +185,12 @@ body{background:#fff;padding:0}.page{max-width:none}
 </style></head><body><div class="page">
 
 <div id="g-ov"><div class="topbar">
- <div class="brand"><div class="logo">SDF</div><div><div class="eyebrow">Dashboard · Báo cáo công việc tuần</div><div class="title">VNPT S-Defender</div></div></div>
- <div class="tright">
-  <span class="pill" id="p-own"></span><span class="pill" id="p-week"></span><span class="pill" id="p-dept"></span>
-  <span class="status" id="p-st"></span>
-  <div class="jwrap"><button id="jpg" class="pdfbtn" type="button" aria-haspopup="true" aria-expanded="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>Xuất ảnh JPG</span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="jmenu" id="jmenu" hidden><button type="button" data-g="a4">Báo cáo tổng hợp A4 (1 trang)<small>Tóm gọn nội dung chính, khổ A4 dọc</small></button><button type="button" data-g="g-ov">Ảnh tổng quan<small>Chỉ số, biểu đồ tròn, kết quả hoàn thành</small></button><button type="button" data-g="g-pr">Ảnh tiến độ &amp; theo dõi<small>Đang triển khai, vướng mắc, sắp đến hạn</small></button><button type="button" data-g="g-rv">Ảnh sản lượng &amp; doanh thu<small>Chỉ số, biểu đồ theo tháng, tỉnh, gói</small></button><button type="button" data-g="g-dt">Ảnh danh mục chi tiết<small>Bảng đầy đủ các đầu việc</small></button><button type="button" data-g="all">Ảnh toàn bộ trang<small>Gộp tất cả</small></button></div></div>
-  <button id="pdf" class="pdfbtn" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>Xuất PDF</button>
- </div>
+ <div class="tb-top"><div class="brand"><div class="logo">SDF</div><div><div class="eyebrow">Dashboard · Báo cáo công việc tuần</div><div class="title">VNPT S-Defender</div></div></div>
+  <div class="tb-act"><div class="jwrap"><button id="jpg" class="pdfbtn" type="button" aria-haspopup="true" aria-expanded="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>Xuất ảnh JPG</span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="jmenu" id="jmenu" hidden><button type="button" data-g="a4">Báo cáo tổng hợp A4 (1 trang)<small>Tóm gọn nội dung chính, khổ A4 dọc</small></button><button type="button" data-g="g-ov">Ảnh tổng quan<small>Chỉ số, biểu đồ tròn, kết quả hoàn thành</small></button><button type="button" data-g="g-pr">Ảnh tiến độ &amp; theo dõi<small>Đang triển khai, vướng mắc, sắp đến hạn</small></button><button type="button" data-g="g-rv">Ảnh sản lượng &amp; doanh thu<small>Chỉ số, biểu đồ theo tháng, tỉnh, gói</small></button><button type="button" data-g="g-dt">Ảnh danh mục chi tiết<small>Bảng đầy đủ các đầu việc</small></button><button type="button" data-g="all">Ảnh toàn bộ trang<small>Gộp tất cả</small></button></div></div>
+  <button id="pdf" class="pdfbtn" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>Xuất PDF</button></div></div>
+ <div class="tb-meta"><div class="tb-pills"><span class="pill pl-own" id="p-own"></span><span class="pill pl-week" id="p-week"></span><span class="pill pl-dept" id="p-dept"></span><span class="status" id="p-st"></span></div>
+  <div class="tb-sync noexp" id="p-sync"><span class="pulse"></span><span id="p-sync-t">Đang đồng bộ…</span></div></div>
 </div>
-
 <div class="toolbar noexp"><div class="tabs"><a href="#g-ov">Tổng quan</a><a href="#g-pr">Tiến độ</a><a href="#g-rv">Doanh thu</a><a href="#g-dt">Chi tiết</a></div><div class="tbtns"><button type="button" id="colAll">Thu gọn tất cả</button><button type="button" id="expAll">Mở rộng tất cả</button></div></div>
 <div class="grp-label">Tiến độ công việc</div>
 <div class="kpi-row" id="kpis"></div>
@@ -440,8 +445,9 @@ function fromCSV(text){const rows=csvParse(text),h=rows.findIndex(r=>/(^|\s)STT$
   return{name:one(r[1]),owner:(r[2]||'').trim().replace(/\s*\n\s*/g,', '),dept:(r[3]||'').trim(),status:(r[4]||'').trim(),progress:isNaN(p)?null:p,start:(r[6]||'').trim(),deadline:(r[7]||'').trim(),output:one(r[8]),issue:one(r[9])}});
  return{project:D.project,updated:new Date().toLocaleString('vi-VN'),tasks}}
 let HAVE=false;
+function updSync(){const e=$('p-sync-t');if(e)e.textContent='Đồng bộ trực tiếp từ Google Sheet · '+new Date().toLocaleTimeString('vi-VN',{hour:'2-digit',minute:'2-digit',second:'2-digit'})}
 async function fetchData(){
- if(CFG.SHEET_CSV){try{const u=CFG.SHEET_CSV+(CFG.SHEET_CSV.includes('?')?'&':'?')+'t='+Date.now();const r=await fetch(u,{cache:'no-store'});if(r.ok){const d=fromCSV(await r.text());HAVE=true;return d}}catch(e){}}
+ if(CFG.SHEET_CSV){try{const u=CFG.SHEET_CSV+(CFG.SHEET_CSV.includes('?')?'&':'?')+'t='+Date.now();const r=await fetch(u,{cache:'no-store'});if(r.ok){const d=fromCSV(await r.text());HAVE=true;updSync();return d}}catch(e){}}
  if(HAVE)throw new Error('offline');
  const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('data');return r.json()}
 
