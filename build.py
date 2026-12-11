@@ -43,6 +43,8 @@ svg{flex:none}
 .pulse{width:.5rem;height:.5rem;border-radius:50%;background:currentColor;animation:pulse 2s infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
 .pdfbtn{display:inline-flex;align-items:center;gap:.45rem;background:var(--blue);color:#fff;border:0;border-radius:.6rem;padding:.5rem .95rem;font:inherit;font-size:.82rem;font-weight:600;cursor:pointer}
+.dvt{width:100%;border-collapse:collapse;font-size:.84rem}.dvt th{font-size:.7rem;text-transform:uppercase;letter-spacing:.04em;color:#64748b;text-align:right;padding:.6rem .8rem;background:#f8fafc;border-bottom:1px solid var(--border);white-space:nowrap}.dvt th:first-child,.dvt td:first-child{text-align:left}.dvt td{text-align:right;padding:.55rem .8rem;border-bottom:1px solid #f1f5f9;font-variant-numeric:tabular-nums}.dvt td:first-child{font-weight:600;color:#0f172a}.dvt tr.tot td{font-weight:800;background:#f1f5f9;border-bottom:0}.dvt .up{color:#15803d;font-weight:700}.dvt .dn{color:#b91c1c;font-weight:700}.dvt .bar{display:inline-block;height:.4rem;border-radius:99px;background:#3b82f6;vertical-align:middle;margin-left:.4rem}
+.dvt .bar{display:inline-block}@media(max-width:640px){.dvt th:nth-child(2),.dvt td:nth-child(2),.dvt th:nth-child(3),.dvt td:nth-child(3),.dvt th:nth-child(8),.dvt td:nth-child(8),.dvt .bar{display:none}.dvt{font-size:.76rem}.dvt th,.dvt td{padding:.5rem .45rem}.dvt th{font-size:.62rem;white-space:normal}.dvt td:first-child{font-size:.72rem;word-break:break-all}}
 .grp-label{font-weight:800;font-size:.95rem;color:#1e3a8a;margin:.15rem 0 .55rem;display:flex;gap:.6rem;align-items:baseline}.grp-label small{font-weight:500;font-size:.76rem;color:#64748b}
 .toolbar{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap;margin:-.3rem 0 .9rem}.tabs{display:flex;gap:.4rem;flex-wrap:wrap}.tabs a{font-size:.8rem;font-weight:600;color:#1e40af;background:#e8f0ff;border-radius:999px;padding:.28rem .8rem;text-decoration:none}.tabs a:hover{background:#d6e4ff}
 .tbtns{display:flex;gap:.4rem}.tbtns button,.msel{font:inherit;font-size:.78rem;font-weight:600;color:#334155;background:#fff;border:1px solid var(--border);border-radius:.55rem;padding:.3rem .7rem;cursor:pointer}.tbtns button:hover,.msel:hover{background:#f1f5f9}
@@ -205,7 +207,11 @@ body{background:#fff;padding:0}.page{max-width:none}
   <div class="card"><div class="card-head"><div class="card-title" id="rv-tt">Top 10 tỉnh theo sản lượng</div><select id="rv-msel" class="msel" aria-label="Chọn tháng"></select></div><div class="card-body"><div class="chart-wrap" style="height:19rem"><canvas id="rv-t"></canvas></div></div></div>
   <div class="card"><div class="card-head"><div class="card-title">Top 10 tỉnh theo doanh thu gói cước lũy kế (triệu đồng)</div></div><div class="card-body"><div class="chart-wrap" style="height:19rem"><canvas id="rv-p"></canvas></div></div></div>
  </div>
- <div class="card"><div class="card-head"><div class="card-title">Cơ cấu sản lượng theo gói</div></div><div class="card-body"><div class="chart-wrap" style="height:14rem"><canvas id="rv-g"></canvas></div><div class="legend-row" id="rv-gl"></div></div></div>
+ <div class="grid-2" style="margin-bottom:.9rem">
+  <div class="card"><div class="card-head"><div class="card-title">Doanh thu gói cước theo dịch vụ &amp; tháng (triệu đồng)</div></div><div class="card-body"><div class="chart-wrap" style="height:20rem"><canvas id="rv-d"></canvas></div></div></div>
+  <div class="card"><div class="card-head"><div class="card-title">Cơ cấu sản lượng theo gói</div></div><div class="card-body"><div class="chart-wrap" style="height:16rem"><canvas id="rv-g"></canvas></div><div class="legend-row" id="rv-gl"></div></div></div>
+ </div>
+ <div class="card"><div class="card-head"><div class="card-title">Doanh thu theo từng dịch vụ (gói cước)</div></div><div class="card-body" style="padding:0"><div class="tw"><table class="dvt"><thead><tr><th>Dịch vụ</th><th>Đơn giá PB (đ)</th><th>SL lũy kế</th><th>DT gói cước lũy kế</th><th>Tỉ trọng</th><th>DT gói cước <span id="dv-l">T11</span></th><th>So với <span id="dv-p">T10</span></th><th>DT dịch vụ lũy kế</th></tr></thead><tbody id="dv-body"></tbody></table></div></div></div>
  <div class="note" id="rv-note" style="text-align:left;margin-top:.6rem"></div>
 </div>
 <div id="g-dt"><div class="card" style="margin-bottom:.9rem"><div class="card-head"><div class="card-title"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg>Danh sách chi tiết đầu việc</div><div style="display:flex;align-items:center;gap:.6rem"><span class="count" id="c-all"></span><button id="tgd" class="tgbtn" type="button" aria-expanded="false">Hiện</button></div></div><div id="dbody" hidden>
@@ -419,7 +425,7 @@ async function fetchData(){
  const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('data');return r.json()}
 
 const MN=m=>'T'+parseInt(m);
-const fm=n=>n>=1e9?(n/1e9).toFixed(2).replace('.',',')+' tỷ':n>=1e6?Math.round(n/1e6).toLocaleString('vi-VN')+' triệu':Math.round(n).toLocaleString('vi-VN');
+const fm=n=>n>=1e9?(n/1e9).toFixed(2).replace('.',',')+' tỷ':n>=1e6?Math.round(n/1e6).toLocaleString('vi-VN')+' triệu':Math.round(n).toLocaleString('vi-VN')+' đ';
 const nf=n=>Math.round(n).toLocaleString('vi-VN');
 const pc=(a,b)=>b?((a-b)/b*100):0;
 const sgn=v=>(v>=0?'+':'−')+Math.abs(v).toFixed(1).replace('.',',')+'%';
@@ -444,7 +450,7 @@ function renderRev(){
   options:{...base,plugins:{legend:{position:'bottom',labels:{boxWidth:10,font:{size:11}}},tooltip:tt(c=>' '+c.dataset.label+': '+nf(c.raw)+' triệu')},scales:{...ax,y:{...ax.y,ticks:{...ax.y.ticks,callback:v=>nf(v)}}}}});
  draw('rv-s',{type:'bar',data:{labels:lab,datasets:[{label:'Sản lượng',data:M.map(r=>r[iSL]),backgroundColor:'#8b5cf6',borderRadius:5,maxBarThickness:48}]},
   options:{...base,plugins:{legend:{display:false},tooltip:tt(c=>' '+nf(c.raw)+' gói')},scales:{...ax,y:{...ax.y,ticks:{...ax.y.ticks,callback:v=>nf(v)}}}}});
- renderTop();
+ renderTop();renderDV();
  const P=REV.P.slice(1).filter(r=>!/^tổng$/i.test(r[0])).sort((a,b)=>b[3]-a[3]).slice(0,10);
  draw('rv-p',{type:'bar',data:{labels:P.map(r=>r[0]),datasets:[{label:'DT gói cước',data:P.map(r=>Math.round(r[3]/1e6)),backgroundColor:'#3b82f6',borderRadius:5,maxBarThickness:22}]},
   options:{...base,indexAxis:'y',plugins:{legend:{display:false},tooltip:tt(c=>' '+nf(c.raw)+' triệu · '+nf(P[c.dataIndex][1])+' gói')},scales:{x:{...ax.y,ticks:{...ax.y.ticks,callback:v=>nf(v)}},y:{grid:{display:false},ticks:{color:'#475569',font:{size:11}}}}}});
@@ -455,6 +461,22 @@ function renderRev(){
  $('rv-note').textContent='Nguồn: file Sản lượng S-Defender theo tỉnh theo tháng (v8). DT dịch vụ = sản lượng × đơn giá phân bổ; DT gói cước theo giá bán.';
 }
 
+
+const FAM=n=>/SDE125/.test(n)?'SDE125':/SCAM99/.test(n)?'SCAM99':/SDE35/.test(n)?'SDE35':/SDE10/.test(n)?'SDE10':'Khác';
+function renderDV(){const D2=REV.D;if(!D2||D2.length<3)return;const h=D2[0];
+ const sl=h.map((x,i)=>({i,m:(String(x).match(/^SL (\d{2}\/\d{4})$/)||[])[1]})).filter(c=>c.m),dc=h.map((x,i)=>({i,m:(String(x).match(/^DT gói cước (\d{2}\/\d{4})/)||[])[1]})).filter(c=>c.m);
+ const rows=D2.slice(1).filter(r=>!/^tổng$/i.test(r[0])&&r[0]);if(!rows.length||!dc.length)return;
+ const sum=(r,cs)=>cs.reduce((a,c)=>a+(+r[c.i]||0),0),lastC=dc[dc.length-1],prevC=dc[dc.length-2];
+ const tot=rows.reduce((a,r)=>a+sum(r,dc),0),totL=rows.reduce((a,r)=>a+(+r[lastC.i]||0),0),totP=prevC?rows.reduce((a,r)=>a+(+r[prevC.i]||0),0):0;
+ $('dv-l').textContent='T'+parseInt(lastC.m);$('dv-p').textContent=prevC?'T'+parseInt(prevC.m):'';
+ const ord=rows.slice().sort((a,b)=>sum(b,dc)-sum(a,dc)),mx=Math.max(...ord.map(r=>sum(r,dc)))||1;
+ const chg=(a,b)=>b?`<span class="${a>=b?'up':'dn'}">${sgn(pc(a,b))}</span>`:'–';
+ $('dv-body').innerHTML=ord.map(r=>{const t=sum(r,dc),l=+r[lastC.i]||0,p=prevC?+r[prevC.i]||0:0;return `<tr><td>${esc(r[0])}</td><td>${nf(r[1])}</td><td>${nf(sum(r,sl))}</td><td>${fm(t)}<span class="bar" style="width:${Math.max(2,t/mx*60)}px"></span></td><td>${tot?(t/tot*100).toFixed(1).replace('.',','):0}%</td><td>${fm(l)}</td><td>${chg(l,p)}</td><td>${fm(rows.length?(+r[h.findIndex(x=>/^DT dịch vụ lũy/.test(x))]||0):0)}</td></tr>`}).join('')+
+  `<tr class="tot"><td>Tổng</td><td></td><td>${nf(rows.reduce((a,r)=>a+sum(r,sl),0))}</td><td>${fm(tot)}</td><td>100%</td><td>${fm(totL)}</td><td>${chg(totL,totP)}</td><td>${fm(rows.reduce((a,r)=>a+(+r[h.findIndex(x=>/^DT dịch vụ lũy/.test(x))]||0),0))}</td></tr>`;
+ const fams=['SDE125','SDE10','SCAM99','SDE35','Khác'],fc={'SDE125':'#34d399','SDE10':'#3b82f6','SCAM99':'#f59e0b','SDE35':'#8b5cf6','Khác':'#94a3b8'};
+ draw('rv-d',{type:'bar',data:{labels:dc.map(c=>'T'+parseInt(c.m)),datasets:fams.map(f=>({label:f,data:dc.map(c=>Math.round(rows.filter(r=>FAM(r[0])===f).reduce((a,r)=>a+(+r[c.i]||0),0)/1e6)),backgroundColor:fc[f],borderRadius:3,borderSkipped:false,stack:'s'})).filter(d=>d.data.some(v=>v>0))},
+  options:{responsive:true,maintainAspectRatio:false,animation:{duration:500},plugins:{legend:{position:'bottom',labels:{boxWidth:10,font:{size:11}}},tooltip:{...tt(c=>' '+c.dataset.label+': '+nf(c.raw)+' triệu'),mode:'index'}},
+   scales:{x:{stacked:true,grid:{display:false},ticks:{color:'#475569',font:{size:11}}},y:{stacked:true,beginAtZero:true,grid:{color:'#f1f5f9'},ticks:{color:'#94a3b8',font:{size:11},callback:v=>nf(v)}}}}})}
 let selM=null;
 function renderTop(){const Mx=REV.M;if(!Mx||Mx.length<3)return;const h=Mx[0],cols=h.map((x,i)=>({i,m:(String(x).match(/(\d{2}\/\d{4})/)||[])[1],lk:/lũy/i.test(x)})).filter(c=>c.m||c.lk);
  const sel=$('rv-msel');if(!cols.some(c=>String(c.i)===selM)){const last=cols.filter(c=>c.m).pop();selM=String(last.i)}
@@ -471,8 +493,8 @@ const num=x=>{const v=parseInt(String(x==null?'':x).replace(/[^\d-]/g,''),10);re
 async function fetchTab(name,numFrom){const r=await fetch(SHEET_BASE+encodeURIComponent(name)+'&t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('rev');
  const rows=csvParse(await r.text()).filter(x=>(x[0]||'').trim());if(rows.length<2)throw new Error('rev');
  return rows.map((x,i)=>i===0?x.map(c=>c.trim()):x.map((c,j)=>j<numFrom?c.trim():num(c)))}
-async function chkRev(){try{const[T,P,G,M]=await Promise.all([fetchTab('DT theo tháng',1),fetchTab('DT theo tỉnh',1),fetchTab('DT theo gói',1),fetchTab('SL tỉnh theo tháng',1)]);
- const nr={T,P,G,M};if(JSON.stringify(nr)!==JSON.stringify(REV)){REV=nr;renderRev()}}catch(e){}}
+async function chkRev(){try{const[T,P,G,M,D]=await Promise.all([fetchTab('DT theo tháng',1),fetchTab('DT theo tỉnh',1),fetchTab('DT theo gói',1),fetchTab('SL tỉnh theo tháng',1),fetchTab('DT theo dịch vụ',1)]);
+ const nr={T,P,G,M,D};if(JSON.stringify(nr)!==JSON.stringify(REV)){REV=nr;renderRev()}}catch(e){}}
 
 const CKEY='sd_collapsed_v1';let CS={};try{CS=JSON.parse(localStorage.getItem(CKEY))||{}}catch(e){}
 const CHEV='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
