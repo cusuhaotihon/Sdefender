@@ -428,7 +428,7 @@ $('pdf').onclick=async()=>{const b=$('pdf'),lb=b.querySelector('span')||b,old=b.
   const d=new Date();pdf.save('SDF-bao-cao-A4-'+d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'.pdf')
  }catch(e){alert('Không tạo được PDF, vui lòng thử lại.')}
  b.disabled=false;b.innerHTML=old};
-const CFG={SHEET_CSV:"https://docs.google.com/spreadsheets/d/1k5snpTpM2oBhgFpBUCNR3eMuyyVfNMxFkv6vLf7oSn8/gviz/tq?tqx=out:csv&gid=0",POLL_MS:15000};
+const CFG={SHEET_CSV:"https://docs.google.com/spreadsheets/d/1k5snpTpM2oBhgFpBUCNR3eMuyyVfNMxFkv6vLf7oSn8/gviz/tq?tqx=out:csv&gid=0",POLL_MS:5000,REV_MS:20000,VER_MS:10000};
 function csvParse(t){const rows=[];let r=[],c='',q=false;for(let i=0;i<t.length;i++){const ch=t[i];
  if(q){if(ch==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}
  else if(ch==='"')q=true;else if(ch===','){r.push(c);c=''}
@@ -439,8 +439,10 @@ function fromCSV(text){const rows=csvParse(text),h=rows.findIndex(r=>/(^|\s)STT$
  const tasks=rows.slice(h+1).filter(r=>(r[1]||'').trim()&&!(r[1]||'').trim().startsWith('[')&&(r[0]||'').trim().toLowerCase()!=='x').map(r=>{const p=parseFloat((r[5]||'').replace('%','').replace(',','.'));
   return{name:one(r[1]),owner:(r[2]||'').trim().replace(/\s*\n\s*/g,', '),dept:(r[3]||'').trim(),status:(r[4]||'').trim(),progress:isNaN(p)?null:p,start:(r[6]||'').trim(),deadline:(r[7]||'').trim(),output:one(r[8]),issue:one(r[9])}});
  return{project:D.project,updated:new Date().toLocaleString('vi-VN'),tasks}}
+let HAVE=false;
 async function fetchData(){
- if(CFG.SHEET_CSV){try{const u=CFG.SHEET_CSV+(CFG.SHEET_CSV.includes('?')?'&':'?')+'t='+Date.now();const r=await fetch(u,{cache:'no-store'});if(r.ok)return fromCSV(await r.text())}catch(e){}}
+ if(CFG.SHEET_CSV){try{const u=CFG.SHEET_CSV+(CFG.SHEET_CSV.includes('?')?'&':'?')+'t='+Date.now();const r=await fetch(u,{cache:'no-store'});if(r.ok){const d=fromCSV(await r.text());HAVE=true;return d}}catch(e){}}
+ if(HAVE)throw new Error('offline');
  const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('data');return r.json()}
 
 
@@ -538,7 +540,7 @@ async function fetchTab(name,numFrom){const r=await fetch(SHEET_BASE+encodeURICo
  const rows=csvParse(await r.text()).filter(x=>(x[0]||'').trim());if(rows.length<2)throw new Error('rev');
  return rows.map((x,i)=>i===0?x.map(c=>c.trim()):x.map((c,j)=>j<numFrom?c.trim():num(c)))}
 async function chkRev(){try{const[T,P,G,M,D]=await Promise.all([fetchTab('DT theo tháng',1),fetchTab('DT theo tỉnh',1),fetchTab('DT theo gói',1),fetchTab('SL tỉnh theo tháng',1),fetchTab('DT theo dịch vụ',1)]);
- const nr={T,P,G,M,D};if(JSON.stringify(nr)!==JSON.stringify(REV)){REV=nr;renderRev()}}catch(e){}}
+ const nr={T,P,G,M,D};if(JSON.stringify(nr)!==JSON.stringify(REV)){REV=nr;renderRev();saveCache()}}catch(e){}}
 
 const CKEY='sd_collapsed_v1';let CS={};try{CS=JSON.parse(localStorage.getItem(CKEY))||{}}catch(e){}
 const CHEV='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
@@ -558,6 +560,7 @@ const BUILD='__BUILD__';
 let verShown=false;
 async function checkVer(){if(verShown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(j.v&&j.v!==BUILD){verShown=true;verPopup()}}catch(e){}}
 function verPopup(){const el=document.createElement('div');el.id='ver';el.className='ov';el.innerHTML='<div class="pop" role="dialog"><h3>Có phiên bản mới</h3><p>Giao diện dashboard vừa được cập nhật.</p><button id="verok">Tải lại để dùng bản mới</button> <button id="verno" class="ghost">Để sau</button></div>';document.body.appendChild(el);$('verok').onclick=()=>location.reload();$('verno').onclick=()=>el.remove()}
+function saveCache(){try{localStorage.setItem('sd_cache_v1',JSON.stringify({D,REV}))}catch(e){}}
 const KEY='sd_snapshot_v2';
 const sig=d=>JSON.stringify(d.tasks);
 function diff(a,b){const out=[],m=new Map(a.map(t=>[t.name,t]));
@@ -575,11 +578,12 @@ function popup(changes){const old=$('upd');if(old)old.remove();
 async function check(){try{const nd=await fetchData();let old=null;try{old=JSON.parse(localStorage.getItem(KEY))}catch(e){}
  if(sig(nd)===sig(D)&&old&&sig(old)===sig(nd))return;
  const base=old||D,ch=diff(base.tasks,nd.tasks);
- const changed=sig(nd)!==sig(D);D=nd;if(changed)render();
+ const changed=sig(nd)!==sig(D);D=nd;if(changed){render();saveCache()}
  if(old&&ch.length)popup(ch);
  try{localStorage.setItem(KEY,JSON.stringify({tasks:nd.tasks}))}catch(e){}}catch(e){}}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-render();renderRev();initCollapse();check();checkVer();chkRev();setInterval(()=>{check();checkVer();chkRev()},CFG.POLL_MS);document.addEventListener('visibilitychange',()=>{if(!document.hidden){check();checkVer()}});
+try{const c=JSON.parse(localStorage.getItem('sd_cache_v1')||'null');if(c&&c.D&&Array.isArray(c.D.tasks)&&c.D.tasks.length){D=c.D;HAVE=true}if(c&&c.REV&&c.REV.T&&c.REV.T.length>2)REV=c.REV}catch(e){}
+render();renderRev();initCollapse();check();checkVer();chkRev();setInterval(check,CFG.POLL_MS);setInterval(chkRev,CFG.REV_MS);setInterval(checkVer,CFG.VER_MS);window.addEventListener('focus',()=>{check();chkRev();checkVer()});window.addEventListener('online',()=>{check();chkRev()});document.addEventListener('visibilitychange',()=>{if(!document.hidden){check();checkVer()}});
 </script></body></html>'''
 import time
 B=str(int(time.time()))
