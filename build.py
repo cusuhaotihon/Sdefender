@@ -45,6 +45,24 @@ svg{flex:none}
 .pdfbtn{display:inline-flex;align-items:center;gap:.45rem;background:var(--blue);color:#fff;border:0;border-radius:.6rem;padding:.5rem .95rem;font:inherit;font-size:.82rem;font-weight:600;cursor:pointer}
 .dvt{width:100%;border-collapse:collapse;font-size:.84rem}.dvt th{font-size:.7rem;text-transform:uppercase;letter-spacing:.04em;color:#64748b;text-align:right;padding:.6rem .8rem;background:#f8fafc;border-bottom:1px solid var(--border);white-space:nowrap}.dvt th:first-child,.dvt td:first-child{text-align:left}.dvt td{text-align:right;padding:.55rem .8rem;border-bottom:1px solid #f1f5f9;font-variant-numeric:tabular-nums}.dvt td:first-child{font-weight:600;color:#0f172a}.dvt tr.tot td{font-weight:800;background:#f1f5f9;border-bottom:0}.dvt .up{color:#15803d;font-weight:700}.dvt .dn{color:#b91c1c;font-weight:700}.dvt .bar{display:inline-block;height:.4rem;border-radius:99px;background:#3b82f6;vertical-align:middle;margin-left:.4rem}
 .dvt .bar{display:inline-block}@media(max-width:640px){.dvt th:nth-child(2),.dvt td:nth-child(2),.dvt th:nth-child(3),.dvt td:nth-child(3),.dvt th:nth-child(8),.dvt td:nth-child(8),.dvt .bar{display:none}.dvt{font-size:.76rem}.dvt th,.dvt td{padding:.5rem .45rem}.dvt th{font-size:.62rem;white-space:normal}.dvt td:first-child{font-size:.72rem;word-break:break-all}}
+.k2{--a:#2563eb;--t:#eff6ff;--g1:#3b82f6;--g2:#2563eb;position:relative;display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"ic main side" "sub sub sub";align-items:center;gap:.15rem .8rem;padding:.8rem 1rem .7rem;border-radius:var(--r);border:1px solid var(--c20);background:linear-gradient(135deg,var(--t) 0%,#fff 75%);box-shadow:0 1px 2px rgba(15,23,42,.04);overflow:hidden;opacity:0;transform:translateY(10px);animation:k2in .55s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--d,0)*80ms);transition:transform .2s,box-shadow .2s}
+.k2:hover{transform:translateY(-3px);box-shadow:0 10px 24px var(--c22)}
+.k2::after{content:'';position:absolute;right:-1.6rem;top:-1.6rem;width:5.2rem;height:5.2rem;border-radius:50%;background:radial-gradient(circle,var(--c14),rgba(255,255,255,0) 70%);pointer-events:none}
+.k2-ic{grid-area:ic;width:2.7rem;height:2.7rem;border-radius:.85rem;display:flex;align-items:center;justify-content:center;color:#fff;background:linear-gradient(135deg,var(--g1),var(--g2));box-shadow:0 4px 10px var(--c35)}
+.k2-ic svg{width:1.35rem;height:1.35rem}
+.k2-main{grid-area:main;min-width:0}
+.k2-num{font-size:1.65rem;font-weight:800;line-height:1.1;letter-spacing:-.02em;color:var(--a);white-space:nowrap}.k2-num small{font-size:.9rem;font-weight:700;margin-left:.1rem}
+.k2-label{font-size:.68rem;color:var(--soft);margin-top:.1rem;font-weight:700;text-transform:uppercase;letter-spacing:.05em}
+.k2-side{grid-area:side;display:flex;align-items:center;justify-content:flex-end;position:relative;z-index:1}
+.k2-sub{grid-area:sub;font-size:.74rem;color:var(--muted);margin-top:.35rem;padding-top:.4rem;border-top:1px dashed var(--c22)}
+.k2 .chip{display:inline-flex;align-items:center;gap:.2rem;font-size:.76rem;font-weight:800;border-radius:999px;padding:.18rem .55rem}.k2 .chip.up{background:#dcfce7;color:#15803d}.k2 .chip.dn{background:#fee2e2;color:#b91c1c}.k2 .chip svg{width:.8rem;height:.8rem}
+.spark path.ln{fill:none;stroke:var(--a);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:var(--len,200);stroke-dashoffset:var(--len,200);animation:k2draw 1.1s .3s ease forwards}.spark path.ar{fill:var(--c16);opacity:0;animation:k2fade .6s .9s ease forwards}.spark circle{fill:var(--a);opacity:0;animation:k2fade .3s 1.2s ease forwards}
+.ring circle.bg{stroke:var(--c15)}.ring circle.fg{stroke:var(--a);transition:stroke-dashoffset 1.1s .25s cubic-bezier(.2,.8,.2,1)}
+.ic-spin svg{animation:k2spin 3.2s linear infinite}.ic-wig svg{animation:k2wig 2.4s ease-in-out infinite}.ic-pop svg{animation:k2pop .6s .35s cubic-bezier(.3,1.6,.5,1) both}.ic-bob svg{animation:k2bob 2.2s ease-in-out infinite}
+@keyframes k2in{to{opacity:1;transform:none}}@keyframes k2draw{to{stroke-dashoffset:0}}@keyframes k2fade{to{opacity:1}}@keyframes k2spin{to{transform:rotate(360deg)}}@keyframes k2pop{from{transform:scale(.2) rotate(-30deg)}to{transform:none}}@keyframes k2bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-2.5px)}}@keyframes k2wig{0%,86%,100%{transform:rotate(0)}90%{transform:rotate(-10deg)}94%{transform:rotate(9deg)}97%{transform:rotate(-5deg)}}
+html.noanim .k2,html.noanim .k2 *{animation:none!important;transition:none!important;opacity:1!important;transform:none!important}html.noanim .spark path.ln{stroke-dashoffset:0!important}html.noanim .spark path.ar,html.noanim .spark circle{opacity:1!important}
+@media(prefers-reduced-motion:reduce){.k2,.k2 *{animation:none!important;transition:none!important;opacity:1!important;transform:none!important}.spark path.ln{stroke-dashoffset:0}}
+@media(max-width:640px){.k2{padding:.65rem .75rem .6rem;gap:.1rem .55rem}.k2-ic{width:2.3rem;height:2.3rem}.k2-num{font-size:1.3rem}.k2-label{font-size:.6rem}.k2-sub{font-size:.68rem}.k2-side .spark{display:none}.k2-side{align-self:start}}
 .grp-label{font-weight:800;font-size:.95rem;color:#1e3a8a;margin:.15rem 0 .55rem;display:flex;gap:.6rem;align-items:baseline}.grp-label small{font-weight:500;font-size:.76rem;color:#64748b}
 .toolbar{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap;margin:-.3rem 0 .9rem}.tabs{display:flex;gap:.4rem;flex-wrap:wrap}.tabs a{font-size:.8rem;font-weight:600;color:#1e40af;background:#e8f0ff;border-radius:999px;padding:.28rem .8rem;text-decoration:none}.tabs a:hover{background:#d6e4ff}
 .tbtns{display:flex;gap:.4rem}.tbtns button,.msel{font:inherit;font-size:.78rem;font-weight:600;color:#334155;background:#fff;border:1px solid var(--border);border-radius:.55rem;padding:.3rem .7rem;cursor:pointer}.tbtns button:hover,.msel:hover{background:#f1f5f9}
@@ -259,12 +277,13 @@ function render(){
  const st=late.length?['red','Cần xử lý']:(risks.length||soon.length)?['yellow','Chú ý']:['green','Ổn định'];
  $('p-st').className='status '+st[0];$('p-st').innerHTML='<span class="pulse"></span>'+st[1];
  // kpis
- const k=(c,ic,num,lab,sub)=>`<div class="kpi" style="--a:var(--${c});--ag:var(--${c}-g)"><div class="kpi-ic">${ic}</div><div class="kpi-num">${num}</div><div class="kpi-label">${lab}</div><div class="kpi-sub">${sub}</div></div>`;
- $('kpis').innerHTML=
-  k('green',IC.ok,done.length,'Việc hoàn thành','Tổng: '+n+' đầu việc')+
-  k('blue',IC.run,act.length,'Đang triển khai','TB tiến độ: '+Math.round(avgAct)+'%')+
-  k('yellow',IC.warn,risks.length+late.length,'Rủi ro cần xử lý',risks.length?risks.length+' vướng mắc'+(late.length?' · '+late.length+' trễ hạn':''):(late.length?late.length+' việc trễ hạn':'Không có vướng mắc'))+
-  k('purple',IC.tgt,rate+'<small>%</small>','Tỉ lệ hoàn thành',done.length+'/'+n+' đầu việc xong');
+ const nrisk=risks.length+late.length;
+ $('kpis').innerHTML=[
+  {c:'green',icon:KI.ok,anim:'ic-pop',to:done.length,kind:'int',label:'Việc hoàn thành',sub:'Tổng: '+n+' đầu việc'},
+  {c:'blue',icon:KI.run,anim:'ic-spin',to:act.length,kind:'int',label:'Đang triển khai',sub:'TB tiến độ: '+Math.round(avgAct)+'%',side:ringSVG(avgAct)},
+  nrisk?{c:'amber',icon:KI.warn,anim:'ic-wig',to:nrisk,kind:'int',label:'Rủi ro cần xử lý',sub:risks.length?risks.length+' vướng mắc'+(late.length?' · '+late.length+' trễ hạn':''):late.length+' việc trễ hạn'}:{c:'green',icon:KI.shield,anim:'ic-pop',to:0,kind:'int',label:'Rủi ro cần xử lý',sub:'Không có vướng mắc'},
+  {c:'purple',icon:KI.pie,anim:'ic-bob',to:rate,kind:'pct',label:'Tỉ lệ hoàn thành',sub:done.length+'/'+n+' đầu việc xong',side:ringSVG(rate)}
+ ].map(tile).join('');animateTiles($('kpis'));
  // donut
  const sts=Object.keys(SC).map(s=>({s,v:T.filter(t=>t.status===s).length})).filter(x=>x.v);
  $('d-pct').textContent=rate+'%';
@@ -388,10 +407,10 @@ jm.onclick=async e=>{const bt=e.target.closest('button[data-g]');if(!bt)return;c
   const d=new Date(),a=document.createElement('a');a.download='SDF-bao-cao-A4-'+d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'.jpg';a.href=cv.toDataURL('image/jpeg',.95);document.body.appendChild(a);a.click();a.remove()}
   catch(err){alert('Không tạo được ảnh, vui lòng thử lại.')}jb.disabled=false;lb.textContent=old;return}
  let el=g==='all'?document.querySelector('.page'):$(g),pp,ph=null,wasC=[];const rvk=$('rvk');
- const rs=()=>{if(ph){ph.parentNode.insertBefore(rvk,ph);ph.remove();ph=null}wasC.forEach(c=>c.classList.add('collapsed'));wasC=[];resizeCharts()};
+ const rs=()=>{document.documentElement.classList.remove('noanim');if(ph){ph.parentNode.insertBefore(rvk,ph);ph.remove();ph=null}wasC.forEach(c=>c.classList.add('collapsed'));wasC=[];resizeCharts()};
  try{await loadH2C();if(g==='g-dt'||g==='all')db.hidden=false;
   if(g==='g-rv'){ph=document.createComment('');rvk.parentNode.insertBefore(ph,rvk);el.insertBefore(rvk,el.firstChild)}
-  wasC=[...document.querySelectorAll('.card.collapsed')];wasC.forEach(c=>c.classList.remove('collapsed'));resizeCharts();
+  document.documentElement.classList.add('noanim');wasC=[...document.querySelectorAll('.card.collapsed')];wasC.forEach(c=>c.classList.remove('collapsed'));resizeCharts();
   pp=el.style.cssText;el.style.padding='20px';el.style.background='#eef2f7';await new Promise(r=>setTimeout(r,300));
   const cv=await html2canvas(el,{scale:Math.min(2,Math.max(1,2000/el.scrollWidth)),backgroundColor:'#eef2f7',useCORS:true,logging:false,ignoreElements:n=>n.classList&&(n.classList.contains('pdfbtn')||n.classList.contains('jwrap')||n.classList.contains('noexp')||n.classList.contains('cbtn')||n.classList.contains('msel')||n.classList.contains('tgbtn')||n.classList.contains('ov'))});
   const d=new Date(),a=document.createElement('a');a.download='SDF-'+GN[g]+'-'+d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'.jpg';
@@ -424,6 +443,31 @@ async function fetchData(){
  if(CFG.SHEET_CSV){try{const u=CFG.SHEET_CSV+(CFG.SHEET_CSV.includes('?')?'&':'?')+'t='+Date.now();const r=await fetch(u,{cache:'no-store'});if(r.ok)return fromCSV(await r.text())}catch(e){}}
  const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('data');return r.json()}
 
+
+const KI={
+ ok:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M22 11.08V12a10 10 0 11-5.93-9.14"/><path d="M22 4L12 14.01l-3-3"/></svg>',
+ run:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 11-6.2-8.55"/><path d="M21 3v6h-6"/></svg>',
+ warn:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 4h.01M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg>',
+ shield:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><path d="M9 12l2 2 4-4"/></svg>',
+ pie:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21.21 15.89A10 10 0 118 2.83"/><path d="M22 12A10 10 0 0012 2v10z"/></svg>',
+ cash:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><circle cx="12" cy="12" r="2.5"/><path d="M6 12h.01M18 12h.01"/></svg>',
+ box:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16V8a2 2 0 00-1-1.73l-7-4a2 2 0 00-2 0l-7 4A2 2 0 003 8v8a2 2 0 001 1.73l7 4a2 2 0 002 0l7-4A2 2 0 0021 16z"/><path d="M3.27 6.96L12 12.01l8.73-5.05M12 22.08V12"/></svg>',
+ up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M23 6l-9.5 9.5-5-5L1 18"/><path d="M17 6h6v6"/></svg>',
+ down:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M23 18l-9.5-9.5-5 5L1 6"/><path d="M17 18h6v-6"/></svg>',
+ bars:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>'};
+const KC={green:['#16a34a','#ecfdf5','#34d399','#16a34a'],blue:['#2563eb','#eff6ff','#60a5fa','#2563eb'],amber:['#d97706','#fffbeb','#fbbf24','#d97706'],purple:['#7c3aed','#f5f3ff','#a78bfa','#7c3aed'],orange:['#ea580c','#fff7ed','#fb923c','#ea580c'],red:['#dc2626','#fef2f2','#f87171','#dc2626']};
+function sparkSVG(v){const w=92,h=36,p=4,mx=Math.max(...v)||1,mn=Math.min(...v,0),pts=v.map((y,i)=>[p+i*(w-2*p)/Math.max(1,v.length-1),h-p-(y-mn)/(mx-mn||1)*(h-2*p)]);
+ const d=pts.map((q,i)=>(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)).join(' '),len=Math.round(pts.reduce((a,q,i)=>i?a+Math.hypot(q[0]-pts[i-1][0],q[1]-pts[i-1][1]):0,0))+4,l=pts[pts.length-1];
+ return `<svg class="spark" width="92" height="36" viewBox="0 0 ${w} ${h}" style="--len:${len}" aria-hidden="true"><path class="ar" d="${d} L${l[0].toFixed(1)} ${h} L${pts[0][0].toFixed(1)} ${h} Z"/><path class="ln" d="${d}"/><circle cx="${l[0].toFixed(1)}" cy="${l[1].toFixed(1)}" r="3"/></svg>`}
+function ringSVG(pct){const r=18,c=2*Math.PI*r;return `<svg class="ring" width="46" height="46" viewBox="0 0 46 46" aria-hidden="true"><circle class="bg" cx="23" cy="23" r="${r}" fill="none" stroke-width="5"/><circle class="fg" cx="23" cy="23" r="${r}" fill="none" stroke-width="5" stroke-linecap="round" transform="rotate(-90 23 23)" stroke-dasharray="${c.toFixed(1)}" stroke-dashoffset="${c.toFixed(1)}" data-off="${(c*(1-Math.min(100,pct)/100)).toFixed(1)}"/></svg>`}
+function tile(o,i){const c=KC[o.c],h=c[0].slice(1),rgb=[0,2,4].map(k=>parseInt(h.substr(k,2),16)).join(','),al=x=>`rgba(${rgb},${x})`;return `<div class="k2" style="--c20:${al(.2)};--c22:${al(.22)};--c14:${al(.14)};--c35:${al(.35)};--c16:${al(.16)};--c15:${al(.15)};--a:${c[0]};--t:${c[1]};--g1:${c[2]};--g2:${c[3]};--d:${i}"><div class="k2-ic ${o.anim||''}">${o.icon}</div><div class="k2-main"><div class="k2-num" data-to="${o.to}" data-kind="${o.kind}">${o.kind==='raw'?o.to:'0'}</div><div class="k2-label">${o.label}</div></div><div class="k2-side">${o.side||''}</div><div class="k2-sub">${o.sub}</div></div>`}
+function chipH(v,ic){return `<span class="chip ${v>=0?'up':'dn'}">${v>=0?KI.up:KI.down}${sgn(v).replace(/^[+−]/,'')}</span>`}
+const KF={int:v=>nf(v),money:v=>fm(v),pct:v=>Math.round(v)+'<small>%</small>',raw:v=>v};
+function animateTiles(root){const rm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ root.querySelectorAll('.k2-num[data-to]').forEach(el=>{const to=+el.dataset.to,f=KF[el.dataset.kind]||KF.int;if(el.dataset.kind==='raw'||rm||!isFinite(to)){el.innerHTML=f(to);return}
+  const d=(parseFloat(getComputedStyle(el.closest('.k2')).getPropertyValue('--d'))||0)*80,t0=performance.now()+d,dur=1000;cancelAnimationFrame(el._r);
+  const step=t=>{const p=Math.min(1,Math.max(0,(t-t0)/dur)),e=1-Math.pow(1-p,3);el.innerHTML=f(to*e);if(p<1)el._r=requestAnimationFrame(step);else el.innerHTML=f(to)};el._r=requestAnimationFrame(step)});
+ root.querySelectorAll('.ring .fg').forEach(c=>requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.strokeDashoffset=c.dataset.off})))}
 const MN=m=>'T'+parseInt(m);
 const fm=n=>n>=1e9?(n/1e9).toFixed(2).replace('.',',')+' tỷ':n>=1e6?Math.round(n/1e6).toLocaleString('vi-VN')+' triệu':Math.round(n).toLocaleString('vi-VN')+' đ';
 const nf=n=>Math.round(n).toLocaleString('vi-VN');
@@ -436,13 +480,13 @@ function renderRev(){
  const last=M[M.length-1],prev=M[M.length-2];
  const iDV=REV.T[0].findIndex(h=>/^DT dịch vụ/.test(h)),iGC=REV.T[0].findIndex(h=>/^DT gói cước/.test(h)),iSL=1,iTS=REV.T[0].findIndex(h=>/trả sau/i.test(h));
  $('rv-range').textContent='Tháng '+M[0][0]+' – '+last[0];
- const k=(c,ic,num,lab,sub)=>`<div class="kpi" style="--a:var(--${c});--ag:var(--${c}-g)"><div class="kpi-ic">${ic}</div><div class="kpi-num" style="font-size:1.75rem">${num}</div><div class="kpi-label">${lab}</div><div class="kpi-sub">${sub}</div></div>`;
  const dg=pc(last[iGC],prev[iGC]),ds=pc(last[iSL],prev[iSL]);
- $('rv-kpis').innerHTML=
-  k('blue',IC.tgt,fm(tot[iGC]),'Doanh thu gói cước lũy kế','DT dịch vụ: '+fm(tot[iDV]))+
-  k('green',IC.ok,nf(tot[iSL]),'Sản lượng lũy kế (gói)','Trả sau: '+nf(tot[iTS]))+
-  k('purple',IC.run,fm(last[iGC]),'DT gói cước '+MN(last[0]),sgn(dg)+' so với '+MN(prev[0]))+
-  k('yellow',IC.run,nf(last[iSL]),'Sản lượng '+MN(last[0]),sgn(ds)+' so với '+MN(prev[0]));
+ $('rv-kpis').innerHTML=[
+  {c:'blue',icon:KI.cash,anim:'ic-bob',to:tot[iGC],kind:'money',label:'DT gói cước lũy kế',sub:'DT dịch vụ: '+fm(tot[iDV]),side:sparkSVG(M.map(r=>r[iGC]))},
+  {c:'green',icon:KI.box,anim:'ic-bob',to:tot[iSL],kind:'int',label:'Sản lượng lũy kế',sub:'Trả sau: '+nf(tot[iTS]),side:sparkSVG(M.map(r=>r[iSL]))},
+  {c:'purple',icon:dg>=0?KI.up:KI.down,anim:'ic-pop',to:last[iGC],kind:'money',label:'DT gói cước '+MN(last[0]),sub:'So với '+MN(prev[0])+': '+fm(prev[iGC]),side:chipH(dg)},
+  {c:'orange',icon:KI.bars,anim:'ic-pop',to:last[iSL],kind:'int',label:'Sản lượng '+MN(last[0]),sub:'So với '+MN(prev[0])+': '+nf(prev[iSL])+' gói',side:chipH(ds)}
+ ].map(tile).join('');animateTiles($('rv-kpis'));
  const lab=M.map(r=>MN(r[0]));
  const ax={y:{beginAtZero:true,grid:{color:'#f1f5f9'},ticks:{color:'#94a3b8',font:{size:11}}},x:{grid:{display:false},ticks:{color:'#475569',font:{size:11}}}};
  const base={responsive:true,maintainAspectRatio:false,animation:{duration:600}};
