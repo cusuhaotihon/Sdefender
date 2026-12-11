@@ -118,7 +118,9 @@ td.n{color:var(--text);font-weight:600}
 .ov{position:fixed;inset:0;background:rgba(15,23,42,.38);display:flex;align-items:flex-start;justify-content:center;padding:4.5rem 1rem;z-index:20}
 .pop{background:#fff;border:1px solid var(--border);border-radius:var(--r);box-shadow:0 12px 40px rgba(0,0,0,.2);max-width:29rem;width:100%;padding:1.25rem 1.4rem;border-top:.25rem solid var(--blue)}
 .pop h3{font-size:1.05rem}.pop p{margin:.15rem 0 .7rem;color:var(--muted);font-size:.78rem}.pop ul{margin:0 0 .9rem;padding-left:1.1rem;font-size:.84rem;max-height:45vh;overflow:auto}.pop li{margin:.3rem 0}
+.pop button.ghost{background:#eef2f7;color:var(--soft)}
 .pop button{background:var(--blue);color:#fff;border:0;border-radius:.5rem;padding:.45rem 1rem;cursor:pointer;font:inherit;font-size:.84rem}
+.tgbtn{background:var(--surface2);border:1px solid var(--border);color:var(--soft);border-radius:.5rem;padding:.25rem .8rem;font:inherit;font-size:.78rem;font-weight:600;cursor:pointer}.tgbtn:hover{background:#eef2f7}
 .dcards{display:none}
 .dc{padding:.85rem .95rem;border-top:1px solid var(--border)}.dc:first-child{border-top:0}
 .dc-top{display:flex;gap:.6rem;align-items:flex-start;justify-content:space-between}
@@ -144,7 +146,7 @@ body{background:#fff;padding:0}.page{max-width:none}
 .grid-2{grid-template-columns:1fr 1fr!important}
 .footer-bar{grid-template-columns:repeat(4,1fr)!important}
 .card,.kpi,.topbar,.footer-bar,.task-row,.plan-row{break-inside:avoid}
-.tw{overflow:visible}.detail{min-width:0}.dcards{display:none!important}.tw:has(.detail){display:block!important}.detail{display:table!important}
+#dbody{display:block!important}.tgbtn{display:none!important}.tw{overflow:visible}.detail{min-width:0}.dcards{display:none!important}.tw:has(.detail){display:block!important}.detail{display:table!important}
 }
 </style></head><body><div class="page">
 
@@ -183,8 +185,8 @@ body{background:#fff;padding:0}.page{max-width:none}
 </div>
 
 
-<div class="card" style="margin-bottom:.9rem"><div class="card-head"><div class="card-title"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg>Danh sách chi tiết đầu việc</div><span class="count" id="c-all"></span></div>
- <div class="tw"><table class="detail"><thead><tr><th>STT</th><th>Đầu việc</th><th>Phụ trách</th><th>Trạng thái</th><th>Tiến độ</th><th>Bắt đầu</th><th>Deadline</th><th>Kết quả / Sản phẩm đầu ra</th></tr></thead><tbody id="all"></tbody></table></div><div class="dcards" id="allm"></div></div>
+<div class="card" style="margin-bottom:.9rem"><div class="card-head"><div class="card-title"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg>Danh sách chi tiết đầu việc</div><div style="display:flex;align-items:center;gap:.6rem"><span class="count" id="c-all"></span><button id="tgd" class="tgbtn" type="button" aria-expanded="false">Hiện</button></div></div><div id="dbody" hidden>
+ <div class="tw"><table class="detail"><thead><tr><th>STT</th><th>Đầu việc</th><th>Phụ trách</th><th>Trạng thái</th><th>Tiến độ</th><th>Bắt đầu</th><th>Deadline</th><th>Kết quả / Sản phẩm đầu ra</th></tr></thead><tbody id="all"></tbody></table></div><div class="dcards" id="allm"></div></div></div>
 <div class="note" id="note"></div>
 </div>
 
@@ -270,6 +272,7 @@ function draw(id,cfg){if(typeof Chart==='undefined')return;if(CH[id])CH[id].dest
 function toImgs(){Object.keys(CH).forEach(id=>{const c=$(id);if(!c||c.parentNode.querySelector('.print-img'))return;const im=new Image();im.className='print-img';im.src=CH[id].toBase64Image();c.parentNode.appendChild(im)})}
 function rmImgs(){document.querySelectorAll('.print-img').forEach(x=>x.remove())}
 window.addEventListener('beforeprint',toImgs);window.addEventListener('afterprint',rmImgs);
+$('tgd').onclick=()=>{const b=$('dbody'),o=b.hidden;b.hidden=!o;$('tgd').textContent=o?'Ẩn':'Hiện';$('tgd').setAttribute('aria-expanded',o)};
 $('pdf').onclick=()=>{const t=document.title,d=new Date();
  document.title='SDF-Tien-do-'+d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
  const back=()=>{document.title=t;window.removeEventListener('afterprint',back)};window.addEventListener('afterprint',back);
@@ -288,6 +291,10 @@ function fromCSV(text){const rows=csvParse(text),h=rows.findIndex(r=>/(^|\s)STT$
 async function fetchData(){
  if(CFG.SHEET_CSV){try{const u=CFG.SHEET_CSV+(CFG.SHEET_CSV.includes('?')?'&':'?')+'t='+Date.now();const r=await fetch(u,{cache:'no-store'});if(r.ok)return fromCSV(await r.text())}catch(e){}}
  const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('data');return r.json()}
+const BUILD='__BUILD__';
+let verShown=false;
+async function checkVer(){if(verShown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(j.v&&j.v!==BUILD){verShown=true;verPopup()}}catch(e){}}
+function verPopup(){const el=document.createElement('div');el.id='ver';el.className='ov';el.innerHTML='<div class="pop" role="dialog"><h3>Có phiên bản mới</h3><p>Giao diện dashboard vừa được cập nhật.</p><button id="verok">Tải lại để dùng bản mới</button> <button id="verno" class="ghost">Để sau</button></div>';document.body.appendChild(el);$('verok').onclick=()=>location.reload();$('verno').onclick=()=>el.remove()}
 const KEY='sd_snapshot_v2';
 const sig=d=>JSON.stringify(d.tasks);
 function diff(a,b){const out=[],m=new Map(a.map(t=>[t.name,t]));
@@ -309,6 +316,9 @@ async function check(){try{const nd=await fetchData();let old=null;try{old=JSON.
  if(old&&ch.length)popup(ch);
  try{localStorage.setItem(KEY,JSON.stringify({tasks:nd.tasks}))}catch(e){}}catch(e){}}
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
-render();check();setInterval(check,CFG.POLL_MS);document.addEventListener('visibilitychange',()=>{if(!document.hidden)check()});
+render();check();checkVer();setInterval(()=>{check();checkVer()},CFG.POLL_MS);document.addEventListener('visibilitychange',()=>{if(!document.hidden){check();checkVer()}});
 </script></body></html>'''
-open('index.html','w').write(html.replace('__DATA__',json.dumps(data,ensure_ascii=False)))
+import time
+B=str(int(time.time()))
+open('index.html','w').write(html.replace('__DATA__',json.dumps(data,ensure_ascii=False)).replace('__BUILD__',B))
+json.dump({'v':B},open('version.json','w'))
