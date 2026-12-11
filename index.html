@@ -561,7 +561,7 @@ function initCollapse(){document.querySelectorAll('.card').forEach(c=>{const h=c
 $('colAll').onclick=()=>{document.querySelectorAll('.card:has(>.card-head .cbtn)').forEach(c=>setCard(c,true,true))};
 $('expAll').onclick=()=>{document.querySelectorAll('.card:has(>.card-head .cbtn)').forEach(c=>setCard(c,false,true));setTimeout(resizeCharts,30)};
 async function withExpanded(fn){const was=[...document.querySelectorAll('.card.collapsed')];was.forEach(c=>c.classList.remove('collapsed'));resizeCharts();await new Promise(r=>setTimeout(r,250));try{return await fn()}finally{was.forEach(c=>c.classList.add('collapsed'))}}
-const BUILD='1796985871';
+const BUILD='1796987952';
 let verShown=false;
 async function checkVer(){if(verShown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(j.v&&j.v!==BUILD){verShown=true;verPopup()}}catch(e){}}
 function verPopup(){const el=document.createElement('div');el.id='ver';el.className='ov';el.innerHTML='<div class="pop" role="dialog"><h3>Có phiên bản mới</h3><p>Giao diện dashboard vừa được cập nhật.</p><button id="verok">Tải lại để dùng bản mới</button> <button id="verno" class="ghost">Để sau</button></div>';document.body.appendChild(el);$('verok').onclick=()=>location.reload();$('verno').onclick=()=>el.remove()}
