@@ -154,7 +154,7 @@ body{background:#fff;padding:0}.page{max-width:none}
  <div class="tright">
   <span class="pill" id="p-own"></span><span class="pill" id="p-week"></span><span class="pill" id="p-dept"></span>
   <span class="status" id="p-st"></span>
-  <div class="jwrap"><button id="jpg" class="pdfbtn" type="button" aria-haspopup="true" aria-expanded="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>Xuất ảnh JPG</span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="jmenu" id="jmenu" hidden><button type="button" data-g="g-ov">Ảnh tổng quan<small>Chỉ số, biểu đồ tròn, kết quả hoàn thành</small></button><button type="button" data-g="g-pr">Ảnh tiến độ &amp; theo dõi<small>Đang triển khai, vướng mắc, sắp đến hạn</small></button><button type="button" data-g="g-dt">Ảnh danh mục chi tiết<small>Bảng đầy đủ các đầu việc</small></button><button type="button" data-g="all">Ảnh toàn bộ trang<small>Gộp tất cả</small></button></div></div>
+  <div class="jwrap"><button id="jpg" class="pdfbtn" type="button" aria-haspopup="true" aria-expanded="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>Xuất ảnh JPG</span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="jmenu" id="jmenu" hidden><button type="button" data-g="a4">Báo cáo tổng hợp A4 (1 trang)<small>Tóm gọn nội dung chính, khổ A4 dọc</small></button><button type="button" data-g="g-ov">Ảnh tổng quan<small>Chỉ số, biểu đồ tròn, kết quả hoàn thành</small></button><button type="button" data-g="g-pr">Ảnh tiến độ &amp; theo dõi<small>Đang triển khai, vướng mắc, sắp đến hạn</small></button><button type="button" data-g="g-dt">Ảnh danh mục chi tiết<small>Bảng đầy đủ các đầu việc</small></button><button type="button" data-g="all">Ảnh toàn bộ trang<small>Gộp tất cả</small></button></div></div>
   <button id="pdf" class="pdfbtn" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>Xuất PDF</button>
  </div>
 </div>
@@ -267,6 +267,71 @@ function render(){
  $('allm').innerHTML=T.map((t,i)=>{const p=t.progress;return `<div class="dc"><div class="dc-top"><div class="dc-name"><i>${i+1}.</i>${esc(t.name)}</div><span class="sev ${SK[t.status]||'s-gray'}">${esc(t.status)}</span></div><div class="dc-meta"><span>${esc(t.owner)}</span><span>${esc(t.start)} → ${esc(t.deadline)}</span></div><div class="bar-mini"><div class="prog-bar"><div class="prog-fill" style="width:${p||0}%;background:${SC[t.status]||'#94a3b8'}"></div></div><span>${p==null?'–':p+'%'}</span></div>${t.output?`<div class="dc-out">${esc(t.output)}</div>`:''}</div>`}).join('');
  $('note').textContent='Cập nhật '+D.updated+' · tự làm mới mỗi 15 giây';
 }
+
+function buildA4(){
+ const today=new Date();today.setHours(0,0,0,0);
+ const T=D.tasks.slice().sort((a,b)=>pd(a.deadline)-pd(b.deadline));
+ const n=T.length,days=t=>Math.round((pd(t.deadline)-today)/864e5);
+ const done=T.filter(t=>t.status==='Hoàn thành'),open=T.filter(t=>t.status!=='Hoàn thành'),act=T.filter(t=>t.status==='Đang triển khai');
+ const late=open.filter(t=>days(t)<0),soon=open.filter(t=>days(t)>=0&&days(t)<=7);
+ const risks=T.filter(t=>(t.issue||'').trim()&&!/^\[/.test(t.issue.trim()));
+ const avgAct=act.length?Math.round(act.reduce((s,t)=>s+(t.progress||0),0)/act.length):0;
+ const rate=n?Math.round(done.length/n*100):0;
+ const owners=[...new Set(T.flatMap(t=>t.owner.split(',').map(x=>x.trim()).filter(Boolean)))];
+ const depts=[...new Set(T.map(t=>t.dept).filter(Boolean))];
+ const mon=new Date(today);mon.setDate(today.getDate()-((today.getDay()+6)%7));const fri=new Date(mon);fri.setDate(mon.getDate()+4);
+ const st=late.length?['#fee2e2','#b91c1c','Cần xử lý']:(risks.length||soon.length)?['#fef3c7','#b45309','Chú ý']:['#dcfce7','#15803d','Ổn định'];
+ const col=t=>days(t)<0?'#dc2626':days(t)<=7?'#d97706':'#2563eb';
+ const dl=t=>{const d=days(t);return d<0?'trễ '+(-d)+' ngày':d===0?'hạn hôm nay':'còn '+d+' ngày'};
+ const kp=(c,bg,num,lab,sub)=>`<div class="a-k" style="border-top:3px solid ${c}"><div class="a-kn" style="color:${c}">${num}</div><div class="a-kl">${lab}</div><div class="a-ks">${sub}</div></div>`;
+ const sts=Object.keys(SC).map(x=>({s:x,v:T.filter(t=>t.status===x).length})).filter(x=>x.v);
+ const R=52,C=2*Math.PI*R;let off=0;
+ const arcs=sts.map(x=>{const len=x.v/n*C,e=`<circle cx="70" cy="70" r="${R}" fill="none" stroke="${SC[x.s]}" stroke-width="16" stroke-dasharray="${len} ${C-len}" stroke-dashoffset="${-off}" transform="rotate(-90 70 70)"/>`;off+=len;return e}).join('');
+ const od=owners.map(o=>{const ts=T.filter(t=>t.owner.split(',').map(x=>x.trim()).includes(o));return{o,n:ts.length,a:Math.round(ts.reduce((s,t)=>s+(t.progress||0),0)/ts.length)}});
+ const oc=['#3b82f6','#f59e0b','#10b981','#8b5cf6','#ec4899'];
+ const groups={};open.forEach(t=>{(groups[t.deadline]=groups[t.deadline]||[]).push(t)});
+ const gk=Object.keys(groups).sort((a,b)=>pd(a)-pd(b));
+ const css=`<style>
+ .a-pg{width:794px;height:1123px;overflow:hidden;background:#fff;color:#0f172a;font-family:"Be Vietnam Pro","Segoe UI",system-ui,sans-serif;font-size:var(--fs,12.5px);line-height:1.4;padding:26px 30px 20px;box-sizing:border-box;display:flex;flex-direction:column;gap:15px;position:relative}
+ .a-pg *{box-sizing:border-box}
+ .a-hd{display:flex;align-items:center;gap:14px;padding-bottom:10px;border-bottom:2px solid #2563eb}
+ .a-lg{width:48px;height:48px;border-radius:12px;background:#e2eeff;color:#2563eb;font-weight:800;font-size:17px;display:flex;align-items:center;justify-content:center;letter-spacing:-.02em}
+ .a-ey{font-size:9.5px;letter-spacing:.08em;text-transform:uppercase;color:#64748b;font-weight:600}
+ .a-tt{font-size:22px;font-weight:800;letter-spacing:-.01em;line-height:1.15}
+ .a-mt{margin-left:auto;text-align:right;font-size:10.5px;color:#475569;line-height:1.55}.a-mt b{color:#0f172a}
+ .a-st{display:inline-block;border-radius:99px;padding:1px 10px;font-weight:700;font-size:10px;margin-top:2px}
+ .a-kr{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+ .a-k{border:1px solid #e2e8f0;border-radius:10px;padding:8px 11px;background:#f8fafc}.a-kn{font-size:25px;font-weight:800;line-height:1.1}.a-kn small{font-size:13px}.a-kl{font-weight:700;font-size:10px;text-transform:uppercase;letter-spacing:.04em;color:#334155}.a-ks{font-size:9.5px;color:#64748b}
+ .a-2{display:grid;grid-template-columns:1fr 1.25fr;gap:9px}
+ .a-c{border:1px solid #e2e8f0;border-radius:10px;padding:11px 14px;background:#fff}
+ .a-h{font-size:10.5px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;color:#1e3a8a;margin-bottom:6px;display:flex;justify-content:space-between;align-items:center}.a-h i{font-style:normal;background:#eef2ff;border-radius:99px;padding:0 8px;color:#334155;font-weight:700}
+ .a-dn{display:flex;align-items:center;gap:12px}.a-lgd div{display:flex;align-items:center;gap:6px;margin:3px 0;font-size:10.5px}.a-lgd i{width:9px;height:9px;border-radius:3px;display:inline-block}
+ .a-ob{margin:5px 0}.a-ob .t{display:flex;justify-content:space-between;font-size:10.5px;font-weight:600}.a-ob .t span{color:#64748b;font-weight:500}
+ .a-bar{height:7px;border-radius:99px;background:#eaeef5;overflow:hidden;margin-top:3px}.a-bar div{height:100%;border-radius:99px}
+ .a-rk{margin-top:7px;padding-top:6px;border-top:1px dashed #e2e8f0;font-size:10.5px;color:#475569}
+ .a-r{display:grid;grid-template-columns:1fr 150px 40px;gap:4px 10px;align-items:center;padding:7px 0;border-top:1px solid #f1f5f9}.a-r:first-of-type{border-top:0}
+ .a-r .nm{font-weight:600;font-size:10.8px;line-height:1.3}.a-r .mt{font-size:9.3px;color:#64748b}.a-r .pc{font-weight:800;text-align:right;font-size:11.5px}
+ .a-d{display:flex;gap:8px;align-items:flex-start;padding:4px 0;border-top:1px solid #f1f5f9}.a-d:first-of-type{border-top:0}.a-d b{color:#15803d}
+ .a-ms{display:flex;gap:8px;padding:3px 0;font-size:10.5px;align-items:baseline}.a-ms b{min-width:140px}
+ .a-ft{margin-top:auto;display:flex;justify-content:space-between;font-size:9px;color:#94a3b8;border-top:1px solid #e2e8f0;padding-top:6px}
+ </style>`;
+ const html=css+`<div class="a-pg">
+ <div class="a-hd"><div class="a-lg">SDF</div><div><div class="a-ey">Báo cáo tổng hợp · Tiến độ công việc tuần</div><div class="a-tt">VNPT S-Defender</div></div>
+  <div class="a-mt"><b>Tuần ${isoWeek(today)}</b> · ${pad(mon.getDate())}–${f2(fri)}/${fri.getFullYear()}<br>${esc(depts.join(', ')||'Ban Sản phẩm')}<br><span class="a-st" style="background:${st[0]};color:${st[1]}">● ${st[2]}</span></div></div>
+ <div class="a-kr">${kp('#16a34a','',done.length,'Việc hoàn thành','Tổng: '+n+' đầu việc')}${kp('#2563eb','',act.length,'Đang triển khai','TB tiến độ: '+avgAct+'%')}${kp('#d97706','',risks.length+late.length,'Rủi ro cần xử lý',risks.length?risks.length+' vướng mắc':late.length?late.length+' trễ hạn':'Không có vướng mắc')}${kp('#7c3aed','',rate+'<small>%</small>','Tỉ lệ hoàn thành',done.length+'/'+n+' đầu việc xong')}</div>
+ <div class="a-2">
+  <div class="a-c"><div class="a-h">Trạng thái tổng quan</div><div class="a-dn"><svg width="112" height="112" viewBox="0 0 140 140"><circle cx="70" cy="70" r="${R}" fill="none" stroke="#eaeef5" stroke-width="16"/>${arcs}<text x="70" y="75" text-anchor="middle" font-size="26" font-weight="800" fill="#0f172a" font-family="Be Vietnam Pro,sans-serif">${rate}%</text><text x="70" y="92" text-anchor="middle" font-size="10" fill="#64748b" font-family="Be Vietnam Pro,sans-serif">hoàn thành</text></svg><div class="a-lgd">${sts.map(x=>`<div><i style="background:${SC[x.s]}"></i>${x.s}: <b>${x.v}</b></div>`).join('')}</div></div></div>
+  <div class="a-c"><div class="a-h">Tiến độ theo người phụ trách</div>${od.map((x,i)=>`<div class="a-ob"><div class="t">${esc(x.o)}<span>${x.n} đầu việc · TB ${x.a}%</span></div><div class="a-bar"><div style="width:${x.a}%;background:${oc[i%5]}"></div></div></div>`).join('')}<div class="a-rk"><b>Vướng mắc / rủi ro:</b> ${risks.length?risks.map(t=>esc(t.issue)).join('; '):'Không có vướng mắc tuần này.'}</div></div>
+ </div>
+ <div class="a-c"><div class="a-h">Đang triển khai<i>${act.length}</i></div>${act.map(t=>`<div class="a-r"><div><div class="nm">${esc(t.name)}</div><div class="mt">Deadline ${esc(t.deadline)} (${dl(t)}) · ${esc(t.owner)}</div></div><div class="a-bar" style="margin:0"><div style="width:${t.progress||0}%;background:${col(t)}"></div></div><div class="pc" style="color:${col(t)}">${t.progress==null?'–':t.progress+'%'}</div></div>`).join('')||'<div class="mt">Không có.</div>'}</div>
+ <div class="a-c"><div class="a-h">Kết quả đã hoàn thành<i>${done.length}</i></div>${done.map(t=>`<div class="a-d"><b>✓</b><div><div class="nm" style="font-weight:600">${esc(t.name)}</div><div style="font-size:9.5px;color:#64748b">Kết quả: ${esc(t.output||'—')} · ${esc(t.owner)}</div></div></div>`).join('')||'<div style="color:#64748b">Chưa có.</div>'}</div>
+ <div class="a-c"><div class="a-h">Mốc deadline cần theo dõi<i>${open.length}</i></div>${gk.map(k=>{const g=groups[k];return `<div class="a-ms"><b style="color:${col(g[0])}">${esc(k)} (${dl(g[0])})</b><span>${g.length} việc · Phụ trách: ${esc([...new Set(g.flatMap(t=>t.owner.split(',').map(x=>x.trim())))].join(', '))} · Tiến độ TB ${Math.round(g.reduce((a,t)=>a+(t.progress||0),0)/g.length)}%</span></div>`}).join('')||'<div style="color:#64748b">Không còn.</div>'}</div>
+ <div class="a-ft"><span>Nguồn: Bảng theo dõi tiến độ dự án tuần · Cập nhật ${esc(D.updated)}</span><span>Người lập: ${esc(owners.join(', '))}</span></div>
+ </div>`;
+ const host=document.createElement('div');host.style.cssText='position:fixed;left:-10000px;top:0;width:794px;z-index:-1';host.innerHTML=html;document.body.appendChild(host);
+ const pg=host.querySelector('.a-pg');let fs=12.5;while(fs>8&&pg.scrollHeight>pg.clientHeight+1){fs-=.25;pg.style.setProperty('--fs',fs+'px')}
+ return{firstChild:pg,remove:()=>host.remove()};
+}
 function tt(label){return{backgroundColor:'#1e293b',titleColor:'#94a3b8',bodyColor:'#f8fafc',padding:10,callbacks:{label}}}
 function draw(id,cfg){if(typeof Chart==='undefined')return;if(CH[id])CH[id].destroy();CH[id]=new Chart($(id).getContext('2d'),cfg)}
 function toImgs(){Object.keys(CH).forEach(id=>{const c=$(id);if(!c||c.parentNode.querySelector('.print-img'))return;const im=new Image();im.className='print-img';im.src=CH[id].toBase64Image();c.parentNode.appendChild(im)})}
@@ -278,10 +343,14 @@ function loadH2C(){return window.html2canvas?Promise.resolve():new Promise((ok,n
 const jm=$('jmenu'),jb=$('jpg');
 jb.onclick=e=>{e.stopPropagation();jm.hidden=!jm.hidden;jb.setAttribute('aria-expanded',String(!jm.hidden))};
 document.addEventListener('click',e=>{if(!jm.hidden&&!e.target.closest('.jwrap')){jm.hidden=true}});
-const GN={'g-ov':'tong-quan','g-pr':'tien-do','g-dt':'danh-muc','all':'toan-bo'};
+const GN={'a4':'bao-cao-A4','g-ov':'tong-quan','g-pr':'tien-do','g-dt':'danh-muc','all':'toan-bo'};
 jm.onclick=async e=>{const bt=e.target.closest('button[data-g]');if(!bt)return;const g=bt.dataset.g;jm.hidden=true;
  const lb=jb.querySelector('span'),old=lb.textContent,db=$('dbody'),was=db.hidden;
  jb.disabled=true;lb.textContent='Đang tạo ảnh…';
+ if(g==='a4'){try{await loadH2C();const host=buildA4(),el=host.firstChild;await new Promise(r=>setTimeout(r,200));
+  const cv=await html2canvas(el,{scale:3,backgroundColor:'#ffffff',useCORS:true,logging:false,width:794,height:1123,windowWidth:794});host.remove();
+  const d=new Date(),a=document.createElement('a');a.download='SDF-bao-cao-A4-'+d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'.jpg';a.href=cv.toDataURL('image/jpeg',.95);document.body.appendChild(a);a.click();a.remove()}
+  catch(err){alert('Không tạo được ảnh, vui lòng thử lại.')}jb.disabled=false;lb.textContent=old;return}
  let el=g==='all'?document.querySelector('.page'):$(g),pp;
  try{await loadH2C();if(g==='g-dt'||g==='all')db.hidden=false;
   pp=el.style.cssText;el.style.padding='20px';el.style.background='#eef2f7';await new Promise(r=>setTimeout(r,150));
@@ -308,7 +377,7 @@ function fromCSV(text){const rows=csvParse(text),h=rows.findIndex(r=>/(^|\s)STT$
 async function fetchData(){
  if(CFG.SHEET_CSV){try{const u=CFG.SHEET_CSV+(CFG.SHEET_CSV.includes('?')?'&':'?')+'t='+Date.now();const r=await fetch(u,{cache:'no-store'});if(r.ok)return fromCSV(await r.text())}catch(e){}}
  const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('data');return r.json()}
-const BUILD='1796981952';
+const BUILD='1796982092';
 let verShown=false;
 async function checkVer(){if(verShown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(j.v&&j.v!==BUILD){verShown=true;verPopup()}}catch(e){}}
 function verPopup(){const el=document.createElement('div');el.id='ver';el.className='ov';el.innerHTML='<div class="pop" role="dialog"><h3>Có phiên bản mới</h3><p>Giao diện dashboard vừa được cập nhật.</p><button id="verok">Tải lại để dùng bản mới</button> <button id="verno" class="ghost">Để sau</button></div>';document.body.appendChild(el);$('verok').onclick=()=>location.reload();$('verno').onclick=()=>el.remove()}
