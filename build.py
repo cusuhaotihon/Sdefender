@@ -119,9 +119,15 @@ td.n{color:var(--text);font-weight:600}
 .pop{background:#fff;border:1px solid var(--border);border-radius:var(--r);box-shadow:0 12px 40px rgba(0,0,0,.2);max-width:29rem;width:100%;padding:1.25rem 1.4rem;border-top:.25rem solid var(--blue)}
 .pop h3{font-size:1.05rem}.pop p{margin:.15rem 0 .7rem;color:var(--muted);font-size:.78rem}.pop ul{margin:0 0 .9rem;padding-left:1.1rem;font-size:.84rem;max-height:45vh;overflow:auto}.pop li{margin:.3rem 0}
 .pop button{background:var(--blue);color:#fff;border:0;border-radius:.5rem;padding:.45rem 1rem;cursor:pointer;font:inherit;font-size:.84rem}
+.dcards{display:none}
+.dc{padding:.85rem .95rem;border-top:1px solid var(--border)}.dc:first-child{border-top:0}
+.dc-top{display:flex;gap:.6rem;align-items:flex-start;justify-content:space-between}
+.dc-name{font-weight:700;font-size:.92rem;line-height:1.35}.dc-name i{font-style:normal;color:var(--muted);font-weight:600;margin-right:.35rem}
+.dc-meta{font-size:.78rem;color:var(--soft);margin:.35rem 0 .5rem;display:flex;flex-wrap:wrap;gap:.2rem .8rem}
+.dc-out{font-size:.78rem;color:var(--muted);margin-top:.45rem;word-break:break-word}
 /* responsive */
 @media (max-width:960px){.kpi-row{grid-template-columns:repeat(2,1fr)}.grid-main,.grid-2{grid-template-columns:1fr}.footer-bar{grid-template-columns:repeat(2,1fr)}.fc:nth-child(2){border-right:0}.fc:nth-child(-n+2){border-bottom:1px solid var(--border)}}
-@media (max-width:640px){.plan-list{grid-template-columns:1fr}body{padding:.75rem .6rem 1.5rem}.topbar{padding:.85rem .9rem}.title{font-size:1.15rem}.logo{width:2.6rem;height:2.6rem}
+@media (max-width:640px){.detail,.tw:has(.detail){display:none}.dcards{display:block}.plan-list{grid-template-columns:1fr}body{padding:.75rem .6rem 1.5rem}.topbar{padding:.85rem .9rem}.title{font-size:1.15rem}.logo{width:2.6rem;height:2.6rem}
 .tright{width:100%}.kpi{padding:.9rem 1rem}.kpi-num{font-size:1.8rem}.card-body{padding:.9rem}.card-head{padding:.75rem .9rem}.chart-wrap{height:13rem}.donut-wrap{width:10rem;height:10rem}}
 /* print */
 .print-img{display:none}
@@ -138,7 +144,7 @@ body{background:#fff;padding:0}.page{max-width:none}
 .grid-2{grid-template-columns:1fr 1fr!important}
 .footer-bar{grid-template-columns:repeat(4,1fr)!important}
 .card,.kpi,.topbar,.footer-bar,.task-row,.plan-row{break-inside:avoid}
-.tw{overflow:visible}.detail{min-width:0}
+.tw{overflow:visible}.detail{min-width:0}.dcards{display:none!important}.tw:has(.detail){display:block!important}.detail{display:table!important}
 }
 </style></head><body><div class="page">
 
@@ -179,7 +185,7 @@ body{background:#fff;padding:0}.page{max-width:none}
 <div class="footer-bar" id="foot"></div>
 
 <div class="card" style="margin-bottom:.9rem"><div class="card-head"><div class="card-title"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg>Danh sách chi tiết đầu việc</div><span class="count" id="c-all"></span></div>
- <div class="tw"><table class="detail"><thead><tr><th>STT</th><th>Đầu việc</th><th>Phụ trách</th><th>Trạng thái</th><th>Tiến độ</th><th>Bắt đầu</th><th>Deadline</th><th>Kết quả / Sản phẩm đầu ra</th></tr></thead><tbody id="all"></tbody></table></div></div>
+ <div class="tw"><table class="detail"><thead><tr><th>STT</th><th>Đầu việc</th><th>Phụ trách</th><th>Trạng thái</th><th>Tiến độ</th><th>Bắt đầu</th><th>Deadline</th><th>Kết quả / Sản phẩm đầu ra</th></tr></thead><tbody id="all"></tbody></table></div><div class="dcards" id="allm"></div></div>
 <div class="note" id="note"></div>
 </div>
 
@@ -260,6 +266,7 @@ function render(){
  // detail table
  $('c-all').textContent=n;
  $('all').innerHTML=T.map((t,i)=>{const p=t.progress;return `<tr><td>${i+1}</td><td class="n">${esc(t.name)}</td><td>${esc(t.owner)}</td><td><span class="sev ${SK[t.status]||'s-gray'}">${esc(t.status)}</span></td><td><div class="bar-mini"><div class="prog-bar"><div class="prog-fill" style="width:${p||0}%;background:${SC[t.status]||'#94a3b8'}"></div></div><span>${p==null?'–':p+'%'}</span></div></td><td>${esc(t.start)}</td><td>${esc(t.deadline)}</td><td>${esc(t.output)}</td></tr>`}).join('');
+ $('allm').innerHTML=T.map((t,i)=>{const p=t.progress;return `<div class="dc"><div class="dc-top"><div class="dc-name"><i>${i+1}.</i>${esc(t.name)}</div><span class="sev ${SK[t.status]||'s-gray'}">${esc(t.status)}</span></div><div class="dc-meta"><span>${esc(t.owner)}</span><span>${esc(t.start)} → ${esc(t.deadline)}</span></div><div class="bar-mini"><div class="prog-bar"><div class="prog-fill" style="width:${p||0}%;background:${SC[t.status]||'#94a3b8'}"></div></div><span>${p==null?'–':p+'%'}</span></div>${t.output?`<div class="dc-out">${esc(t.output)}</div>`:''}</div>`}).join('');
  $('note').textContent='Cập nhật '+D.updated+' · tự làm mới mỗi 15 giây';
 }
 function tt(label){return{backgroundColor:'#1e293b',titleColor:'#94a3b8',bodyColor:'#f8fafc',padding:10,callbacks:{label}}}

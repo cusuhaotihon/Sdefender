@@ -106,10 +106,10 @@
    "owner": "Trần Thu Hà",
    "dept": "Ban Sản phẩm",
    "status": "Đang triển khai",
-   "progress": 0,
+   "progress": 10,
    "start": "10/12/2026",
    "deadline": "30/01/2027",
-   "output": "",
+   "output": "Đã soạn văn bản đề nghị phối hợp triển khai",
    "issue": ""
   }
  ]
