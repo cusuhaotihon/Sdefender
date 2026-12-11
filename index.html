@@ -359,10 +359,17 @@ jm.onclick=async e=>{const bt=e.target.closest('button[data-g]');if(!bt)return;c
   el.style.cssText=pp;a.href=cv.toDataURL('image/jpeg',.92);document.body.appendChild(a);a.click();a.remove()
  }catch(err){if(pp!==undefined)el.style.cssText=pp;alert('Không tạo được ảnh, vui lòng thử lại.')}
  db.hidden=was;jb.disabled=false;lb.textContent=old};
-$('pdf').onclick=()=>{const t=document.title,d=new Date();
- document.title='SDF-Tien-do-'+d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
- const back=()=>{document.title=t;window.removeEventListener('afterprint',back)};window.addEventListener('afterprint',back);
- setTimeout(()=>window.print(),50)};
+function loadJS(src,chk){return chk()?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src=src;s.onload=ok;s.onerror=()=>no(new Error('load'));document.head.appendChild(s)})}
+$('pdf').onclick=async()=>{const b=$('pdf'),lb=b.querySelector('span')||b,old=b.innerHTML;b.disabled=true;b.textContent='Đang tạo PDF…';
+ try{await loadH2C();await loadJS('https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js',()=>window.jspdf);
+  const host=buildA4(),el=host.firstChild;await new Promise(r=>setTimeout(r,200));
+  const cv=await html2canvas(el,{scale:3,backgroundColor:'#ffffff',useCORS:true,logging:false,width:794,height:1123,windowWidth:794});host.remove();
+  const pdf=new window.jspdf.jsPDF({orientation:'portrait',unit:'mm',format:'a4',compress:true});
+  pdf.addImage(cv.toDataURL('image/jpeg',.95),'JPEG',0,0,210,297);
+  pdf.setProperties({title:'Báo cáo tiến độ VNPT S-Defender'});
+  const d=new Date();pdf.save('SDF-bao-cao-A4-'+d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'.pdf')
+ }catch(e){alert('Không tạo được PDF, vui lòng thử lại.')}
+ b.disabled=false;b.innerHTML=old};
 const CFG={SHEET_CSV:"https://docs.google.com/spreadsheets/d/1k5snpTpM2oBhgFpBUCNR3eMuyyVfNMxFkv6vLf7oSn8/gviz/tq?tqx=out:csv&gid=0",POLL_MS:15000};
 function csvParse(t){const rows=[];let r=[],c='',q=false;for(let i=0;i<t.length;i++){const ch=t[i];
  if(q){if(ch==='"'){if(t[i+1]==='"'){c+='"';i++}else q=false}else c+=ch}
@@ -377,7 +384,7 @@ function fromCSV(text){const rows=csvParse(text),h=rows.findIndex(r=>/(^|\s)STT$
 async function fetchData(){
  if(CFG.SHEET_CSV){try{const u=CFG.SHEET_CSV+(CFG.SHEET_CSV.includes('?')?'&':'?')+'t='+Date.now();const r=await fetch(u,{cache:'no-store'});if(r.ok)return fromCSV(await r.text())}catch(e){}}
  const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('data');return r.json()}
-const BUILD='1796982092';
+const BUILD='1796982530';
 let verShown=false;
 async function checkVer(){if(verShown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(j.v&&j.v!==BUILD){verShown=true;verPopup()}}catch(e){}}
 function verPopup(){const el=document.createElement('div');el.id='ver';el.className='ov';el.innerHTML='<div class="pop" role="dialog"><h3>Có phiên bản mới</h3><p>Giao diện dashboard vừa được cập nhật.</p><button id="verok">Tải lại để dùng bản mới</button> <button id="verno" class="ghost">Để sau</button></div>';document.body.appendChild(el);$('verok').onclick=()=>location.reload();$('verno').onclick=()=>el.remove()}
