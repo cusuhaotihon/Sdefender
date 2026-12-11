@@ -43,7 +43,7 @@ svg{flex:none}
 .pulse{width:.5rem;height:.5rem;border-radius:50%;background:currentColor;animation:pulse 2s infinite}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
 .pdfbtn{display:inline-flex;align-items:center;gap:.45rem;background:var(--blue);color:#fff;border:0;border-radius:.6rem;padding:.5rem .95rem;font:inherit;font-size:.82rem;font-weight:600;cursor:pointer}
-.pdfbtn:hover{background:#1d4ed8}.pdfbtn:disabled{opacity:.6;cursor:wait}
+.pdfbtn:hover{background:#1d4ed8}.pdfbtn:disabled{opacity:.6;cursor:wait}.jwrap{position:relative}.jmenu{position:absolute;right:0;top:calc(100% + .4rem);z-index:30;background:#fff;border:1px solid var(--border);border-radius:.8rem;box-shadow:0 12px 32px rgba(15,23,42,.16);padding:.35rem;min-width:17rem}.jmenu[hidden]{display:none}.jmenu button{display:block;width:100%;text-align:left;background:none;border:0;border-radius:.55rem;padding:.55rem .7rem;font:inherit;font-size:.86rem;font-weight:600;color:var(--text);cursor:pointer}.jmenu button:hover{background:#eef4ff}.jmenu small{display:block;font-weight:400;font-size:.74rem;color:var(--muted,#64748b);margin-top:.1rem}@media(max-width:640px){.jmenu{right:auto;left:0}}
 /* kpi */
 .kpi-row{display:grid;grid-template-columns:repeat(4,1fr);gap:.9rem;margin-bottom:1.1rem}
 .kpi{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);padding:1.1rem 1.25rem;position:relative;overflow:hidden}
@@ -138,7 +138,7 @@ td.n{color:var(--text);font-weight:600}
 html{font-size:12.5px!important}
 *{-webkit-print-color-adjust:exact;print-color-adjust:exact}
 body{background:#fff;padding:0}.page{max-width:none}
-.pdfbtn,.ov{display:none!important}
+.pdfbtn,.ov,.jwrap{display:none!important}
 .donut-wrap canvas,.chart-wrap canvas{display:none!important}
 .print-img{display:block!important;width:100%;height:100%;object-fit:contain}
 .kpi-row{grid-template-columns:repeat(4,1fr)!important}
@@ -151,12 +151,12 @@ body{background:#fff;padding:0}.page{max-width:none}
 }
 </style></head><body><div class="page">
 
-<div class="topbar">
+<div id="g-ov"><div class="topbar">
  <div class="brand"><div class="logo">SDF</div><div><div class="eyebrow">Dashboard · Báo cáo công việc tuần</div><div class="title">VNPT S-Defender</div></div></div>
  <div class="tright">
   <span class="pill" id="p-own"></span><span class="pill" id="p-week"></span><span class="pill" id="p-dept"></span>
   <span class="status" id="p-st"></span>
-  <button id="jpg" class="pdfbtn" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>Xuất ảnh JPG</span></button>
+  <div class="jwrap"><button id="jpg" class="pdfbtn" type="button" aria-haspopup="true" aria-expanded="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>Xuất ảnh JPG</span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="jmenu" id="jmenu" hidden><button type="button" data-g="g-ov">Ảnh tổng quan<small>Chỉ số, biểu đồ tròn, kết quả hoàn thành</small></button><button type="button" data-g="g-pr">Ảnh tiến độ &amp; theo dõi<small>Đang triển khai, vướng mắc, sắp đến hạn</small></button><button type="button" data-g="g-dt">Ảnh danh mục chi tiết<small>Bảng đầy đủ các đầu việc</small></button><button type="button" data-g="all">Ảnh toàn bộ trang<small>Gộp tất cả</small></button></div></div>
   <button id="pdf" class="pdfbtn" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>Xuất PDF</button>
  </div>
 </div>
@@ -170,7 +170,8 @@ body{background:#fff;padding:0}.page{max-width:none}
   <div class="card-body"><div class="task-list" id="done"></div></div></div>
 </div>
 
-<div class="grid-2">
+</div>
+<div id="g-pr"><div class="grid-2">
  <div class="card"><div class="card-head"><div class="card-title"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Đang triển khai</div><span class="count" id="c-act"></span></div>
   <div class="card-body"><div class="prog-list" id="prog"></div></div></div>
  <div class="stack">
@@ -185,11 +186,10 @@ body{background:#fff;padding:0}.page{max-width:none}
   <div class="card-body"><div class="plan-list" id="plan"></div>
   <div class="plan-leg"><span><i class="p-dot p-h"></i>Cao (≤ 7 ngày hoặc trễ)</span><span><i class="p-dot p-m"></i>Trung bình (≤ 14 ngày)</span><span><i class="p-dot p-l"></i>Bình thường</span></div></div></div>
 </div>
-
-
-<div class="card" style="margin-bottom:.9rem"><div class="card-head"><div class="card-title"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg>Danh sách chi tiết đầu việc</div><div style="display:flex;align-items:center;gap:.6rem"><span class="count" id="c-all"></span><button id="tgd" class="tgbtn" type="button" aria-expanded="false">Hiện</button></div></div><div id="dbody" hidden>
+</div>
+<div id="g-dt"><div class="card" style="margin-bottom:.9rem"><div class="card-head"><div class="card-title"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg>Danh sách chi tiết đầu việc</div><div style="display:flex;align-items:center;gap:.6rem"><span class="count" id="c-all"></span><button id="tgd" class="tgbtn" type="button" aria-expanded="false">Hiện</button></div></div><div id="dbody" hidden>
  <div class="tw"><table class="detail"><thead><tr><th>STT</th><th>Đầu việc</th><th>Phụ trách</th><th>Trạng thái</th><th>Tiến độ</th><th>Bắt đầu</th><th>Deadline</th><th>Kết quả / Sản phẩm đầu ra</th></tr></thead><tbody id="all"></tbody></table></div><div class="dcards" id="allm"></div></div></div>
-<div class="note" id="note"></div>
+<div class="note" id="note"></div></div>
 </div>
 
 <script>
@@ -277,15 +277,21 @@ window.addEventListener('beforeprint',toImgs);window.addEventListener('afterprin
 $('tgd').onclick=()=>{const b=$('dbody'),o=b.hidden;b.hidden=!o;$('tgd').textContent=o?'Ẩn':'Hiện';$('tgd').setAttribute('aria-expanded',o)};
 
 function loadH2C(){return window.html2canvas?Promise.resolve():new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';s.onload=ok;s.onerror=()=>no(new Error('load'));document.head.appendChild(s)})}
-$('jpg').onclick=async()=>{const b=$('jpg'),lb=b.querySelector('span'),old=lb.textContent,db=$('dbody'),was=db.hidden;
- b.disabled=true;lb.textContent='Đang tạo ảnh…';
- try{await loadH2C();db.hidden=false;await new Promise(r=>setTimeout(r,150));
-  const el=document.querySelector('.page'),d=new Date(),pp=el.style.padding;el.style.padding='20px';await new Promise(r=>setTimeout(r,100));
-  const cv=await html2canvas(el,{scale:Math.min(2,Math.max(1,2000/el.scrollWidth)),backgroundColor:'#eef2f7',useCORS:true,logging:false,ignoreElements:n=>n.classList&&(n.classList.contains('pdfbtn')||n.classList.contains('tgbtn')||n.classList.contains('ov'))});
-  const a=document.createElement('a');a.download='SDF-Tien-do-'+d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'.jpg';
-  el.style.padding=pp;a.href=cv.toDataURL('image/jpeg',.92);document.body.appendChild(a);a.click();a.remove()
- }catch(e){try{document.querySelector('.page').style.padding=''}catch(_){}alert('Không tạo được ảnh, vui lòng thử lại.')}
- db.hidden=was;b.disabled=false;lb.textContent=old};
+const jm=$('jmenu'),jb=$('jpg');
+jb.onclick=e=>{e.stopPropagation();jm.hidden=!jm.hidden;jb.setAttribute('aria-expanded',String(!jm.hidden))};
+document.addEventListener('click',e=>{if(!jm.hidden&&!e.target.closest('.jwrap')){jm.hidden=true}});
+const GN={'g-ov':'tong-quan','g-pr':'tien-do','g-dt':'danh-muc','all':'toan-bo'};
+jm.onclick=async e=>{const bt=e.target.closest('button[data-g]');if(!bt)return;const g=bt.dataset.g;jm.hidden=true;
+ const lb=jb.querySelector('span'),old=lb.textContent,db=$('dbody'),was=db.hidden;
+ jb.disabled=true;lb.textContent='Đang tạo ảnh…';
+ let el=g==='all'?document.querySelector('.page'):$(g),pp;
+ try{await loadH2C();if(g==='g-dt'||g==='all')db.hidden=false;
+  pp=el.style.cssText;el.style.padding='20px';el.style.background='#eef2f7';await new Promise(r=>setTimeout(r,150));
+  const cv=await html2canvas(el,{scale:Math.min(2,Math.max(1,2000/el.scrollWidth)),backgroundColor:'#eef2f7',useCORS:true,logging:false,ignoreElements:n=>n.classList&&(n.classList.contains('pdfbtn')||n.classList.contains('jwrap')||n.classList.contains('tgbtn')||n.classList.contains('ov'))});
+  const d=new Date(),a=document.createElement('a');a.download='SDF-'+GN[g]+'-'+d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate())+'.jpg';
+  el.style.cssText=pp;a.href=cv.toDataURL('image/jpeg',.92);document.body.appendChild(a);a.click();a.remove()
+ }catch(err){if(pp!==undefined)el.style.cssText=pp;alert('Không tạo được ảnh, vui lòng thử lại.')}
+ db.hidden=was;jb.disabled=false;lb.textContent=old};
 $('pdf').onclick=()=>{const t=document.title,d=new Date();
  document.title='SDF-Tien-do-'+d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
  const back=()=>{document.title=t;window.removeEventListener('afterprint',back)};window.addEventListener('afterprint',back);
