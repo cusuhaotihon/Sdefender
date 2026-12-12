@@ -132,6 +132,7 @@ html{scroll-behavior:smooth}.rv-title{display:flex;align-items:baseline;gap:.7re
 .detail tbody tr:last-child td{border-bottom:0}.detail td{vertical-align:middle}
 .tw:has(.dvt),.tw:has(.detail){padding:.8rem}
 @media(max-width:640px){.tw:has(.dvt){padding:.4rem}.dvt td{white-space:nowrap}.dvt td:first-child{white-space:normal}}
+.mark{text-align:center;margin:1.2rem 0 .3rem;font-size:.78rem;color:#94a3b8;letter-spacing:.04em}.mark b{font-weight:800;background:linear-gradient(90deg,#2563eb,#7c3aed);-webkit-background-clip:text;background-clip:text;color:transparent}
 .stack{display:flex;flex-direction:column;gap:.9rem;min-width:0}
 /* table */
 .tw{overflow-x:auto}
@@ -251,6 +252,7 @@ body{background:#fff;padding:0}.page{max-width:none}
 <div id="g-dt"><div class="card" style="margin-bottom:.9rem"><div class="card-head"><div class="card-title"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg>Danh sách chi tiết đầu việc</div><div style="display:flex;align-items:center;gap:.6rem"><span class="count" id="c-all"></span><button id="tgd" class="tgbtn" type="button" aria-expanded="false">Hiện</button></div></div><div id="dbody" hidden>
  <div class="tw"><table class="detail"><thead><tr><th>STT</th><th>Đầu việc</th><th>Phụ trách</th><th>Trạng thái</th><th>Tiến độ</th><th>Bắt đầu</th><th>Deadline</th><th>Kết quả / Sản phẩm đầu ra</th></tr></thead><tbody id="all"></tbody></table></div><div class="dcards" id="allm"></div></div></div>
 <div class="note" id="note"></div></div>
+<div class="mark">Made by <b>cusuhao</b></div>
 </div>
 
 <script>
