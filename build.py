@@ -132,7 +132,7 @@ html{scroll-behavior:smooth}.rv-title{display:flex;align-items:baseline;gap:.7re
 .detail tbody tr:last-child td{border-bottom:0}.detail td{vertical-align:middle}
 .tw:has(.dvt),.tw:has(.detail){padding:.8rem}
 @media(max-width:640px){.tw:has(.dvt){padding:.4rem}.dvt td{white-space:nowrap}.dvt td:first-child{white-space:normal}}
-.mark{text-align:center;margin:1.2rem 0 .3rem;font-size:.78rem;color:#94a3b8;letter-spacing:.04em}.mark b{font-weight:800;background:linear-gradient(90deg,#2563eb,#7c3aed);-webkit-background-clip:text;background-clip:text;color:transparent}
+.mark{text-align:center;margin:1.2rem 0 .3rem;font-size:.78rem;color:#94a3b8;letter-spacing:.04em}.mark b{font-weight:800;color:#2563eb}
 .stack{display:flex;flex-direction:column;gap:.9rem;min-width:0}
 /* table */
 .tw{overflow-x:auto}
