@@ -122,6 +122,16 @@ html{scroll-behavior:smooth}.rv-title{display:flex;align-items:baseline;gap:.7re
 .prog-fill{height:100%;border-radius:999px;transition:width .6s cubic-bezier(.4,0,.2,1)}
 .prog-meta{font-size:.74rem;color:var(--muted);margin-top:.35rem;word-break:break-word}
 .chart-wrap{position:relative;height:15rem}
+.dvt,.detail{border-collapse:separate;border-spacing:0;border:1px solid #dbe3ee;border-radius:.6rem;overflow:hidden}
+.dvt th,.detail th{background:linear-gradient(180deg,#f1f6ff,#e6efff);color:#1e3a8a;font-weight:800;border-bottom:1px solid #c7d6f2;border-right:1px solid #d6e1f3;padding:.65rem .8rem}
+.dvt td,.detail td{border-bottom:1px solid #e5eaf1;border-right:1px solid #eef2f7}
+.dvt th:last-child,.dvt td:last-child,.detail th:last-child,.detail td:last-child{border-right:0}
+.dvt tbody tr:nth-child(even) td,.detail tbody tr:nth-child(even) td{background:#f8fafc}
+.dvt tbody tr:hover td,.detail tbody tr:hover td{background:#eef5ff}
+.dvt tr.tot td{background:#e8f0fe!important;color:#1e3a8a;border-top:2px solid #93b4ea;border-bottom:0}
+.detail tbody tr:last-child td{border-bottom:0}.detail td{vertical-align:middle}
+.tw:has(.dvt),.tw:has(.detail){padding:.8rem}
+@media(max-width:640px){.tw:has(.dvt){padding:.4rem}.dvt td{white-space:nowrap}.dvt td:first-child{white-space:normal}}
 .stack{display:flex;flex-direction:column;gap:.9rem;min-width:0}
 /* table */
 .tw{overflow-x:auto}
@@ -320,7 +330,7 @@ function render(){
  $('c-all').textContent=n;
  $('all').innerHTML=T.map((t,i)=>{const p=t.progress;return `<tr><td>${i+1}</td><td class="n">${esc(t.name)}</td><td>${esc(t.owner)}</td><td><span class="sev ${SK[t.status]||'s-gray'}">${esc(t.status)}</span></td><td><div class="bar-mini"><div class="prog-bar"><div class="prog-fill" style="width:${p||0}%;background:${SC[t.status]||'#94a3b8'}"></div></div><span>${p==null?'–':p+'%'}</span></div></td><td>${esc(t.start)}</td><td>${esc(t.deadline)}</td><td>${esc(t.output)}</td></tr>`}).join('');
  $('allm').innerHTML=T.map((t,i)=>{const p=t.progress;return `<div class="dc"><div class="dc-top"><div class="dc-name"><i>${i+1}.</i>${esc(t.name)}</div><span class="sev ${SK[t.status]||'s-gray'}">${esc(t.status)}</span></div><div class="dc-meta"><span>${esc(t.owner)}</span><span>${esc(t.start)} → ${esc(t.deadline)}</span></div><div class="bar-mini"><div class="prog-bar"><div class="prog-fill" style="width:${p||0}%;background:${SC[t.status]||'#94a3b8'}"></div></div><span>${p==null?'–':p+'%'}</span></div>${t.output?`<div class="dc-out">${esc(t.output)}</div>`:''}</div>`}).join('');
- $('note').textContent='Cập nhật '+D.updated+' · tự làm mới mỗi 15 giây';
+ $('note').textContent='Cập nhật '+D.updated+' · tự làm mới mỗi '+Math.round(CFG.POLL_MS/1000)+' giây';
 }
 
 function buildA4(){
@@ -394,7 +404,18 @@ function buildA4(){
  return{firstChild:pg,remove:()=>host.remove()};
 }
 function tt(label){return{backgroundColor:'#1e293b',titleColor:'#94a3b8',bodyColor:'#f8fafc',padding:10,callbacks:{label}}}
-function draw(id,cfg){if(typeof Chart==='undefined')return;if(CH[id])CH[id].destroy();CH[id]=new Chart($(id).getContext('2d'),cfg)}
+const lt=(h,k)=>{h=h.replace('#','');const n=[0,2,4].map(i=>parseInt(h.substr(i,2),16)).map(v=>Math.round(v+(255-v)*k));return 'rgb('+n.join(',')+')'};
+function grad(col,hz){return c=>{const a=c.chart.chartArea;if(!a||typeof col!=='string'||col[0]!=='#')return col;const g=hz?c.chart.ctx.createLinearGradient(a.left,0,a.right,0):c.chart.ctx.createLinearGradient(0,a.bottom,0,a.top);g.addColorStop(0,lt(col,hz?.3:.38));g.addColorStop(hz?.3:.55,col);g.addColorStop(1,col);return g}}
+const SHADOW={id:'sdfShadow',beforeDatasetsDraw(ch){const x=ch.ctx,st=ch.config.options.scales&&ch.config.options.scales.x&&ch.config.options.scales.x.stacked;x.save();x.shadowColor=st?'rgba(15,23,42,.10)':'rgba(15,23,42,.20)';x.shadowBlur=st?5:10;x.shadowOffsetY=st?2:4},afterDatasetsDraw(ch){ch.ctx.restore()}};
+function draw(id,cfg){if(typeof Chart==='undefined')return;
+ if(!draw.ok){draw.ok=1;Chart.register(SHADOW);const f=getComputedStyle(document.body).fontFamily;Chart.defaults.font.family=f;Chart.defaults.color='#475569';
+  Object.assign(Chart.defaults.plugins.tooltip,{cornerRadius:8,boxPadding:4,caretSize:6,titleFont:{weight:'600',family:f},bodyFont:{weight:'600',family:f}});
+  Chart.defaults.plugins.legend.labels.usePointStyle=true;Chart.defaults.plugins.legend.labels.pointStyle='rectRounded';Chart.defaults.plugins.legend.labels.padding=14}
+ cfg.options=cfg.options||{};cfg.options.devicePixelRatio=Math.max(2,window.devicePixelRatio||1);
+ if(cfg.type==='bar'){const hz=cfg.options.indexAxis==='y';cfg.data.datasets.forEach(d=>{const b=d.backgroundColor;d.hoverBackgroundColor=Array.isArray(b)?b:b;d.backgroundColor=Array.isArray(b)?b.map(x=>grad(x,hz)).map((fn,i)=>fn):grad(b,hz);if(Array.isArray(b))d.backgroundColor=c=>grad(b[c.dataIndex%b.length],hz)(c);d.borderWidth=0})
+  const sc=cfg.options.scales||{};Object.values(sc).forEach(a=>{a.border={display:false};if(a.grid&&a.grid.display!==false)a.grid.color='rgba(148,163,184,.18)'})}
+ if(cfg.type==='doughnut')cfg.data.datasets.forEach(d=>{d.borderColor='#fff';d.borderWidth=3;d.hoverOffset=8;d.borderRadius=4});
+ if(CH[id])CH[id].destroy();CH[id]=new Chart($(id).getContext('2d'),cfg)}
 function toImgs(){Object.keys(CH).forEach(id=>{const c=$(id);if(!c||c.parentNode.querySelector('.print-img'))return;const im=new Image();im.className='print-img';im.src=CH[id].toBase64Image();c.parentNode.appendChild(im)})}
 function rmImgs(){document.querySelectorAll('.print-img').forEach(x=>x.remove())}
 window.addEventListener('beforeprint',toImgs);window.addEventListener('afterprint',rmImgs);
