@@ -193,7 +193,20 @@ body{background:#fff;padding:0}.page{max-width:none}
 .card,.kpi,.topbar,.footer-bar,.task-row,.plan-row{break-inside:avoid}
 #dbody{display:block!important}.tgbtn{display:none!important}.tw{overflow:visible}.detail{min-width:0}.dcards{display:none!important}.tw:has(.detail){display:block!important}.detail{display:table!important}
 }
-</style></head><body><div class="page">
+html:not(.ok) .page{display:none}html.ok #gate{display:none}
+#gate{position:fixed;inset:0;z-index:999;display:flex;align-items:center;justify-content:center;padding:1.2rem;background:radial-gradient(1200px 600px at 20% 0%,#dbeafe 0%,transparent 60%),radial-gradient(900px 500px at 100% 100%,#ede9fe 0%,transparent 55%),#eef2f7}
+.gbox{width:100%;max-width:25rem;background:#fff;border:1px solid var(--border);border-radius:1.1rem;padding:1.8rem 1.6rem 1.3rem;box-shadow:0 20px 50px rgba(15,23,42,.12);text-align:center;animation:gin .5s ease}
+@keyframes gin{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.gbox .logo{margin:0 auto .9rem}.gbox h1{font-size:1.15rem;font-weight:800;margin:0 0 .25rem;color:#0f172a}.gbox p{font-size:.85rem;color:var(--muted);margin:0 0 1.1rem}
+.gbox label{display:block;text-align:left;font-size:.85rem;font-weight:700;color:#1e3a8a;margin-bottom:.45rem}
+.gbox input{width:100%;box-sizing:border-box;font:inherit;font-size:.95rem;padding:.7rem .9rem;border:1px solid #cbd5e1;border-radius:.7rem;outline:none;transition:border-color .15s,box-shadow .15s}
+.gbox input:focus{border-color:#3b82f6;box-shadow:0 0 0 4px rgba(59,130,246,.15)}
+.gbox button{width:100%;margin-top:.8rem;font:inherit;font-weight:700;font-size:.95rem;color:#fff;background:linear-gradient(180deg,#3b82f6,#2563eb);border:0;border-radius:.7rem;padding:.72rem;cursor:pointer;box-shadow:0 6px 16px rgba(37,99,235,.25)}
+.gbox button:hover{filter:brightness(1.05)}.gerr{min-height:1.1rem;margin-top:.6rem;font-size:.8rem;font-weight:600;color:#b91c1c}
+.gbox.shake{animation:gsh .35s}@keyframes gsh{25%{transform:translateX(-7px)}50%{transform:translateX(7px)}75%{transform:translateX(-4px)}}
+.gbox .mark{margin:.9rem 0 0}
+</style><script>try{if(localStorage.getItem('sd_gate_v1')==='6bb0987b77706c012029bfa5c7f12f9e3dc177d7ef28f5d55ea3b0f8e7677c0b')document.documentElement.classList.add('ok')}catch(e){}</script></head><body><div id="gate"><form class="gbox" id="gform" autocomplete="off"><div class="logo">SDF</div><h1>Xác thực truy cập</h1><p>Trả lời câu hỏi dưới đây để xem dashboard</p><label for="gans">Dashboard về dịch vụ gì?</label><input id="gans" type="text" placeholder="Nhập câu trả lời" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="submit">Vào xem</button><div class="gerr" id="gerr"></div><div class="mark">Made by <b>cusuhao</b></div></form></div>
+<div class="page">
 
 <div id="g-ov"><div class="topbar">
  <div class="tb-top"><div class="brand"><div class="logo">SDF</div><div><div class="eyebrow">Dashboard · Báo cáo công việc tuần</div><div class="title">VNPT S-Defender</div></div></div>
@@ -614,6 +627,15 @@ async function check(){try{const nd=await fetchData();let old=null;try{old=JSON.
 if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
 try{const c=JSON.parse(localStorage.getItem('sd_cache_v1')||'null');if(c&&c.D&&Array.isArray(c.D.tasks)&&c.D.tasks.length){D=c.D;HAVE=true}if(c&&c.REV&&c.REV.T&&c.REV.T.length>2)REV=c.REV}catch(e){}
 render();renderRev();initCollapse();check();checkVer();chkRev();setInterval(check,CFG.POLL_MS);setInterval(chkRev,CFG.REV_MS);setInterval(checkVer,CFG.VER_MS);window.addEventListener('focus',()=>{check();chkRev();checkVer()});window.addEventListener('online',()=>{check();chkRev()});document.addEventListener('visibilitychange',()=>{if(!document.hidden){check();checkVer()}});
+
+(function(){const H='6bb0987b77706c012029bfa5c7f12f9e3dc177d7ef28f5d55ea3b0f8e7677c0b',f=document.getElementById('gform');if(!f)return;
+ const norm=v=>v.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/gi,'d').toLowerCase().replace(/[^a-z0-9]/g,'').replace(/^(dichvu|dv)/,'').replace(/^vnpt/,'');
+ const sha=async t=>{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')};
+ if(!document.documentElement.classList.contains('ok'))setTimeout(()=>{try{document.getElementById('gans').focus()}catch(e){}},50);
+ f.onsubmit=async e=>{e.preventDefault();const v=norm(document.getElementById('gans').value);let ok=false;try{ok=(await sha('sdf-gate|'+v))===H}catch(x){}
+  if(ok){try{localStorage.setItem('sd_gate_v1',H)}catch(x){}document.documentElement.classList.add('ok');setTimeout(()=>{try{render();renderRev();resizeCharts()}catch(x){}},30)}
+  else{const b=f;b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');document.getElementById('gerr').textContent='Chưa đúng, vui lòng thử lại.';document.getElementById('gans').select()}};
+})();
 </script></body></html>'''
 import time
 B=str(int(time.time()))
