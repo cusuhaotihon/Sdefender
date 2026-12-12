@@ -90,6 +90,15 @@ html{scroll-behavior:smooth}.rv-title{display:flex;align-items:baseline;gap:.7re
 .grid-main{display:grid;grid-template-columns:21rem 1fr;gap:.9rem;margin-bottom:.9rem}
 .grid-2{align-items:start;display:grid;grid-template-columns:1fr 1fr;gap:.9rem;margin-bottom:.9rem}
 .card{background:var(--surface);border:1px solid var(--border);border-radius:var(--r);overflow:hidden;min-width:0}
+#g-rv .card:has(#rv-m){--cc:#2563eb;--cr:37,99,235}#g-rv .card:has(#rv-s){--cc:#7c3aed;--cr:124,58,237}#g-rv .card:has(#rv-t){--cc:#db2777;--cr:219,39,119}#g-rv .card:has(#rv-p){--cc:#0d9488;--cr:13,148,136}#g-rv .card:has(#rv-d){--cc:#ea580c;--cr:234,88,12}#g-rv .card:has(#rv-g){--cc:#16a34a;--cr:22,163,74}#g-rv .card:has(#dv-body){--cc:#4f46e5;--cr:79,70,229}
+#g-rv .card{position:relative;border:1px solid rgba(var(--cr),.28);border-top:4px solid var(--cc);box-shadow:0 10px 26px -8px rgba(var(--cr),.28),0 2px 6px rgba(15,23,42,.04);transition:transform .2s,box-shadow .2s}
+#g-rv .card:hover{transform:translateY(-3px);box-shadow:0 18px 36px -10px rgba(var(--cr),.38),0 2px 6px rgba(15,23,42,.05)}
+#g-rv .card-head{background:linear-gradient(90deg,rgba(var(--cr),.12),rgba(var(--cr),.03) 60%,transparent);border-bottom:1px solid rgba(var(--cr),.18)}
+#g-rv .card-title{color:var(--cc);font-weight:800}
+#g-rv .card-title::before{content:'';flex:none;width:.7rem;height:.7rem;border-radius:.2rem;background:var(--cc);box-shadow:0 0 0 3px rgba(var(--cr),.2),0 3px 8px rgba(var(--cr),.45)}
+#g-rv .card-body{background:linear-gradient(180deg,rgba(var(--cr),.035),transparent 45%)}
+#g-rv .cbtn{color:var(--cc)}
+@media(prefers-reduced-motion:reduce){#g-rv .card,#g-rv .card:hover{transition:none;transform:none}}
 .card-head{display:flex;align-items:center;justify-content:space-between;gap:.6rem;padding:.85rem 1.15rem;border-bottom:1px solid var(--border)}
 .card-title{display:flex;align-items:center;gap:.5rem;font-size:.74rem;font-weight:700;text-transform:uppercase;letter-spacing:.07em;color:var(--soft)}
 .card-title svg{color:var(--blue)}
@@ -422,6 +431,21 @@ function tt(label){return{backgroundColor:'#1e293b',titleColor:'#94a3b8',bodyCol
 const lt=(h,k)=>{h=h.replace('#','');const n=[0,2,4].map(i=>parseInt(h.substr(i,2),16)).map(v=>Math.round(v+(255-v)*k));return 'rgb('+n.join(',')+')'};
 function grad(col,hz){return c=>{const a=c.chart.chartArea;if(!a||typeof col!=='string'||col[0]!=='#')return col;const g=hz?c.chart.ctx.createLinearGradient(a.left,0,a.right,0):c.chart.ctx.createLinearGradient(0,a.bottom,0,a.top);g.addColorStop(0,lt(col,hz?.3:.38));g.addColorStop(hz?.3:.55,col);g.addColorStop(1,col);return g}}
 const SHADOW={id:'sdfShadow',beforeDatasetsDraw(ch){const x=ch.ctx,st=ch.config.options.scales&&ch.config.options.scales.x&&ch.config.options.scales.x.stacked;x.save();x.shadowColor=st?'rgba(15,23,42,.10)':'rgba(15,23,42,.20)';x.shadowBlur=st?5:10;x.shadowOffsetY=st?2:4},afterDatasetsDraw(ch){ch.ctx.restore()}};
+const MEDAL={id:'sdfMedal',afterDatasetsDraw(ch){const m=ch.getDatasetMeta(0),v=ch.data.datasets[0].data;if(!m||!m.data)return;
+ const rk=v.map((x,i)=>[+x||0,i]).sort((a,b)=>b[0]-a[0]).slice(0,3).map(x=>x[1]);
+ const P=[['#fff7cc','#fbbf24','#b45309','#2563eb'],['#ffffff','#cbd5e1','#64748b','#dc2626'],['#ffe4c7','#e08a3c','#8a4513','#16a34a']],x=ch.ctx;
+ rk.forEach((i,k)=>{const b=m.data[i];if(!b||!(v[i]>0))return;const r=Math.max(10,Math.min(13,(b.height||18)*.65)),cx=b.x+r+7,cy=b.y,c=P[k];
+  x.save();x.lineJoin='round';
+  // ribbon
+  x.fillStyle=c[3];x.globalAlpha=.9;x.beginPath();x.moveTo(cx-r*.75,cy-r*.2);x.lineTo(cx-r*.15,cy-r*.2);x.lineTo(cx-r*.55,cy-r*1.55);x.lineTo(cx-r*1.05,cy-r*1.35);x.closePath();x.fill();
+  x.beginPath();x.moveTo(cx+r*.75,cy-r*.2);x.lineTo(cx+r*.15,cy-r*.2);x.lineTo(cx+r*.55,cy-r*1.55);x.lineTo(cx+r*1.05,cy-r*1.35);x.closePath();x.fill();x.globalAlpha=1;
+  // disc
+  x.shadowColor='rgba(15,23,42,.3)';x.shadowBlur=6;x.shadowOffsetY=2;
+  const g=x.createRadialGradient(cx-r*.35,cy-r*.4,r*.1,cx,cy,r);g.addColorStop(0,c[0]);g.addColorStop(.55,c[1]);g.addColorStop(1,c[2]);
+  x.fillStyle=g;x.beginPath();x.arc(cx,cy,r,0,Math.PI*2);x.fill();x.shadowColor='transparent';
+  x.strokeStyle='#fff';x.lineWidth=1.6;x.stroke();x.strokeStyle='rgba(255,255,255,.55)';x.lineWidth=1;x.beginPath();x.arc(cx,cy,r*.68,0,Math.PI*2);x.stroke();
+  x.fillStyle='#fff';x.font='800 '+Math.round(r*1.05)+'px '+Chart.defaults.font.family;x.textAlign='center';x.textBaseline='middle';x.shadowColor=c[2];x.shadowBlur=2;x.fillText(String(k+1),cx,cy+.5);
+  x.restore()})}};
 function draw(id,cfg){if(typeof Chart==='undefined')return;
  if(!draw.ok){draw.ok=1;Chart.register(SHADOW);const f=getComputedStyle(document.body).fontFamily;Chart.defaults.font.family=f;Chart.defaults.color='#475569';
   Object.assign(Chart.defaults.plugins.tooltip,{cornerRadius:8,boxPadding:4,caretSize:6,titleFont:{weight:'600',family:f},bodyFont:{weight:'600',family:f}});
@@ -430,6 +454,7 @@ function draw(id,cfg){if(typeof Chart==='undefined')return;
  if(cfg.type==='bar'){const hz=cfg.options.indexAxis==='y';cfg.data.datasets.forEach(d=>{const b=d.backgroundColor;d.hoverBackgroundColor=Array.isArray(b)?b:b;d.backgroundColor=Array.isArray(b)?b.map(x=>grad(x,hz)).map((fn,i)=>fn):grad(b,hz);if(Array.isArray(b))d.backgroundColor=c=>grad(b[c.dataIndex%b.length],hz)(c);d.borderWidth=0})
   const sc=cfg.options.scales||{};Object.values(sc).forEach(a=>{a.border={display:false};if(a.grid&&a.grid.display!==false)a.grid.color='rgba(148,163,184,.18)'})}
  if(cfg.type==='doughnut')cfg.data.datasets.forEach(d=>{d.borderColor='#fff';d.borderWidth=3;d.hoverOffset=8;d.borderRadius=4});
+ if(id==='rv-t'||id==='rv-p'){cfg.plugins=[MEDAL];const xs=cfg.options.scales.x;xs.grace='9%';cfg.options.layout={padding:{right:8,top:6}}}
  if(CH[id])CH[id].destroy();CH[id]=new Chart($(id).getContext('2d'),cfg)}
 function toImgs(){Object.keys(CH).forEach(id=>{const c=$(id);if(!c||c.parentNode.querySelector('.print-img'))return;const im=new Image();im.className='print-img';im.src=CH[id].toBase64Image();c.parentNode.appendChild(im)})}
 function rmImgs(){document.querySelectorAll('.print-img').forEach(x=>x.remove())}
@@ -541,7 +566,7 @@ function renderRev(){
   options:{...base,plugins:{legend:{display:false},tooltip:tt(c=>' '+nf(c.raw)+' gói')},scales:{...ax,y:{...ax.y,ticks:{...ax.y.ticks,callback:v=>nf(v)}}}}});
  renderTop();renderDV();
  const P=REV.P.slice(1).filter(r=>!/^tổng$/i.test(r[0])).sort((a,b)=>b[3]-a[3]).slice(0,10);
- draw('rv-p',{type:'bar',data:{labels:P.map(r=>r[0]),datasets:[{label:'DT gói cước',data:P.map(r=>Math.round(r[3]/1e6)),backgroundColor:'#3b82f6',borderRadius:5,maxBarThickness:22}]},
+ draw('rv-p',{type:'bar',data:{labels:P.map(r=>r[0]),datasets:[{label:'DT gói cước',data:P.map(r=>Math.round(r[3]/1e6)),backgroundColor:'#14b8a6',borderRadius:5,maxBarThickness:22}]},
   options:{...base,indexAxis:'y',plugins:{legend:{display:false},tooltip:tt(c=>' '+nf(c.raw)+' triệu · '+nf(P[c.dataIndex][1])+' gói')},scales:{x:{...ax.y,ticks:{...ax.y.ticks,callback:v=>nf(v)}},y:{grid:{display:false},ticks:{color:'#475569',font:{size:11}}}}}});
  const G=REV.G.slice(1).filter(r=>r[2]>0).sort((a,b)=>b[2]-a[2]),sum=G.reduce((s,r)=>s+r[2],0),top=G.slice(0,4),oth=sum-top.reduce((s,r)=>s+r[2],0);
  const gd=top.map(r=>({n:r[0],v:r[2]})).concat(oth>0?[{n:'Gói khác',v:oth}]:[]),gc=['#3b82f6','#34d399','#f59e0b','#8b5cf6','#94a3b8'];
@@ -573,7 +598,7 @@ function renderTop(){const Mx=REV.M;if(!Mx||Mx.length<3)return;const h=Mx[0],col
  const c=cols.find(c=>String(c.i)===selM),rows=Mx.slice(1).filter(r=>!/^tổng$/i.test(r[0])),tot=rows.reduce((a,r)=>a+(+r[c.i]||0),0);
  const top=rows.slice().sort((a,b)=>b[c.i]-a[c.i]).slice(0,10),lab=c.lk?'lũy kế':'tháng '+c.m;
  $('rv-tt').textContent='Top 10 tỉnh theo sản lượng · '+lab;
- draw('rv-t',{type:'bar',data:{labels:top.map(r=>r[0]),datasets:[{label:'Sản lượng',data:top.map(r=>r[c.i]),backgroundColor:'#8b5cf6',borderRadius:5,maxBarThickness:22}]},
+ draw('rv-t',{type:'bar',data:{labels:top.map(r=>r[0]),datasets:[{label:'Sản lượng',data:top.map(r=>r[c.i]),backgroundColor:'#ec4899',borderRadius:5,maxBarThickness:22}]},
   options:{responsive:true,maintainAspectRatio:false,animation:{duration:500},indexAxis:'y',plugins:{legend:{display:false},tooltip:tt(x=>' '+nf(x.raw)+' gói · '+(tot?(x.raw/tot*100).toFixed(1).replace('.',','):0)+'% tổng cả nước')},
    scales:{x:{beginAtZero:true,grid:{color:'#f1f5f9'},ticks:{color:'#94a3b8',font:{size:11},callback:v=>nf(v)}},y:{grid:{display:false},ticks:{color:'#475569',font:{size:11}}}}}})}
 $('rv-msel').onchange=e=>{selM=e.target.value;renderTop()};
