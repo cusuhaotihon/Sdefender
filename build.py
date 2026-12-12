@@ -1,7 +1,7 @@
 import json
 data=json.load(open('data.json'))
 html=r'''<!DOCTYPE html>
-<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<html lang="vi"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,viewport-fit=cover">
 <title>SDF</title>
 <meta name="application-name" content="SDF"><meta name="apple-mobile-web-app-title" content="SDF">
 <meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes">
@@ -20,6 +20,8 @@ html=r'''<!DOCTYPE html>
 --text:#0f172a;--soft:#475569;--muted:#94a3b8;--r:.875rem;--rs:.5rem}
 *{box-sizing:border-box;margin:0;padding:0}
 html{font-size:16px;-webkit-text-size-adjust:100%}
+html,body{max-width:100%;overflow-x:hidden;overscroll-behavior-x:none}@supports(overflow:clip){html,body{overflow-x:clip}}
+@media(max-width:900px){body{touch-action:pan-y pinch-zoom}.tw{touch-action:pan-x pan-y}input,select,textarea{font-size:16px!important}.page,.card,.card-body{max-width:100%}canvas{max-width:100%}.card-title .hm{display:none}.card-head:has(.msel){flex-wrap:wrap;row-gap:.5rem}.card-head:has(.msel) .card-title{flex:1 1 calc(100% - 3rem);min-width:0}.card-head:has(.msel) .msel{order:3;flex:1 1 100%}}
 @media (min-width:1280px){html{font-size:17px}}
 @media (min-width:1600px){html{font-size:18px}}
 @media (min-width:1900px){html{font-size:19px}}
@@ -597,7 +599,7 @@ function renderTop(){const Mx=REV.M;if(!Mx||Mx.length<3)return;const h=Mx[0],col
  sel.innerHTML=cols.slice().reverse().map(c=>`<option value="${c.i}"${String(c.i)===selM?' selected':''}>${c.lk?'Lũy kế':'Tháng '+c.m}</option>`).join('');
  const c=cols.find(c=>String(c.i)===selM),rows=Mx.slice(1).filter(r=>!/^tổng$/i.test(r[0])),tot=rows.reduce((a,r)=>a+(+r[c.i]||0),0);
  const top=rows.slice().sort((a,b)=>b[c.i]-a[c.i]).slice(0,10),lab=c.lk?'lũy kế':'tháng '+c.m;
- $('rv-tt').textContent='Top 10 tỉnh theo sản lượng · '+lab;
+ $('rv-tt').innerHTML='<span>Top 10 tỉnh theo sản lượng<span class="hm"> · '+lab+'</span></span>';
  draw('rv-t',{type:'bar',data:{labels:top.map(r=>r[0]),datasets:[{label:'Sản lượng',data:top.map(r=>r[c.i]),backgroundColor:'#ec4899',borderRadius:5,maxBarThickness:22}]},
   options:{responsive:true,maintainAspectRatio:false,animation:{duration:500},indexAxis:'y',plugins:{legend:{display:false},tooltip:tt(x=>' '+nf(x.raw)+' gói · '+(tot?(x.raw/tot*100).toFixed(1).replace('.',','):0)+'% tổng cả nước')},
    scales:{x:{beginAtZero:true,grid:{color:'#f1f5f9'},ticks:{color:'#94a3b8',font:{size:11},callback:v=>nf(v)}},y:{grid:{display:false},ticks:{color:'#475569',font:{size:11}}}}}})}
