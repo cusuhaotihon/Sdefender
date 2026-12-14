@@ -183,6 +183,15 @@ html{scroll-behavior:smooth}.rv-title{display:flex;align-items:baseline;gap:.7re
 .kg:hover{transform:translateY(-3px);box-shadow:0 16px 30px -10px rgba(var(--gr),.55),0 2px 6px rgba(15,23,42,.05)!important}
 .kg .n i{box-shadow:0 0 0 3px rgba(var(--gr),.18),0 2px 6px rgba(var(--gr),.5)}
 .kg .b{background:rgba(var(--gr),.12)}.kg .b span{box-shadow:0 0 8px rgba(var(--gr),.55)}
+.pk-ctl{gap:.6rem;align-items:center}
+.seg{display:inline-flex;background:#e6f4f6;border:1px solid #b5e0e8;border-radius:.8rem;padding:.22rem;gap:.2rem}
+.seg button{font:inherit;font-size:.88rem;font-weight:700;color:#0e7490;background:transparent;border:0;border-radius:.6rem;padding:.5rem 1.15rem;min-width:8.5rem;cursor:pointer;transition:background .15s,color .15s,box-shadow .15s;white-space:nowrap}
+.seg button:hover{background:rgba(255,255,255,.7)}
+.seg button.on{background:linear-gradient(180deg,#0891b2,#0e7490);color:#fff;box-shadow:0 4px 12px -2px rgba(8,145,178,.45)}
+.pk-sel{display:inline-flex;align-items:center;gap:.5rem;background:#fff;border:1.5px solid #67c6dc;border-radius:.8rem;padding:.2rem .3rem .2rem .85rem;box-shadow:0 2px 8px -2px rgba(8,145,178,.25)}
+.pk-sel span{font-size:.76rem;font-weight:800;color:#0e7490;text-transform:uppercase;letter-spacing:.04em}
+.pk-sel select{font:inherit;font-size:.9rem;font-weight:700;color:#0f172a;background:transparent;border:0;outline:none;padding:.45rem .5rem;min-width:11.5rem;cursor:pointer}
+@media(max-width:640px){.card-head:has(.pk-ctl){position:relative;padding-right:3.2rem}.card-head:has(.pk-ctl) .cbtn{position:absolute;top:.55rem;right:.75rem}.pk-ctl{flex-direction:column;align-items:stretch}.seg{width:100%}.seg button{flex:1;min-width:0;padding:.55rem .4rem}.pk-sel{width:100%}.pk-sel select{flex:1;min-width:0}}
 .stack{display:flex;flex-direction:column;gap:.9rem;min-width:0}
 /* table */
 .tw{overflow-x:auto}
@@ -316,7 +325,7 @@ html:not(.ok) .page{display:none}html.ok #gate{display:none}
   <div><div class="kn-sub">Sản lượng theo tháng & nhóm kênh</div><div class="knw"><table class="dvt knt"><thead id="kn-head"></thead><tbody id="kn-body"></tbody></table></div></div></div>
  </div></div>
  <div class="card pk-card" style="margin-top:.9rem"><div class="card-head"><div class="card-title">Chi tiết kênh bán theo gói</div>
-  <div class="pk-ctl"><select id="pk-m" class="msel" aria-label="Chỉ số"><option value="sl">Sản lượng</option><option value="dt">Doanh thu</option></select><select id="pk-p" class="msel" aria-label="Kỳ"></select></div></div>
+  <div class="pk-ctl"><div class="seg" id="pk-m" role="tablist"><button type="button" data-v="sl" class="on">📦 Sản lượng</button><button type="button" data-v="dt">💰 Doanh thu</button></div><label class="pk-sel"><span>Kỳ</span><select id="pk-p" aria-label="Kỳ"></select></label></div></div>
   <div class="card-body"><div class="knw"><table class="dvt knt pkt"><thead id="pk-head"></thead><tbody id="pk-body"></tbody></table></div></div></div>
 </div>
 <div id="g-dt"><div class="card" style="margin-bottom:.9rem"><div class="card-head"><div class="card-title"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg>Danh sách chi tiết đầu việc</div><div style="display:flex;align-items:center;gap:.6rem"><span class="count" id="c-all"></span><button id="tgd" class="tgbtn" type="button" aria-expanded="false">Hiện</button></div></div><div id="dbody" hidden>
@@ -674,13 +683,13 @@ const KNL={id:'knl',
   x.font='800 11.5px '+Chart.defaults.font.family;x.fillStyle='#0f172a';x.fillText(v,px+8,b.y+.5);
   x.font='700 10.5px '+Chart.defaults.font.family;x.fillStyle=col;x.fillText(p,px+14+w1,b.y+.5)});x.restore()}};
 
-let pkSel=null;
+let pkSel=null,pkMet='sl';
 function renderPK(){const P=REV.P2||REV.P;if(!P||P.length<2)return;const h=P[0],iP=0,iM=1,iC=2,iG=3,iS=h.findIndex(x=>/^SL$/.test(x)),iD=h.findIndex(x=>/^DT/.test(x));
  const rowsAll=P.slice(1).filter(r=>r[0]&&/^\d{2}\/\d{4}$/.test(r[iM]));if(!rowsAll.length)return;
  const months=[...new Set(rowsAll.map(r=>r[iM]))].sort((a,b)=>(a.slice(3)+a.slice(0,2)).localeCompare(b.slice(3)+b.slice(0,2)));
  const ps=$('pk-p'),opts=['all',...months.slice().reverse()];if(!opts.includes(pkSel))pkSel='all';
  ps.innerHTML='<option value="all">Lũy kế T'+parseInt(months[0])+'–T'+parseInt(months[months.length-1])+'</option>'+months.slice().reverse().map(m=>`<option value="${m}">Tháng ${m}</option>`).join('');ps.value=pkSel;
- const met=$('pk-m').value,ix=met==='sl'?iS:iD,f=met==='sl'?nf:fm,KGL=KG0.filter(g=>g!=='Chưa xác định');
+ const met=pkMet,ix=met==='sl'?iS:iD,f=met==='sl'?nf:fm,KGL=KG0.filter(g=>g!=='Chưa xác định');
  const agg={},chs={};rowsAll.forEach(r=>{if(pkSel!=='all'&&r[iM]!==pkSel)return;const a=agg[r[iP]]||(agg[r[iP]]=KGL.map(()=>0));const gi=KGL.indexOf(r[iG]);if(gi>=0)a[gi]+=(+r[ix]||0);const c=chs[r[iP]]||(chs[r[iP]]={});c[r[iC]]=(c[r[iC]]||{v:0,g:r[iG]});c[r[iC]].v+=(+r[iS]||0)});
  const rows=Object.entries(agg).map(([p,a])=>({p,a,t:a.reduce((x,y)=>x+y,0)})).filter(x=>x.t>0).sort((x,y)=>y.t-x.t);
  $('pk-head').innerHTML='<tr><th>Gói</th>'+KGL.map(g=>`<th style="--hc:${KGC[g]}"><span class="dt" style="background:${KGC[g]}"></span><span class="ln">${esc(KGS[g])}</span><span class="sn">${esc(KGX[g])}</span></th>`).join('')+'<th>Tổng</th><th>Kênh bán chính</th></tr>';
@@ -719,11 +728,11 @@ function initCollapse(){document.querySelectorAll('.card').forEach(c=>{const h=c
  b.onclick=()=>{setCard(c,!c.classList.contains('collapsed'),true);if(!c.classList.contains('collapsed'))setTimeout(resizeCharts,30)};
  const sel=h.querySelector('.msel');if(sel)h.insertBefore(b,null);else h.appendChild(b);
  if(CS[cardKey(c)])setCard(c,true,false)})}
-$('pk-m').onchange=renderPK;$('pk-p').onchange=e=>{pkSel=e.target.value;renderPK()};
+$('pk-m').querySelectorAll('button').forEach(b=>b.onclick=()=>{pkMet=b.dataset.v;$('pk-m').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));renderPK()});$('pk-p').onchange=e=>{pkSel=e.target.value;renderPK()};
 $('colAll').onclick=()=>{document.querySelectorAll('.card:has(>.card-head .cbtn)').forEach(c=>setCard(c,true,true))};
 $('expAll').onclick=()=>{document.querySelectorAll('.card:has(>.card-head .cbtn)').forEach(c=>setCard(c,false,true));setTimeout(resizeCharts,30)};
 async function withExpanded(fn){const was=[...document.querySelectorAll('.card.collapsed')];was.forEach(c=>c.classList.remove('collapsed'));resizeCharts();await new Promise(r=>setTimeout(r,250));try{return await fn()}finally{was.forEach(c=>c.classList.add('collapsed'))}}
-const BUILD='1797222138';
+const BUILD='1797222442';
 let verShown=false;
 async function checkVer(){if(verShown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(j.v&&j.v!==BUILD){verShown=true;verPopup()}}catch(e){}}
 function verPopup(){const el=document.createElement('div');el.id='ver';el.className='ov';el.innerHTML='<div class="pop" role="dialog"><h3>Có phiên bản mới</h3><p>Giao diện dashboard vừa được cập nhật.</p><button id="verok">Tải lại để dùng bản mới</button> <button id="verno" class="ghost">Để sau</button></div>';document.body.appendChild(el);$('verok').onclick=()=>location.reload();$('verno').onclick=()=>el.remove()}
