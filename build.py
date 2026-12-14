@@ -54,7 +54,7 @@ svg{flex:none}
 @keyframes pulse{0%,100%{opacity:1}50%{opacity:.35}}
 .pdfbtn{white-space:nowrap;display:inline-flex;align-items:center;gap:.45rem;background:var(--blue);color:#fff;border:0;border-radius:.6rem;padding:.5rem .95rem;font:inherit;font-size:.82rem;font-weight:600;cursor:pointer}
 .dvt{width:100%;border-collapse:collapse;font-size:.84rem}.dvt th{font-size:.7rem;text-transform:uppercase;letter-spacing:.04em;color:#64748b;text-align:right;padding:.6rem .8rem;background:#f8fafc;border-bottom:1px solid var(--border);white-space:nowrap}.dvt th:first-child,.dvt td:first-child{text-align:left}.dvt td{text-align:right;padding:.55rem .8rem;border-bottom:1px solid #f1f5f9;font-variant-numeric:tabular-nums}.dvt td:first-child{font-weight:600;color:#0f172a}.dvt tr.tot td{font-weight:800;background:#f1f5f9;border-bottom:0}.dvt .up{color:#15803d;font-weight:700}.dvt .dn{color:#b91c1c;font-weight:700}.dvt .bar{display:inline-block;height:.4rem;border-radius:99px;background:#3b82f6;vertical-align:middle;margin-left:.4rem}
-.dvt .bar{display:inline-block}@media(max-width:640px){.dvt th:nth-child(2),.dvt td:nth-child(2),.dvt th:nth-child(3),.dvt td:nth-child(3),.dvt th:nth-child(8),.dvt td:nth-child(8),.dvt .bar{display:none}.dvt{font-size:.76rem}.dvt th,.dvt td{padding:.5rem .45rem}.dvt th{font-size:.62rem;white-space:normal}.dvt td:first-child{font-size:.72rem;word-break:break-all}}
+.dvt .bar{display:inline-block}@media(max-width:640px){.dvt:not(.knt) th:nth-child(2),.dvt:not(.knt) td:nth-child(2),.dvt:not(.knt) th:nth-child(3),.dvt:not(.knt) td:nth-child(3),.dvt:not(.knt) th:nth-child(8),.dvt:not(.knt) td:nth-child(8),.dvt .bar{display:none}.dvt{font-size:.76rem}.dvt th,.dvt td{padding:.5rem .45rem}.dvt th{font-size:.62rem;white-space:normal}.dvt td:first-child{font-size:.72rem;word-break:break-all}}
 .k2{--a:#2563eb;--t:#eff6ff;--g1:#3b82f6;--g2:#2563eb;position:relative;display:grid;grid-template-columns:auto 1fr auto;grid-template-areas:"ic main side" "sub sub sub";align-items:center;gap:.15rem .8rem;padding:.8rem 1rem .7rem;border-radius:var(--r);border:1px solid var(--c20);background:linear-gradient(135deg,var(--t) 0%,#fff 75%);box-shadow:0 1px 2px rgba(15,23,42,.04);overflow:hidden;opacity:0;transform:translateY(10px);animation:k2in .55s cubic-bezier(.2,.8,.2,1) forwards;animation-delay:calc(var(--d,0)*80ms);transition:transform .2s,box-shadow .2s}
 .k2:hover{transform:translateY(-3px);box-shadow:0 10px 24px var(--c22)}
 .k2::after{content:'';position:absolute;right:-1.6rem;top:-1.6rem;width:5.2rem;height:5.2rem;border-radius:50%;background:radial-gradient(circle,var(--c14),rgba(255,255,255,0) 70%);pointer-events:none}
@@ -144,6 +144,19 @@ html{scroll-behavior:smooth}.rv-title{display:flex;align-items:baseline;gap:.7re
 .tw:has(.dvt),.tw:has(.detail){padding:.8rem}
 @media(max-width:640px){.tw:has(.dvt){padding:.4rem}.dvt td{white-space:nowrap}.dvt td:first-child{white-space:normal}}
 .mark{text-align:center;margin:1.2rem 0 .3rem;font-size:.78rem;color:#94a3b8;letter-spacing:.04em}.mark b{font-weight:800;color:#2563eb}
+#g-rv .card:has(#rv-k){--cc:#0891b2;--cr:8,145,178}
+.kn-grp{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:.6rem;margin-bottom:1rem}
+.kg{position:relative;background:#fff;border:1px solid #e2e8f0;border-left:4px solid var(--g);border-radius:.75rem;padding:.6rem .75rem;box-shadow:0 4px 12px -6px rgba(15,23,42,.15);overflow:hidden}
+.kg .n{display:flex;align-items:center;gap:.4rem;font-size:.72rem;font-weight:700;color:#475569;text-transform:uppercase;letter-spacing:.03em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kg .n i{flex:none;width:.55rem;height:.55rem;border-radius:50%;background:var(--g)}
+.kg .v{font-size:1.25rem;font-weight:800;color:#0f172a;line-height:1.25;margin-top:.15rem}.kg .v small{font-size:.78rem;font-weight:700;color:var(--g);margin-left:.3rem}
+.kg .d{font-size:.72rem;color:#64748b}.kg .b{height:.3rem;border-radius:9px;background:#f1f5f9;margin-top:.45rem;overflow:hidden}.kg .b span{display:block;height:100%;border-radius:9px;background:var(--g)}
+.kn-grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.15fr);gap:1rem;align-items:start}
+.kn-sub{font-size:.78rem;font-weight:700;color:#334155;margin:0 0 .5rem}
+.knt th,.knt td{text-align:right;white-space:nowrap;padding:.45rem .55rem!important;font-size:.8rem}.knt th{font-size:.7rem!important}.knt td:first-child{white-space:nowrap!important}.knt th:first-child,.knt td:first-child{text-align:left}
+.knt th .dt{display:inline-block;width:.5rem;height:.5rem;border-radius:50%;margin-right:.3rem;vertical-align:middle}
+@media(max-width:1100px){.kn-grp{grid-template-columns:repeat(3,minmax(0,1fr))}.kn-grid{grid-template-columns:minmax(0,1fr)}}.kn-grid>div{min-width:0}
+@media(max-width:640px){.kn-grp{grid-template-columns:repeat(2,minmax(0,1fr))}.kg:first-child{grid-column:1/-1}.kg .v{font-size:1.05rem}.knt th,.knt td{padding:.4rem .45rem!important;font-size:.74rem}}
 .stack{display:flex;flex-direction:column;gap:.9rem;min-width:0}
 /* table */
 .tw{overflow-x:auto}
@@ -271,6 +284,12 @@ html:not(.ok) .page{display:none}html.ok #gate{display:none}
   <div class="card"><div class="card-head"><div class="card-title">Cơ cấu sản lượng theo gói</div></div><div class="card-body"><div class="chart-wrap" style="height:16rem"><canvas id="rv-g"></canvas></div><div class="legend-row" id="rv-gl"></div></div></div>
  </div>
  <div class="card"><div class="card-head"><div class="card-title">Doanh thu theo từng dịch vụ (gói cước)</div></div><div class="card-body" style="padding:0"><div class="tw"><table class="dvt"><thead><tr><th>Dịch vụ</th><th>Đơn giá PB (đ)</th><th>SL lũy kế</th><th>DT gói cước lũy kế</th><th>Tỉ trọng</th><th>DT gói cước <span id="dv-l">T11</span></th><th>So với <span id="dv-p">T10</span></th><th>DT dịch vụ lũy kế</th></tr></thead><tbody id="dv-body"></tbody></table></div></div></div>
+ <div class="card kn-card" style="margin-top:.9rem"><div class="card-head"><div class="card-title">Sản lượng theo kênh bán · gói S-Defender <small id="kn-range" style="font-weight:600;opacity:.75;text-transform:none;letter-spacing:0"></small></div></div><div class="card-body">
+  <div class="kn-grp" id="kn-grp"></div>
+  <div class="kn-grid"><div><div class="kn-sub">Sản lượng lũy kế theo kênh bán</div><div class="chart-wrap" id="kn-cw" style="height:20rem"><canvas id="rv-k"></canvas></div></div>
+  <div><div class="kn-sub">Sản lượng theo tháng & nhóm kênh</div><div class="tw" style="padding:0"><table class="dvt knt"><thead id="kn-head"></thead><tbody id="kn-body"></tbody></table></div></div></div>
+  <div class="note" id="kn-note" style="text-align:left;margin-top:.7rem"></div>
+ </div></div>
  <div class="note" id="rv-note" style="text-align:left;margin-top:.6rem"></div>
 </div>
 <div id="g-dt"><div class="card" style="margin-bottom:.9rem"><div class="card-head"><div class="card-title"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg>Danh sách chi tiết đầu việc</div><div style="display:flex;align-items:center;gap:.6rem"><span class="count" id="c-all"></span><button id="tgd" class="tgbtn" type="button" aria-expanded="false">Hiện</button></div></div><div id="dbody" hidden>
@@ -566,7 +585,7 @@ function renderRev(){
   options:{...base,plugins:{legend:{position:'bottom',labels:{boxWidth:10,font:{size:11}}},tooltip:tt(c=>' '+c.dataset.label+': '+nf(c.raw)+' triệu')},scales:{...ax,y:{...ax.y,ticks:{...ax.y.ticks,callback:v=>nf(v)}}}}});
  draw('rv-s',{type:'bar',data:{labels:lab,datasets:[{label:'Sản lượng',data:M.map(r=>r[iSL]),backgroundColor:'#8b5cf6',borderRadius:5,maxBarThickness:48}]},
   options:{...base,plugins:{legend:{display:false},tooltip:tt(c=>' '+nf(c.raw)+' gói')},scales:{...ax,y:{...ax.y,ticks:{...ax.y.ticks,callback:v=>nf(v)}}}}});
- renderTop();renderDV();
+ renderTop();renderDV();renderKN();
  const P=REV.P.slice(1).filter(r=>!/^tổng$/i.test(r[0])).sort((a,b)=>b[3]-a[3]).slice(0,10);
  draw('rv-p',{type:'bar',data:{labels:P.map(r=>r[0]),datasets:[{label:'DT gói cước',data:P.map(r=>Math.round(r[3]/1e6)),backgroundColor:'#14b8a6',borderRadius:5,maxBarThickness:22}]},
   options:{...base,indexAxis:'y',plugins:{legend:{display:false},tooltip:tt(c=>' '+nf(c.raw)+' triệu · '+nf(P[c.dataIndex][1])+' gói')},scales:{x:{...ax.y,ticks:{...ax.y.ticks,callback:v=>nf(v)}},y:{grid:{display:false},ticks:{color:'#475569',font:{size:11}}}}}});
@@ -593,6 +612,29 @@ function renderDV(){const D2=REV.D;if(!D2||D2.length<3)return;const h=D2[0];
  draw('rv-d',{type:'bar',data:{labels:dc.map(c=>'T'+parseInt(c.m)),datasets:fams.map(f=>({label:f,data:dc.map(c=>Math.round(rows.filter(r=>FAM(r[0])===f).reduce((a,r)=>a+(+r[c.i]||0),0)/1e6)),backgroundColor:fc[f],borderRadius:3,borderSkipped:false,stack:'s'})).filter(d=>d.data.some(v=>v>0))},
   options:{responsive:true,maintainAspectRatio:false,animation:{duration:500},plugins:{legend:{position:'bottom',labels:{boxWidth:10,font:{size:11}}},tooltip:{...tt(c=>' '+c.dataset.label+': '+nf(c.raw)+' triệu'),mode:'index'}},
    scales:{x:{stacked:true,grid:{display:false},ticks:{color:'#475569',font:{size:11}}},y:{stacked:true,beginAtZero:true,grid:{color:'#f1f5f9'},ticks:{color:'#94a3b8',font:{size:11},callback:v=>nf(v)}}}}})}
+const KG=['Kênh online','Kênh OB Telesale','Kênh nhân viên','Kênh điểm bán/ĐUQ','Kênh TĐL/chuỗi bán lẻ'],KGC={'Kênh online':'#2563eb','Kênh OB Telesale':'#ea580c','Kênh nhân viên':'#16a34a','Kênh điểm bán/ĐUQ':'#7c3aed','Kênh TĐL/chuỗi bán lẻ':'#db2777'};
+const KGS={'Kênh online':'Online','Kênh OB Telesale':'OB Telesale','Kênh nhân viên':'Nhân viên','Kênh điểm bán/ĐUQ':'Điểm bán/ĐUQ','Kênh TĐL/chuỗi bán lẻ':'TĐL/chuỗi'};
+const pct=(a,b)=>b?(a/b*100).toFixed(a/b<.01?2:1).replace('.',',')+'%':'0%';
+function renderKN(){const K=REV.K,C=REV.C;if(!K||!C||K.length<2||C.length<2)return;
+ const kh=K[0],gi=KG.map(g=>kh.indexOf(g)),Mk=K.slice(1).filter(r=>/^\d{2}\/\d{4}$/.test(r[0])),iT=kh.findIndex(h=>/^Tổng SL/.test(h));
+ const ch=C[0],iSL=ch.findIndex(h=>/^SL lũy/.test(h)),iDT=ch.findIndex(h=>/^DT lũy/.test(h)),rows=C.slice(1).filter(r=>r[0]&&!/^tổng$/i.test(r[0])&&(+r[iSL]||0)>0).sort((a,b)=>b[iSL]-a[iSL]);
+ const totSL=rows.reduce((a,r)=>a+(+r[iSL]||0),0),totDT=rows.reduce((a,r)=>a+(+r[iDT]||0),0);
+ $('kn-range').textContent='· '+(Mk.length?'T'+parseInt(Mk[0][0])+' – T'+parseInt(Mk[Mk.length-1][0])+'/'+Mk[Mk.length-1][0].slice(3):'');
+ $('kn-grp').innerHTML=KG.map(g=>{const sl=rows.filter(r=>r[1]===g).reduce((a,r)=>a+(+r[iSL]||0),0),dt=rows.filter(r=>r[1]===g).reduce((a,r)=>a+(+r[iDT]||0),0),w=totSL?sl/totSL*100:0;
+  return `<div class="kg" style="--g:${KGC[g]}"><div class="n"><i></i>${esc(KGS[g])}</div><div class="v">${nf(sl)}<small>${pct(sl,totSL)}</small></div><div class="d">DT ${fm(dt)} · ${pct(dt,totDT)} DT</div><div class="b"><span style="width:${Math.max(w,sl?1.5:0)}%"></span></div></div>`}).join('');
+ $('kn-cw').style.height=Math.max(12,rows.length*2.1+3)+'rem';
+ draw('rv-k',{type:'bar',data:{labels:rows.map(r=>r[0]),datasets:[{label:'SL lũy kế',data:rows.map(r=>+r[iSL]||0),backgroundColor:rows.map(r=>KGC[r[1]]||'#64748b'),borderRadius:5,maxBarThickness:20}]},plugins:[KNL],
+  options:{responsive:true,maintainAspectRatio:false,animation:{duration:600},indexAxis:'y',layout:{padding:{right:4}},plugins:{legend:{display:false},tooltip:tt(c=>{const r=rows[c.dataIndex];return [' '+r[1],' SL: '+nf(c.raw)+' gói ('+pct(c.raw,totSL)+')',' DT: '+fm(+r[iDT]||0)]})},
+   scales:{x:{beginAtZero:true,grace:'22%',grid:{color:'#f1f5f9'},ticks:{color:'#94a3b8',font:{size:11},maxRotation:0,maxTicksLimit:innerWidth<640?4:8,callback:v=>nf(v)}},y:{grid:{display:false},ticks:{color:'#334155',font:{size:11,weight:'600'},callback:function(v){const l=this.getLabelForValue(v);const n=innerWidth<640?16:22;return l.length>n?l.slice(0,n-1)+'…':l}}}}}});
+ $('kn-head').innerHTML='<tr><th>Tháng</th>'+KG.map(g=>`<th><span class="dt" style="background:${KGC[g]}"></span>${esc(KGS[g])}</th>`).join('')+'<th>Tổng</th></tr>';
+ const sums=gi.map(i=>Mk.reduce((a,r)=>a+(+r[i]||0),0)),tt2=Mk.reduce((a,r)=>a+(+r[iT]||0),0);
+ $('kn-body').innerHTML=Mk.map(r=>`<tr><td>${esc(MN(r[0]))}</td>${gi.map(i=>`<td>${nf(+r[i]||0)}</td>`).join('')}<td><b>${nf(+r[iT]||0)}</b></td></tr>`).join('')+
+  `<tr class="tot"><td>Lũy kế</td>${sums.map(v=>`<td>${nf(v)}</td>`).join('')}<td>${nf(tt2)}</td></tr><tr class="tot"><td>Tỷ trọng</td>${sums.map(v=>`<td>${pct(v,tt2)}</td>`).join('')}<td>100%</td></tr>`;
+ $('kn-note').textContent='Nguồn: dữ liệu kênh bán (srv17922), lọc 8 gói S-Defender; chưa có số liệu T11. App/web MyTV, Web Digishop-API, AddOn-Game được xếp vào Kênh online. Số liệu theo kênh có thể lệch nhẹ so với Tổng SL do khác nguồn.';
+}
+const KNL={id:'knl',afterDatasetsDraw(ch){const x=ch.ctx,m=ch.getDatasetMeta(0),d=ch.data.datasets[0].data,t=d.reduce((a,b)=>a+b,0);x.save();x.font='700 11px '+Chart.defaults.font.family;x.fillStyle='#334155';x.textBaseline='middle';
+ const R=ch.chartArea.right;m.data.forEach((b,i)=>{const s=nf(d[i])+'  ·  '+pct(d[i],t),w=x.measureText(s).width;if(b.x+6+w>R&&b.x-b.base>w+12){x.fillStyle='#fff';x.fillText(s,b.x-w-8,b.y)}else{x.fillStyle='#334155';x.fillText(s,b.x+6,b.y)}});x.restore()}};
+
 let selM=null;
 function renderTop(){const Mx=REV.M;if(!Mx||Mx.length<3)return;const h=Mx[0],cols=h.map((x,i)=>({i,m:(String(x).match(/(\d{2}\/\d{4})/)||[])[1],lk:/lũy/i.test(x)})).filter(c=>c.m||c.lk);
  const sel=$('rv-msel');if(!cols.some(c=>String(c.i)===selM)){const last=cols.filter(c=>c.m).pop();selM=String(last.i)}
@@ -609,8 +651,8 @@ const num=x=>{const v=parseInt(String(x==null?'':x).replace(/[^\d-]/g,''),10);re
 async function fetchTab(name,numFrom){const r=await fetch(SHEET_BASE+encodeURIComponent(name)+'&t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('rev');
  const rows=csvParse(await r.text()).filter(x=>(x[0]||'').trim());if(rows.length<2)throw new Error('rev');
  return rows.map((x,i)=>i===0?x.map(c=>c.trim()):x.map((c,j)=>j<numFrom?c.trim():num(c)))}
-async function chkRev(){try{const[T,P,G,M,D]=await Promise.all([fetchTab('DT theo tháng',1),fetchTab('DT theo tỉnh',1),fetchTab('DT theo gói',1),fetchTab('SL tỉnh theo tháng',1),fetchTab('DT theo dịch vụ',1)]);
- const nr={T,P,G,M,D};if(JSON.stringify(nr)!==JSON.stringify(REV)){REV=nr;renderRev();saveCache()}}catch(e){}}
+async function chkRev(){try{const[T,P,G,M,D,K,C]=await Promise.all([fetchTab('DT theo tháng',1),fetchTab('DT theo tỉnh',1),fetchTab('DT theo gói',1),fetchTab('SL tỉnh theo tháng',1),fetchTab('DT theo dịch vụ',1),fetchTab('SL theo nhóm kênh',1).catch(()=>REV.K),fetchTab('SL theo kênh bán',2).catch(()=>REV.C)]);
+ const nr={T,P,G,M,D,K,C};if(JSON.stringify(nr)!==JSON.stringify(REV)){REV=nr;renderRev();saveCache()}}catch(e){}}
 
 const CKEY='sd_collapsed_v1';let CS={};try{CS=JSON.parse(localStorage.getItem(CKEY))||{}}catch(e){}
 const CHEV='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
