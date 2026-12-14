@@ -286,9 +286,7 @@ html:not(.ok) .page{display:none}html.ok #gate{display:none}
   <div class="kn-grp" id="kn-grp"></div>
   <div class="kn-grid"><div><div class="kn-sub">Sản lượng lũy kế theo kênh bán</div><div class="chart-wrap" id="kn-cw" style="height:20rem"><canvas id="rv-k"></canvas></div></div>
   <div><div class="kn-sub">Sản lượng theo tháng & nhóm kênh</div><div class="tw" style="padding:0"><table class="dvt knt"><thead id="kn-head"></thead><tbody id="kn-body"></tbody></table></div></div></div>
-  <div class="note" id="kn-note" style="text-align:left;margin-top:.7rem"></div>
  </div></div>
- <div class="note" id="rv-note" style="text-align:left;margin-top:.6rem"></div>
 </div>
 <div id="g-dt"><div class="card" style="margin-bottom:.9rem"><div class="card-head"><div class="card-title"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg>Danh sách chi tiết đầu việc</div><div style="display:flex;align-items:center;gap:.6rem"><span class="count" id="c-all"></span><button id="tgd" class="tgbtn" type="button" aria-expanded="false">Hiện</button></div></div><div id="dbody" hidden>
  <div class="tw"><table class="detail"><thead><tr><th>STT</th><th>Đầu việc</th><th>Phụ trách</th><th>Trạng thái</th><th>Tiến độ</th><th>Bắt đầu</th><th>Deadline</th><th>Kết quả / Sản phẩm đầu ra</th></tr></thead><tbody id="all"></tbody></table></div><div class="dcards" id="allm"></div></div></div>
@@ -440,7 +438,7 @@ function buildA4(){
  <div class="a-c"><div class="a-h">Đang triển khai<i>${act.length}</i></div>${act.map(t=>`<div class="a-r"><div><div class="nm">${esc(t.name)}</div><div class="mt">Deadline ${esc(t.deadline)} (${dl(t)}) · ${esc(t.owner)}</div></div><div class="a-bar" style="margin:0"><div style="width:${t.progress||0}%;background:${col(t)}"></div></div><div class="pc" style="color:${col(t)}">${t.progress==null?'–':t.progress+'%'}</div></div>`).join('')||'<div class="mt">Không có.</div>'}</div>
  <div class="a-c"><div class="a-h">Kết quả đã hoàn thành<i>${done.length}</i></div>${done.map(t=>`<div class="a-d"><b>✓</b><div><div class="nm" style="font-weight:600">${esc(t.name)}</div><div style="font-size:9.5px;color:#64748b">Kết quả: ${esc(t.output||'—')} · ${esc(t.owner)}</div></div></div>`).join('')||'<div style="color:#64748b">Chưa có.</div>'}</div>
  <div class="a-c"><div class="a-h">Mốc deadline cần theo dõi<i>${open.length}</i></div>${gk.map(k=>{const g=groups[k];return `<div class="a-ms"><b style="color:${col(g[0])}">${esc(k)} (${dl(g[0])})</b><span>${g.length} việc · Phụ trách: ${esc([...new Set(g.flatMap(t=>t.owner.split(',').map(x=>x.trim())))].join(', '))} · Tiến độ TB ${Math.round(g.reduce((a,t)=>a+(t.progress||0),0)/g.length)}%</span></div>`}).join('')||'<div style="color:#64748b">Không còn.</div>'}</div>
- <div class="a-ft"><span>Nguồn: Bảng theo dõi tiến độ dự án tuần · Cập nhật ${esc(D.updated)}</span><span>Người lập: ${esc(owners.join(', '))}</span></div>
+ <div class="a-ft"><span>Cập nhật ${esc(D.updated)}</span><span>Người lập: ${esc(owners.join(', '))}</span></div>
  </div>`;
  const host=document.createElement('div');host.style.cssText='position:fixed;left:-10000px;top:0;width:794px;z-index:-1';host.innerHTML=html;document.body.appendChild(host);
  const pg=host.querySelector('.a-pg');let fs=12.5;while(fs>8&&pg.scrollHeight>pg.clientHeight+1){fs-=.25;pg.style.setProperty('--fs',fs+'px')}
@@ -591,7 +589,7 @@ function renderRev(){
  const gd=top.map(r=>({n:r[0],v:r[2]})).concat(oth>0?[{n:'Gói khác',v:oth}]:[]),gc=['#3b82f6','#34d399','#f59e0b','#8b5cf6','#94a3b8'];
  draw('rv-g',{type:'doughnut',data:{labels:gd.map(x=>x.n),datasets:[{data:gd.map(x=>x.v),backgroundColor:gc,borderColor:'#fff',borderWidth:3}]},options:{...base,cutout:'62%',plugins:{legend:{display:false},tooltip:tt(c=>' '+c.label+': '+nf(c.raw)+' gói ('+(c.raw/sum*100).toFixed(1).replace('.',',')+'%)')}}});
  $('rv-gl').innerHTML=gd.map((x,i)=>`<div class="legend-item"><span class="dot" style="background:${gc[i]}"></span>${esc(x.n)} (${(x.v/sum*100).toFixed(1).replace('.',',')}%)</div>`).join('');
- $('rv-note').textContent='Nguồn: file Sản lượng S-Defender theo tỉnh theo tháng (v8). DT dịch vụ = sản lượng × đơn giá phân bổ; DT gói cước theo giá bán.';
+
 }
 
 
@@ -628,7 +626,7 @@ function renderKN(){const K=REV.K,C=REV.C;if(!K||!C||K.length<2||C.length<2)retu
  const sums=gi.map(i=>Mk.reduce((a,r)=>a+(+r[i]||0),0)),tt2=Mk.reduce((a,r)=>a+(+r[iT]||0),0);
  $('kn-body').innerHTML=Mk.map(r=>`<tr><td>${esc(MN(r[0]))}</td>${gi.map(i=>`<td>${nf(+r[i]||0)}</td>`).join('')}<td><b>${nf(+r[iT]||0)}</b></td></tr>`).join('')+
   `<tr class="tot"><td>Lũy kế</td>${sums.map(v=>`<td>${nf(v)}</td>`).join('')}<td>${nf(tt2)}</td></tr><tr class="tot"><td>Tỷ trọng</td>${sums.map(v=>`<td>${pct(v,tt2)}</td>`).join('')}<td>100%</td></tr>`;
- $('kn-note').textContent='Nguồn: dữ liệu kênh bán (srv17922), lọc 8 gói S-Defender; chưa có số liệu T11. App/web MyTV, Web Digishop-API, AddOn-Game được xếp vào Kênh online. Số liệu theo kênh có thể lệch nhẹ so với Tổng SL do khác nguồn.';
+
 }
 const KNL={id:'knl',afterDatasetsDraw(ch){const x=ch.ctx,m=ch.getDatasetMeta(0),d=ch.data.datasets[0].data,t=d.reduce((a,b)=>a+b,0);x.save();x.font='700 11px '+Chart.defaults.font.family;x.fillStyle='#334155';x.textBaseline='middle';
  const R=ch.chartArea.right;m.data.forEach((b,i)=>{const s=nf(d[i])+'  ·  '+pct(d[i],t),w=x.measureText(s).width;if(b.x+6+w>R&&b.x-b.base>w+12){x.fillStyle='#fff';x.fillText(s,b.x-w-8,b.y)}else{x.fillStyle='#334155';x.fillText(s,b.x+6,b.y)}});x.restore()}};
@@ -666,7 +664,7 @@ function initCollapse(){document.querySelectorAll('.card').forEach(c=>{const h=c
 $('colAll').onclick=()=>{document.querySelectorAll('.card:has(>.card-head .cbtn)').forEach(c=>setCard(c,true,true))};
 $('expAll').onclick=()=>{document.querySelectorAll('.card:has(>.card-head .cbtn)').forEach(c=>setCard(c,false,true));setTimeout(resizeCharts,30)};
 async function withExpanded(fn){const was=[...document.querySelectorAll('.card.collapsed')];was.forEach(c=>c.classList.remove('collapsed'));resizeCharts();await new Promise(r=>setTimeout(r,250));try{return await fn()}finally{was.forEach(c=>c.classList.add('collapsed'))}}
-const BUILD='1797218055';
+const BUILD='1797218327';
 let verShown=false;
 async function checkVer(){if(verShown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(j.v&&j.v!==BUILD){verShown=true;verPopup()}}catch(e){}}
 function verPopup(){const el=document.createElement('div');el.id='ver';el.className='ov';el.innerHTML='<div class="pop" role="dialog"><h3>Có phiên bản mới</h3><p>Giao diện dashboard vừa được cập nhật.</p><button id="verok">Tải lại để dùng bản mới</button> <button id="verno" class="ghost">Để sau</button></div>';document.body.appendChild(el);$('verok').onclick=()=>location.reload();$('verno').onclick=()=>el.remove()}
