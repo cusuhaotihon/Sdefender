@@ -186,7 +186,7 @@ html{scroll-behavior:smooth}.rv-title{display:flex;align-items:baseline;gap:.7re
 .kg:hover{transform:translateY(-3px);box-shadow:0 16px 30px -10px rgba(var(--gr),.55),0 2px 6px rgba(15,23,42,.05)!important}
 .kg .n{padding:5px 0 5px 5px;margin:-5px 0 -5px -5px}.kg .n i{box-shadow:0 0 0 3px rgba(var(--gr),.18),0 1px 3px rgba(var(--gr),.5)}
 .kg .b{background:rgba(var(--gr),.12)}.kg .b span{box-shadow:0 0 8px rgba(var(--gr),.55)}
-.pk-ctl{gap:.6rem;align-items:center}
+.pk-ctl{gap:.6rem;align-items:center}.dv-ctl .pk-sel{border-color:#c7c2f5;box-shadow:0 2px 8px -2px rgba(79,70,229,.25)}.dv-ctl .pk-sel span{color:#4f46e5}
 .seg{display:inline-flex;background:#e6f4f6;border:1px solid #b5e0e8;border-radius:.8rem;padding:.22rem;gap:.2rem}
 .seg button{font:inherit;font-size:.88rem;font-weight:700;color:#0e7490;background:transparent;border:0;border-radius:.6rem;padding:.5rem 1.15rem;min-width:8.5rem;cursor:pointer;transition:background .15s,color .15s,box-shadow .15s;white-space:nowrap}
 .seg button:hover{background:rgba(255,255,255,.7)}
@@ -398,7 +398,7 @@ html:not(.ok) .page{display:none}html.ok #gate{display:none}
   <div class="card"><div class="card-head"><div class="card-title">Doanh thu gói cước theo dịch vụ &amp; tháng (triệu đồng)</div></div><div class="card-body"><div class="chart-wrap" style="height:20rem"><canvas id="rv-d"></canvas></div></div></div>
   <div class="card"><div class="card-head"><div class="card-title">Cơ cấu sản lượng theo gói</div></div><div class="card-body"><div class="chart-wrap" style="height:16rem"><canvas id="rv-g"></canvas></div><div class="legend-row" id="rv-gl"></div></div></div>
  </div>
- <div class="card"><div class="card-head"><div class="card-title">Doanh thu theo từng dịch vụ (gói cước)</div></div><div class="card-body" style="padding:0"><div class="tw"><table class="dvt"><thead><tr><th>Dịch vụ</th><th>Đơn giá PB (đ)</th><th>SL lũy kế</th><th>DT gói cước lũy kế</th><th>Tỉ trọng</th><th>DT gói cước <span id="dv-l">T11</span></th><th>So với <span id="dv-p">T10</span></th><th>DT dịch vụ lũy kế</th></tr></thead><tbody id="dv-body"></tbody></table></div></div></div>
+ <div class="card"><div class="card-head"><div class="card-title">Doanh thu theo từng dịch vụ (gói cước)</div><div class="pk-ctl dv-ctl"><label class="pk-sel"><span>Kỳ</span><select id="dv-per" aria-label="Kỳ"></select></label></div></div><div class="card-body" style="padding:0"><div class="tw"><table class="dvt"><thead id="dv-head"></thead><tbody id="dv-body"></tbody></table></div></div></div>
  <div class="card kn-card" style="margin-top:.9rem"><div class="card-head"><div class="card-title"><span><span id="kn-tt">Sản lượng</span> theo kênh bán · gói S-Defender</span> <small id="kn-range" style="font-weight:600;opacity:.75;text-transform:none;letter-spacing:0"></small></div><div class="pk-ctl"><div class="seg" id="kn-m" role="tablist"><button type="button" data-v="sl" class="on">📦 Sản lượng</button><button type="button" data-v="dt">💰 Doanh thu</button></div></div></div><div class="card-body">
   <div class="kn-grp" id="kn-grp"></div>
   <div class="kn-grid"><div><div class="kn-sub" id="kn-s1">Sản lượng lũy kế theo kênh bán</div><div class="chart-wrap" id="kn-cw" style="height:20rem"><canvas id="rv-k"></canvas></div></div>
@@ -747,16 +747,24 @@ function renderRev(){
 
 
 const FAM=n=>/SDE125/.test(n)?'SDE125':/SCAM99/.test(n)?'SCAM99':/SDE35/.test(n)?'SDE35':/SDE10/.test(n)?'SDE10':'Khác';
+let dvSel='all';
 function renderDV(){const D2=REV.D;if(!D2||D2.length<3)return;const h=D2[0];
  const sl=h.map((x,i)=>({i,m:(String(x).match(/^SL (\d{2}\/\d{4})$/)||[])[1]})).filter(c=>c.m),dc=h.map((x,i)=>({i,m:(String(x).match(/^DT gói cước (\d{2}\/\d{4})/)||[])[1]})).filter(c=>c.m);
  const rows=D2.slice(1).filter(r=>!/^tổng$/i.test(r[0])&&r[0]);if(!rows.length||!dc.length)return;
- const sum=(r,cs)=>cs.reduce((a,c)=>a+(+r[c.i]||0),0),lastC=dc[dc.length-1],prevC=dc[dc.length-2];
- const tot=rows.reduce((a,r)=>a+sum(r,dc),0),totL=rows.reduce((a,r)=>a+(+r[lastC.i]||0),0),totP=prevC?rows.reduce((a,r)=>a+(+r[prevC.i]||0),0):0;
- $('dv-l').textContent='T'+parseInt(lastC.m);$('dv-p').textContent=prevC?'T'+parseInt(prevC.m):'';
- const ord=rows.slice().sort((a,b)=>sum(b,dc)-sum(a,dc)),mx=Math.max(...ord.map(r=>sum(r,dc)))||1;
- const chg=(a,b)=>b?`<span class="${a>=b?'up':'dn'}">${sgn(pc(a,b))}</span>`:'–';
- $('dv-body').innerHTML=ord.map(r=>{const t=sum(r,dc),l=+r[lastC.i]||0,p=prevC?+r[prevC.i]||0:0;return `<tr><td>${esc(r[0])}</td><td>${nf(r[1])}</td><td>${nf(sum(r,sl))}</td><td>${fm(t)}<span class="bar" style="width:${Math.max(2,t/mx*60)}px"></span></td><td>${tot?(t/tot*100).toFixed(1).replace('.',','):0}%</td><td>${fm(l)}</td><td>${chg(l,p)}</td><td>${fm(rows.length?(+r[h.findIndex(x=>/^DT dịch vụ lũy/.test(x))]||0):0)}</td></tr>`}).join('')+
-  `<tr class="tot"><td>Tổng</td><td></td><td>${nf(rows.reduce((a,r)=>a+sum(r,sl),0))}</td><td>${fm(tot)}</td><td>100%</td><td>${fm(totL)}</td><td>${chg(totL,totP)}</td><td>${fm(rows.reduce((a,r)=>a+(+r[h.findIndex(x=>/^DT dịch vụ lũy/.test(x))]||0),0))}</td></tr>`;
+ const ps=$('dv-per');if(ps){const ms=dc.map(c=>c.m);if(dvSel!=='all'&&!ms.includes(dvSel))dvSel='all';ps.innerHTML='<option value="all">Lũy kế T'+parseInt(ms[0])+'–T'+parseInt(ms[ms.length-1])+'</option>'+ms.slice().reverse().map(m=>`<option value="${m}">Tháng ${m}</option>`).join('');ps.value=dvSel}
+ const iDV=h.findIndex(x=>/^DT dịch vụ lũy/.test(x)),chg=(a,b)=>b?`<span class="${a>=b?'up':'dn'}">${sgn(pc(a,b))}</span>`:'–';
+ const sum=(r,cs)=>cs.reduce((a,c)=>a+(+r[c.i]||0),0);let H,V;
+ if(dvSel==='all'){const lastC=dc[dc.length-1],prevC=dc[dc.length-2],T=t=>'T'+parseInt(t.m);
+  H=['Dịch vụ','Đơn giá PB (đ)','SL lũy kế','DT gói cước lũy kế','Tỉ trọng','DT gói cước '+T(lastC),prevC?'So với '+T(prevC):'So với tháng trước','DT dịch vụ lũy kế'];
+  V=r=>({sl:sum(r,sl),dt:sum(r,dc),a:+r[lastC.i]||0,b:prevC?+r[prevC.i]||0:0,dv:+r[iDV]||0})}
+ else{const k=dc.findIndex(c=>c.m===dvSel),c=dc[k],p=dc[k-1],sc=sl.find(x=>x.m===dvSel),T=t=>'T'+parseInt(t.m);
+  H=['Dịch vụ','Đơn giá PB (đ)','SL '+T(c),'DT gói cước '+T(c),'Tỉ trọng',p?'DT gói cước '+T(p):'Tháng trước',p?'So với '+T(p):'So với tháng trước','DT dịch vụ '+T(c)];
+  V=r=>{const q=sc?+r[sc.i]||0:0;return{sl:q,dt:+r[c.i]||0,a:+r[c.i]||0,b:p?+r[p.i]||0:0,dv:Math.round(q*(+r[1]||0))}}}
+ $('dv-head').innerHTML='<tr>'+H.map(x=>`<th>${esc(x)}</th>`).join('')+'</tr>';
+ const vs=rows.map(r=>({r,v:V(r)})).sort((a,b)=>b.v.dt-a.v.dt),tot=vs.reduce((a,x)=>a+x.v.dt,0),mx=Math.max(...vs.map(x=>x.v.dt))||1,S=k=>vs.reduce((a,x)=>a+x.v[k],0);
+ const monthMode=dvSel!=='all';
+ $('dv-body').innerHTML=vs.map(({r,v})=>`<tr><td>${esc(r[0])}</td><td>${nf(r[1])}</td><td>${nf(v.sl)}</td><td>${fm(v.dt)}<span class="bar" style="width:${Math.max(2,v.dt/mx*60)}px"></span></td><td>${tot?(v.dt/tot*100).toFixed(1).replace('.',','):0}%</td><td>${fm(monthMode?v.b:v.a)}</td><td>${chg(v.a,v.b)}</td><td>${fm(v.dv)}</td></tr>`).join('')+
+  `<tr class="tot"><td>Tổng</td><td></td><td>${nf(S('sl'))}</td><td>${fm(tot)}</td><td>100%</td><td>${fm(monthMode?S('b'):S('a'))}</td><td>${chg(S('a'),S('b'))}</td><td>${fm(S('dv'))}</td></tr>`;
  const fams=['SDE125','SDE10','SCAM99','SDE35','Khác'],fc={'SDE125':'#34d399','SDE10':'#3b82f6','SCAM99':'#f59e0b','SDE35':'#8b5cf6','Khác':'#94a3b8'};
  draw('rv-d',{type:'bar',data:{labels:dc.map(c=>'T'+parseInt(c.m)),datasets:fams.map(f=>({label:f,data:dc.map(c=>Math.round(rows.filter(r=>FAM(r[0])===f).reduce((a,r)=>a+(+r[c.i]||0),0)/1e6)),backgroundColor:fc[f],borderRadius:3,borderSkipped:false,stack:'s'})).filter(d=>d.data.some(v=>v>0))},
   options:{responsive:true,maintainAspectRatio:false,animation:{duration:500},plugins:{legend:{position:'bottom',labels:{boxWidth:10,font:{size:11}}},tooltip:{...tt(c=>' '+c.dataset.label+': '+nf(c.raw)+' triệu'),mode:'index'}},
@@ -851,10 +859,11 @@ function initCollapse(){document.querySelectorAll('.card').forEach(c=>{const h=c
  if(CS[cardKey(c)])setCard(c,true,false)})}
 $('pk-m').querySelectorAll('button').forEach(b=>b.onclick=()=>{pkMet=b.dataset.v;$('pk-m').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));renderPK()});$('pk-p').onchange=e=>{pkSel=e.target.value;renderPK()};
 $('kn-m').querySelectorAll('button').forEach(b=>b.onclick=()=>{knMet=b.dataset.v;$('kn-m').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));renderKN()});
+$('dv-per').onchange=e=>{dvSel=e.target.value;renderDV()};
 $('colAll').onclick=()=>{document.querySelectorAll('.card:has(>.card-head .cbtn)').forEach(c=>setCard(c,true,true))};
 $('expAll').onclick=()=>{document.querySelectorAll('.card:has(>.card-head .cbtn)').forEach(c=>setCard(c,false,true));setTimeout(resizeCharts,30)};
 async function withExpanded(fn){const was=[...document.querySelectorAll('.card.collapsed')];was.forEach(c=>c.classList.remove('collapsed'));resizeCharts();await new Promise(r=>setTimeout(r,250));try{return await fn()}finally{was.forEach(c=>c.classList.add('collapsed'))}}
-const BUILD='1797233064';
+const BUILD='1797233507';
 let verShown=false;
 async function checkVer(){if(verShown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(j.v&&j.v!==BUILD){verShown=true;verPopup()}}catch(e){}}
 function verPopup(){const el=document.createElement('div');el.id='ver';el.className='ov';el.innerHTML='<div class="pop" role="dialog"><h3>Có phiên bản mới</h3><p>Giao diện dashboard vừa được cập nhật.</p><button id="verok">Tải lại để dùng bản mới</button> <button id="verno" class="ghost">Để sau</button></div>';document.body.appendChild(el);$('verok').onclick=()=>location.reload();$('verno').onclick=()=>el.remove()}
