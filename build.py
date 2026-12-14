@@ -194,6 +194,23 @@ html{scroll-behavior:smooth}.rv-title{display:flex;align-items:baseline;gap:.7re
 .pk-sel span{font-size:.76rem;font-weight:800;color:#0e7490;text-transform:uppercase;letter-spacing:.04em}
 .pk-sel select{font:inherit;font-size:.9rem;font-weight:700;color:#0f172a;background:transparent;border:0;outline:none;padding:.45rem .5rem;min-width:11.5rem;cursor:pointer}
 @media(max-width:640px){.card-head:has(.pk-ctl){position:relative;padding-right:3.2rem}.card-head:has(.pk-ctl) .cbtn{position:absolute;top:.55rem;right:.75rem}.pk-ctl{flex-direction:column;align-items:stretch}.seg{width:100%}.seg button{flex:1;min-width:0;padding:.55rem .4rem}.pk-sel{width:100%}.pk-sel select{flex:1;min-width:0}}
+
+.pkt{border-color:#c7c9f5!important;box-shadow:0 8px 20px -10px rgba(79,70,229,.35)!important}
+.pkt th{background:linear-gradient(180deg,#4338ca,#6366f1)!important}
+.pkt td{border-right-color:#ececfb!important;border-bottom-color:#ececfb!important}
+.pkt td.pk-n{color:#3730a3!important;background:#f5f5ff!important}
+.pkt td:nth-last-child(2){color:#3730a3!important;background:#eef0ff!important}
+.pkt tbody tr:hover td{background:#e0e7ff!important}
+.pkt tr.tot td{background:linear-gradient(180deg,#eef0ff,#e0e4ff)!important;color:#312e81!important;border-top:2px solid #a5b4fc!important}
+.pkt tr.kpr td{background:#4338ca!important;color:#fff!important}
+#g-rv .card:has(#pk-body){--cc:#4f46e5;--cr:79,70,229}
+.seg:has(+.pk-sel){}.pk-card .seg{background:#eef0ff;border-color:#c7d2fe}.pk-card .seg button{color:#4338ca}.pk-card .seg button.on{color:#fff;background:linear-gradient(180deg,#6366f1,#4338ca);box-shadow:0 4px 12px -2px rgba(79,70,229,.45)}
+.pk-card .pk-sel{border-color:#a5b4fc;box-shadow:0 2px 8px -2px rgba(79,70,229,.25)}.pk-card .pk-sel span{color:#4338ca}
+.pkt td.hc{color:#0f172a;font-weight:700}.pkt td.hc.hi{font-weight:800}
+.pkt td .p{color:#475569!important}
+.pkt .mix{display:flex;height:.42rem;border-radius:9px;overflow:hidden;margin-top:.4rem;background:#e2e8f0;gap:1px}.pkt .mix i{display:block;height:100%;min-width:2px}
+.pk-legend{display:flex;flex-wrap:wrap;gap:.4rem 1rem;align-items:center;font-size:.74rem;color:#475569;margin:0 0 .6rem}.pk-legend b{color:#312e81}
+.pk-legend .sw{display:inline-block;width:2.2rem;height:.55rem;border-radius:4px;background:linear-gradient(90deg,rgba(79,70,229,.08),rgba(79,70,229,.56));vertical-align:middle;margin:0 .3rem}
 .stack{display:flex;flex-direction:column;gap:.9rem;min-width:0}
 /* table */
 .tw{overflow-x:auto}
@@ -328,7 +345,7 @@ html:not(.ok) .page{display:none}html.ok #gate{display:none}
  </div></div>
  <div class="card pk-card" style="margin-top:.9rem"><div class="card-head"><div class="card-title">Chi tiết kênh bán theo gói</div>
   <div class="pk-ctl"><div class="seg" id="pk-m" role="tablist"><button type="button" data-v="sl" class="on">📦 Sản lượng</button><button type="button" data-v="dt">💰 Doanh thu</button></div><label class="pk-sel"><span>Kỳ</span><select id="pk-p" aria-label="Kỳ"></select></label></div></div>
-  <div class="card-body"><div class="knw"><table class="dvt knt pkt"><thead id="pk-head"></thead><tbody id="pk-body"></tbody></table></div></div></div>
+  <div class="card-body"><div class="pk-legend" id="pk-ins"></div><div class="knw"><table class="dvt knt pkt"><thead id="pk-head"></thead><tbody id="pk-body"></tbody></table></div></div></div>
 </div>
 <div id="g-dt"><div class="card" style="margin-bottom:.9rem"><div class="card-head"><div class="card-title"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg>Danh sách chi tiết đầu việc</div><div style="display:flex;align-items:center;gap:.6rem"><span class="count" id="c-all"></span><button id="tgd" class="tgbtn" type="button" aria-expanded="false">Hiện</button></div></div><div id="dbody" hidden>
  <div class="tw"><table class="detail"><thead><tr><th>STT</th><th>Đầu việc</th><th>Phụ trách</th><th>Trạng thái</th><th>Tiến độ</th><th>Bắt đầu</th><th>Deadline</th><th>Kết quả / Sản phẩm đầu ra</th></tr></thead><tbody id="all"></tbody></table></div><div class="dcards" id="allm"></div></div></div>
@@ -685,7 +702,7 @@ const KNL={id:'knl',
   x.font='800 11.5px '+Chart.defaults.font.family;x.fillStyle='#0f172a';x.fillText(v,px+8,b.y+.5);
   x.font='700 10.5px '+Chart.defaults.font.family;x.fillStyle=col;x.fillText(p,px+14+w1,b.y+.5)});x.restore()}};
 
-let pkSel=null,pkMet='sl';
+let pkSel=null,pkMet='sl';const HX=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)).join(',');
 function renderPK(){const P=REV.P2||REV.P;if(!P||P.length<2)return;const h=P[0],iP=0,iM=1,iC=2,iG=3,iS=h.findIndex(x=>/^SL$/.test(x)),iD=h.findIndex(x=>/^DT/.test(x));
  const rowsAll=P.slice(1).filter(r=>r[0]&&/^\d{2}\/\d{4}$/.test(r[iM]));if(!rowsAll.length)return;
  const months=[...new Set(rowsAll.map(r=>r[iM]))].sort((a,b)=>(a.slice(3)+a.slice(0,2)).localeCompare(b.slice(3)+b.slice(0,2)));
@@ -694,10 +711,13 @@ function renderPK(){const P=REV.P2||REV.P;if(!P||P.length<2)return;const h=P[0],
  const met=pkMet,ix=met==='sl'?iS:iD,f=met==='sl'?nf:fm,KGL=KG0.filter(g=>g!=='Chưa xác định');
  const agg={},chs={};rowsAll.forEach(r=>{if(pkSel!=='all'&&r[iM]!==pkSel)return;const a=agg[r[iP]]||(agg[r[iP]]=KGL.map(()=>0));const gi=KGL.indexOf(r[iG]);if(gi>=0)a[gi]+=(+r[ix]||0);const c=chs[r[iP]]||(chs[r[iP]]={});c[r[iC]]=(c[r[iC]]||{v:0,g:r[iG]});c[r[iC]].v+=(+r[iS]||0)});
  const rows=Object.entries(agg).map(([p,a])=>({p,a,t:a.reduce((x,y)=>x+y,0)})).filter(x=>x.t>0).sort((x,y)=>y.t-x.t);
+ {const top=rows[0],nonO=rows.filter(r=>r.t>=20).map(r=>({p:r.p,s:1-r.a[0]/r.t})).sort((a,b)=>b.s-a.s)[0],obT=rows.map(r=>({p:r.p,v:r.a[1]})).sort((a,b)=>b.v-a.v)[0];
+  $('pk-ins').innerHTML=(top?`<span>Lớn nhất: <b>${esc(top.p)}</b> (${pct(top.t,rows.reduce((a,r)=>a+r.t,0))})</span>`:'')+(nonO&&nonO.s>0?`<span>Ngoài online cao nhất: <b>${esc(nonO.p)}</b> (${pct(nonO.s,1)})</span>`:'')+(obT&&obT.v?`<span>OB Telesale nhiều nhất: <b>${esc(obT.p)}</b></span>`:'')+`<span>Màu ô đậm = tỷ trọng kênh trong gói cao<span class="sw"></span></span>`}
  $('pk-head').innerHTML='<tr><th>Gói</th>'+KGL.map(g=>`<th style="--hc:${KGC[g]}"><span class="dt" style="background:${KGC[g]}"></span><span class="ln">${esc(KGS[g])}</span><span class="sn">${esc(KGX[g])}</span></th>`).join('')+'<th>Tổng</th><th>Kênh bán chính</th></tr>';
  const T=KGL.map(()=>0);rows.forEach(r=>r.a.forEach((v,i)=>T[i]+=v));const TT=T.reduce((a,b)=>a+b,0);
  $('pk-body').innerHTML=rows.map(r=>{const c=Object.entries(chs[r.p]||{}).sort((a,b)=>b[1].v-a[1].v),cs=c.reduce((a,x)=>a+x[1].v,0),tp=c[0];
-  return `<tr><td class="pk-n">${esc(r.p)}</td>`+r.a.map(v=>v?`<td>${f(v)}<span class="p">${pct(v,r.t)}</span></td>`:'<td class="z">0</td>').join('')+`<td>${f(r.t)}</td><td>${tp&&tp[1].v?`<span class="pill" style="--pc:${KGC[tp[1].g]||'#2563eb'}">${esc(tp[0])}</span><small>${pct(tp[1].v,cs)}</small>`:''}</td></tr>`}).join('')+
+  const mix=r.a.map((v,i)=>v?`<i style="width:${v/r.t*100}%;background:${KGC[KGL[i]]}" title="${esc(KGS[KGL[i]])}: ${pct(v,r.t)}"></i>`:'').join('');
+  return `<tr><td class="pk-n">${esc(r.p)}<span class="mix">${mix}</span></td>`+r.a.map((v,i)=>{if(!v)return '<td class="z">0</td>';const sh=v/r.t,al=(0.06+Math.sqrt(sh)*0.5).toFixed(3),rgb=HX(KGC[KGL[i]]);return `<td class="hc${sh>=.5?' hi':''}" style="background:rgba(${rgb},${al})!important">${f(v)}<span class="p">${pct(v,r.t)}</span></td>`}).join('')+`<td>${f(r.t)}</td><td>${tp&&tp[1].v?`<span class="pill" style="--pc:${KGC[tp[1].g]||'#2563eb'}">${esc(tp[0])}</span><small>${pct(tp[1].v,cs)}</small>`:''}</td></tr>`}).join('')+
   `<tr class="tot"><td>Tổng</td>${T.map(v=>`<td>${f(v)}</td>`).join('')}<td>${f(TT)}</td><td></td></tr><tr class="tot kpr"><td><span class="ln">Tỷ trọng</span><span class="sn">Tỷ lệ</span></td>${T.map(v=>`<td>${pct(v,TT)}</td>`).join('')}<td>100%</td><td></td></tr>`}
 
 let selM=null;
