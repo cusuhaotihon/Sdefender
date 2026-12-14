@@ -294,6 +294,7 @@ html:not(.ok) #sdfStar{display:none}
 .gopts button:hover{background:#eef4ff!important;border-color:#93c5fd!important;transform:translateX(2px)}
 .gopts button.good{background:#ecfdf5!important;border-color:#34d399!important}.gopts button.good b{background:#10b981;color:#fff}
 .gopts button.bad{background:#fef2f2!important;border-color:#fca5a5!important}.gopts button.bad b{background:#ef4444;color:#fff}
+.free{display:inline-block;font-size:.62rem;font-weight:800;color:#047857;background:#d1fae5;border:1px solid #a7f3d0;border-radius:999px;padding:.05rem .45rem;margin-left:.35rem;vertical-align:middle;letter-spacing:.02em}
 .stack{display:flex;flex-direction:column;gap:.9rem;min-width:0}
 /* table */
 .tw{overflow-x:auto}
@@ -777,7 +778,7 @@ function renderDV(){const D2=REV.D;if(!D2||D2.length<3)return;const h=D2[0];
  $('dv-head').innerHTML='<tr>'+H.map(x=>`<th>${esc(x)}</th>`).join('')+'</tr>';
  const vs=rows.map(r=>({r,v:V(r)})).sort((a,b)=>b.v.dt-a.v.dt),tot=vs.reduce((a,x)=>a+x.v.dt,0),mx=Math.max(...vs.map(x=>x.v.dt))||1,S=k=>vs.reduce((a,x)=>a+x.v[k],0);
  const monthMode=dvSel!=='all';
- $('dv-body').innerHTML=vs.map(({r,v})=>`<tr><td>${esc(r[0])}</td><td>${nf(r[1])}</td><td>${nf(v.sl)}</td><td>${fm(v.dt)}<span class="bar" style="width:${Math.max(2,v.dt/mx*60)}px"></span></td><td>${tot?(v.dt/tot*100).toFixed(1).replace('.',','):0}%</td><td>${fm(monthMode?v.b:v.a)}</td><td>${chg(v.a,v.b)}</td><td>${fm(v.dv)}</td></tr>`).join('')+
+ $('dv-body').innerHTML=vs.map(({r,v})=>`<tr><td>${esc(r[0])}${+r[1]?'':' <span class="free">Miễn phí</span>'}</td><td>${+r[1]?nf(r[1]):'0'}</td><td>${nf(v.sl)}</td><td>${fm(v.dt)}<span class="bar" style="width:${Math.max(2,v.dt/mx*60)}px"></span></td><td>${tot?(v.dt/tot*100).toFixed(1).replace('.',','):0}%</td><td>${fm(monthMode?v.b:v.a)}</td><td>${chg(v.a,v.b)}</td><td>${fm(v.dv)}</td></tr>`).join('')+
   `<tr class="tot"><td>Tổng</td><td></td><td>${nf(S('sl'))}</td><td>${fm(tot)}</td><td>100%</td><td>${fm(monthMode?S('b'):S('a'))}</td><td>${chg(S('a'),S('b'))}</td><td>${fm(S('dv'))}</td></tr>`;
  const fams=['SDE125','SDE10','SCAM99','SDE35','Khác'],fc={'SDE125':'#34d399','SDE10':'#3b82f6','SCAM99':'#f59e0b','SDE35':'#8b5cf6','Khác':'#94a3b8'};
  draw('rv-d',{type:'bar',data:{labels:dc.map(c=>'T'+parseInt(c.m)),datasets:fams.map(f=>({label:f,data:dc.map(c=>Math.round(rows.filter(r=>FAM(r[0])===f).reduce((a,r)=>a+(+r[c.i]||0),0)/1e6)),backgroundColor:fc[f],borderRadius:3,borderSkipped:false,stack:'s'})).filter(d=>d.data.some(v=>v>0))},
@@ -848,7 +849,7 @@ function renderPK(){const P=REV.P2||REV.P;if(!P||P.length<2)return;const h=P[0],
  const T=KGL.map(()=>0);rows.forEach(r=>r.a.forEach((v,i)=>T[i]+=v));const TT=T.reduce((a,b)=>a+b,0);
  $('pk-body').innerHTML=rows.map(r=>{const c=Object.entries(chs[r.p]||{}).sort((a,b)=>b[1].v-a[1].v),cs=c.reduce((a,x)=>a+x[1].v,0),tp=c[0];
   const mix=r.a.map((v,i)=>v?`<i style="width:${v/r.t*100}%;background:${KPA[KGL[i]]}" title="${esc(KGS[KGL[i]])}: ${pct(v,r.t)}"></i>`:'').join('');
-  return `<tr><td class="pk-n">${esc(r.p)}<span class="mix">${mix}</span></td>`+r.a.map((v,i)=>{if(!v)return '<td class="z">0</td>';const sh=v/r.t,al=(0.03+Math.sqrt(sh)*0.2).toFixed(3),rgb=HX(KGC[KGL[i]]);return `<td class="hc${sh>=.5?' hi':''}" style="background:rgba(${rgb},${al})!important">${f(v)}<span class="p">${pct(v,r.t)}</span></td>`}).join('')+`<td>${f(r.t)}</td><td>${tp&&tp[1].v?`<span class="pill" style="--pc:${KGC[tp[1].g]||'#2563eb'}">${esc(tp[0])}</span><small>${pct(tp[1].v,cs)}</small>`:''}</td></tr>`}).join('')+
+  return `<tr><td class="pk-n">${esc(r.p)}${/^(SCAF|SDRF)$/.test(r.p)?' <span class="free">Miễn phí</span>':''}<span class="mix">${mix}</span></td>`+r.a.map((v,i)=>{if(!v)return '<td class="z">0</td>';const sh=v/r.t,al=(0.03+Math.sqrt(sh)*0.2).toFixed(3),rgb=HX(KGC[KGL[i]]);return `<td class="hc${sh>=.5?' hi':''}" style="background:rgba(${rgb},${al})!important">${f(v)}<span class="p">${pct(v,r.t)}</span></td>`}).join('')+`<td>${f(r.t)}</td><td>${tp&&tp[1].v?`<span class="pill" style="--pc:${KGC[tp[1].g]||'#2563eb'}">${esc(tp[0])}</span><small>${pct(tp[1].v,cs)}</small>`:''}</td></tr>`}).join('')+
   `<tr class="tot"><td>Tổng</td>${T.map(v=>`<td>${f(v)}</td>`).join('')}<td>${f(TT)}</td><td></td></tr><tr class="tot kpr"><td><span class="ln">Tỷ trọng</span><span class="sn">Tỷ lệ</span></td>${T.map(v=>`<td>${pct(v,TT)}</td>`).join('')}<td>100%</td><td></td></tr>`}
 
 let selM=null;
