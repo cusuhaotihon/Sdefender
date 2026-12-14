@@ -153,10 +153,10 @@ html{scroll-behavior:smooth}.rv-title{display:flex;align-items:baseline;gap:.7re
 .kg .d{font-size:.72rem;color:#64748b}.kg .b{height:.3rem;border-radius:9px;background:#f1f5f9;margin-top:.45rem;overflow:hidden}.kg .b span{display:block;height:100%;border-radius:9px;background:var(--g)}
 .kn-grid{display:grid;grid-template-columns:minmax(0,.95fr) minmax(0,1.15fr);gap:1rem;align-items:start}
 .kn-sub{font-size:.78rem;font-weight:700;color:#334155;margin:0 0 .5rem}
-.knt th,.knt td{text-align:right;white-space:nowrap;padding:.45rem .55rem!important;font-size:.8rem}.knt th{font-size:.7rem!important}.knt td:first-child{white-space:nowrap!important}.knt th:first-child,.knt td:first-child{text-align:left}
+.knw{width:100%;overflow:hidden}.knt{width:100%;table-layout:fixed}.knt th,.knt td{text-align:right;white-space:nowrap;padding:.45rem .5rem!important;font-size:.8rem;overflow:hidden;text-overflow:ellipsis}.knt th{font-size:.66rem!important;white-space:normal!important;line-height:1.25;vertical-align:bottom;letter-spacing:.01em}.knt th:first-child,.knt td:first-child{width:4.6rem}.knt .sn{display:none}.knt td:first-child{white-space:nowrap!important}.knt th:first-child,.knt td:first-child{text-align:left}
 .knt th .dt{display:inline-block;width:.5rem;height:.5rem;border-radius:50%;margin-right:.3rem;vertical-align:middle}
 @media(max-width:1100px){.kn-grp{grid-template-columns:repeat(3,minmax(0,1fr))}.kn-grid{grid-template-columns:minmax(0,1fr)}}.kn-grid>div{min-width:0}
-@media(max-width:640px){.kn-grp{grid-template-columns:repeat(2,minmax(0,1fr))}.kg:first-child{grid-column:1/-1}.kg .v{font-size:1.05rem}.knt th,.knt td{padding:.4rem .45rem!important;font-size:.74rem}}
+@media(max-width:640px){.kn-grp{grid-template-columns:repeat(2,minmax(0,1fr))}.kg:first-child{grid-column:1/-1}.kg .v{font-size:1.05rem}.knt th,.knt td{padding:.38rem .25rem!important;font-size:.7rem}.knt th{font-size:.58rem!important}.knt th .dt{display:block;margin:0 0 .2rem auto}.knt .ln{display:none}.knt .sn{display:inline}.knt th:first-child,.knt td:first-child{width:3.1rem}.knt tr.kpr td{font-size:.58rem;letter-spacing:-.02em;padding:.38rem .12rem!important;overflow:visible;text-overflow:clip}.knt tr.kpr td:first-child{font-size:.66rem}.knt th:nth-child(2),.knt td:nth-child(2),.knt th:nth-child(7),.knt td:nth-child(7){width:3.3rem}.knt td{font-size:.68rem}}
 .stack{display:flex;flex-direction:column;gap:.9rem;min-width:0}
 /* table */
 .tw{overflow-x:auto}
@@ -287,7 +287,7 @@ html:not(.ok) .page{display:none}html.ok #gate{display:none}
  <div class="card kn-card" style="margin-top:.9rem"><div class="card-head"><div class="card-title">Sản lượng theo kênh bán · gói S-Defender <small id="kn-range" style="font-weight:600;opacity:.75;text-transform:none;letter-spacing:0"></small></div></div><div class="card-body">
   <div class="kn-grp" id="kn-grp"></div>
   <div class="kn-grid"><div><div class="kn-sub">Sản lượng lũy kế theo kênh bán</div><div class="chart-wrap" id="kn-cw" style="height:20rem"><canvas id="rv-k"></canvas></div></div>
-  <div><div class="kn-sub">Sản lượng theo tháng & nhóm kênh</div><div class="tw" style="padding:0"><table class="dvt knt"><thead id="kn-head"></thead><tbody id="kn-body"></tbody></table></div></div></div>
+  <div><div class="kn-sub">Sản lượng theo tháng & nhóm kênh</div><div class="knw"><table class="dvt knt"><thead id="kn-head"></thead><tbody id="kn-body"></tbody></table></div></div></div>
  </div></div>
 </div>
 <div id="g-dt"><div class="card" style="margin-bottom:.9rem"><div class="card-head"><div class="card-title"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg>Danh sách chi tiết đầu việc</div><div style="display:flex;align-items:center;gap:.6rem"><span class="count" id="c-all"></span><button id="tgd" class="tgbtn" type="button" aria-expanded="false">Hiện</button></div></div><div id="dbody" hidden>
@@ -611,6 +611,7 @@ function renderDV(){const D2=REV.D;if(!D2||D2.length<3)return;const h=D2[0];
   options:{responsive:true,maintainAspectRatio:false,animation:{duration:500},plugins:{legend:{position:'bottom',labels:{boxWidth:10,font:{size:11}}},tooltip:{...tt(c=>' '+c.dataset.label+': '+nf(c.raw)+' triệu'),mode:'index'}},
    scales:{x:{stacked:true,grid:{display:false},ticks:{color:'#475569',font:{size:11}}},y:{stacked:true,beginAtZero:true,grid:{color:'#f1f5f9'},ticks:{color:'#94a3b8',font:{size:11},callback:v=>nf(v)}}}}})}
 const KG=['Kênh online','Kênh OB Telesale','Kênh nhân viên','Kênh điểm bán/ĐUQ','Kênh TĐL/chuỗi bán lẻ'],KGC={'Kênh online':'#2563eb','Kênh OB Telesale':'#ea580c','Kênh nhân viên':'#16a34a','Kênh điểm bán/ĐUQ':'#7c3aed','Kênh TĐL/chuỗi bán lẻ':'#db2777'};
+const KGX={'Kênh online':'Online','Kênh OB Telesale':'OB','Kênh nhân viên':'NV','Kênh điểm bán/ĐUQ':'ĐB','Kênh TĐL/chuỗi bán lẻ':'TĐL'};
 const KGS={'Kênh online':'Online','Kênh OB Telesale':'OB Telesale','Kênh nhân viên':'Nhân viên','Kênh điểm bán/ĐUQ':'Điểm bán/ĐUQ','Kênh TĐL/chuỗi bán lẻ':'TĐL/chuỗi'};
 const pct=(a,b)=>b?(a/b*100).toFixed(a/b<.01?2:1).replace('.',',')+'%':'0%';
 function renderKN(){const K=REV.K,C=REV.C;if(!K||!C||K.length<2||C.length<2)return;
@@ -624,10 +625,10 @@ function renderKN(){const K=REV.K,C=REV.C;if(!K||!C||K.length<2||C.length<2)retu
  draw('rv-k',{type:'bar',data:{labels:rows.map(r=>r[0]),datasets:[{label:'SL lũy kế',data:rows.map(r=>+r[iSL]||0),backgroundColor:rows.map(r=>KGC[r[1]]||'#64748b'),borderRadius:5,maxBarThickness:20}]},plugins:[KNL],
   options:{responsive:true,maintainAspectRatio:false,animation:{duration:600},indexAxis:'y',layout:{padding:{right:4}},plugins:{legend:{display:false},tooltip:tt(c=>{const r=rows[c.dataIndex];return [' '+r[1],' SL: '+nf(c.raw)+' gói ('+pct(c.raw,totSL)+')',' DT: '+fm(+r[iDT]||0)]})},
    scales:{x:{beginAtZero:true,grace:'22%',grid:{color:'#f1f5f9'},ticks:{color:'#94a3b8',font:{size:11},maxRotation:0,maxTicksLimit:innerWidth<640?4:8,callback:v=>nf(v)}},y:{grid:{display:false},ticks:{color:'#334155',font:{size:11,weight:'600'},callback:function(v){const l=this.getLabelForValue(v);const n=innerWidth<640?16:22;return l.length>n?l.slice(0,n-1)+'…':l}}}}}});
- $('kn-head').innerHTML='<tr><th>Tháng</th>'+KG.map(g=>`<th><span class="dt" style="background:${KGC[g]}"></span>${esc(KGS[g])}</th>`).join('')+'<th>Tổng</th></tr>';
+ $('kn-head').innerHTML='<tr><th>Tháng</th>'+KG.map(g=>`<th><span class="dt" style="background:${KGC[g]}"></span><span class="ln">${esc(KGS[g])}</span><span class="sn">${esc(KGX[g])}</span></th>`).join('')+'<th>Tổng</th></tr>';
  const sums=gi.map(i=>Mk.reduce((a,r)=>a+(+r[i]||0),0)),tt2=Mk.reduce((a,r)=>a+(+r[iT]||0),0);
  $('kn-body').innerHTML=Mk.map(r=>`<tr><td>${esc(MN(r[0]))}</td>${gi.map(i=>`<td>${nf(+r[i]||0)}</td>`).join('')}<td><b>${nf(+r[iT]||0)}</b></td></tr>`).join('')+
-  `<tr class="tot"><td>Lũy kế</td>${sums.map(v=>`<td>${nf(v)}</td>`).join('')}<td>${nf(tt2)}</td></tr><tr class="tot"><td>Tỷ trọng</td>${sums.map(v=>`<td>${pct(v,tt2)}</td>`).join('')}<td>100%</td></tr>`;
+  `<tr class="tot"><td>Lũy kế</td>${sums.map(v=>`<td>${nf(v)}</td>`).join('')}<td>${nf(tt2)}</td></tr><tr class="tot kpr"><td><span class="ln">Tỷ trọng</span><span class="sn">Tỷ lệ</span></td>${sums.map(v=>`<td>${pct(v,tt2)}</td>`).join('')}<td>100%</td></tr>`;
 
 }
 const KNL={id:'knl',afterDatasetsDraw(ch){const x=ch.ctx,m=ch.getDatasetMeta(0),d=ch.data.datasets[0].data,t=d.reduce((a,b)=>a+b,0);x.save();x.font='700 11px '+Chart.defaults.font.family;x.fillStyle='#334155';x.textBaseline='middle';
