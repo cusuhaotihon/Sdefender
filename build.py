@@ -238,7 +238,7 @@ html{scroll-behavior:smooth}.rv-title{display:flex;align-items:baseline;gap:.7re
 .pk-legend b{color:#9a3412}.pk-legend .sw{background:linear-gradient(90deg,rgba(234,122,58,.05),rgba(234,122,58,.3))}
 
 html.v-rv #prk,html.v-rv #g-pr,html.v-rv #g-dt,html.v-rv .t-pr,html.v-pr #rvk,html.v-pr #g-rv,html.v-pr .t-rv,html.v-rv #jmenu [data-g="g-pr"],html.v-rv #jmenu [data-g="g-dt"],html.v-pr #jmenu [data-g="g-rv"]{display:none!important}
-#sdfStar{position:fixed;right:max(1rem,env(safe-area-inset-right));bottom:max(1rem,env(safe-area-inset-bottom));z-index:90;display:flex;flex-direction:column;align-items:flex-end;gap:.5rem;pointer-events:none}
+#sdfStar{position:fixed;left:50%;transform:translateX(-50%);bottom:max(1rem,env(safe-area-inset-bottom));z-index:90;display:flex;flex-direction:column;align-items:center;gap:.5rem;pointer-events:none}
 html:not(.ok) #sdfStar{display:none}
 #sdfStar>*{pointer-events:auto}
 .st-btn{width:5.2rem;height:5.2rem;border:0;background:none;padding:0;cursor:pointer;filter:drop-shadow(0 8px 14px rgba(232,146,15,.38));animation:stBob 3.2s ease-in-out infinite;-webkit-tap-highlight-color:transparent}
@@ -249,9 +249,9 @@ html:not(.ok) #sdfStar{display:none}
 @keyframes stBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
 @keyframes stBlink{0%,90%,100%{transform:scaleY(1)}93%{transform:scaleY(.1)}96%{transform:scaleY(1)}97.5%{transform:scaleY(.15)}99%{transform:scaleY(1)}}
 @keyframes stPop{0%{transform:scale(1)}35%{transform:scale(.82,1.12)}70%{transform:scale(1.12,.9)}100%{transform:scale(1)}}
-.st-tip{max-width:15rem;background:#fff;color:#7c2d12;font-size:.8rem;font-weight:700;border:1.5px solid #fcd34d;border-radius:1rem 1rem .3rem 1rem;padding:.55rem .8rem;box-shadow:0 10px 24px -8px rgba(245,158,11,.45);opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s;pointer-events:none!important}
+.st-tip{max-width:15rem;background:#fff;color:#7c2d12;font-size:.8rem;font-weight:700;border:1.5px solid #fcd34d;border-radius:1rem;padding:.55rem .8rem;text-align:center;box-shadow:0 10px 24px -8px rgba(245,158,11,.45);opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s;pointer-events:none!important}
 .st-tip.on{opacity:1;transform:none}
-.st-menu{width:17.5rem;background:#fff;border:1px solid #fde4b0;border-radius:1.1rem;padding:.55rem;box-shadow:0 22px 48px -14px rgba(15,23,42,.35),0 0 0 4px rgba(253,230,138,.25);opacity:0;transform:translateY(10px) scale(.96);transform-origin:bottom right;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s}
+.st-menu{width:17.5rem;background:#fff;border:1px solid #fde4b0;border-radius:1.1rem;padding:.55rem;box-shadow:0 22px 48px -14px rgba(15,23,42,.35),0 0 0 4px rgba(253,230,138,.25);opacity:0;transform:translateY(10px) scale(.96);transform-origin:bottom center;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s}
 .st-menu.on{opacity:1;transform:none;visibility:visible}
 .st-h{font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#b45309;padding:.25rem .5rem .45rem}
 .st-menu button{display:flex;align-items:center;gap:.7rem;width:100%;text-align:left;font:inherit;background:transparent;border:1.5px solid transparent;border-radius:.8rem;padding:.55rem .6rem;cursor:pointer;color:#0f172a;transition:background .15s,border-color .15s}
