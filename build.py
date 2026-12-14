@@ -157,6 +157,18 @@ html{scroll-behavior:smooth}.rv-title{display:flex;align-items:baseline;gap:.7re
 .knt th .dt{display:inline-block;width:.5rem;height:.5rem;border-radius:50%;margin-right:.3rem;vertical-align:middle}
 @media(max-width:1100px){.kn-grp{grid-template-columns:repeat(3,minmax(0,1fr))}.kn-grid{grid-template-columns:minmax(0,1fr)}}.kn-grid>div{min-width:0}
 @media(max-width:640px){.kn-grp{grid-template-columns:repeat(2,minmax(0,1fr))}.kg:first-child{grid-column:1/-1}.kg .v{font-size:1.05rem}.knt th,.knt td{padding:.38rem .25rem!important;font-size:.7rem}.knt th{font-size:.58rem!important}.knt th .dt{display:block;margin:0 0 .2rem auto}.knt .ln{display:none}.knt .sn{display:inline}.knt th:first-child,.knt td:first-child{width:3.1rem}.knt tr.kpr td{font-size:.58rem;letter-spacing:-.02em;padding:.38rem .12rem!important;overflow:visible;text-overflow:clip}.knt tr.kpr td:first-child{font-size:.66rem}.knt th:nth-child(2),.knt td:nth-child(2),.knt th:nth-child(7),.knt td:nth-child(7){width:3.3rem}.knt td{font-size:.68rem}}
+
+.knt{border:1px solid #99d5e3!important;box-shadow:0 8px 20px -10px rgba(8,145,178,.35)}
+.knt th{background:linear-gradient(180deg,#0e7490,#0891b2)!important;color:#fff!important;border-right:1px solid rgba(255,255,255,.18)!important;border-bottom:3px solid var(--hc,#22d3ee)!important;font-weight:800;letter-spacing:.03em}
+.knt th .dt{box-shadow:0 0 0 2px rgba(255,255,255,.85)}
+.knt td{color:#0f172a;font-weight:600;font-variant-numeric:tabular-nums;border-right:1px solid #e0eef3!important;border-bottom:1px solid #e0eef3!important}
+.knt td:first-child{font-weight:800;color:#0e7490;background:#f0fafc!important}
+.knt td:last-child{font-weight:800;color:#0e7490;background:#ecfeff!important}
+.knt tbody tr:nth-child(even) td:not(:first-child):not(:last-child){background:#f8fcfd}
+.knt tbody tr:hover td{background:#cffafe!important}
+.knt td.z{color:#cbd5e1;font-weight:500}
+.knt tr.tot td{background:linear-gradient(180deg,#e0f7fb,#cdeff6)!important;color:#0e5566!important;border-top:2px solid #67c6dc!important;font-weight:800}
+.knt tr.kpr td{background:#0e7490!important;color:#fff!important;border-top:0!important}
 .stack{display:flex;flex-direction:column;gap:.9rem;min-width:0}
 /* table */
 .tw{overflow-x:auto}
@@ -621,18 +633,27 @@ function renderKN(){const K=REV.K,C=REV.C;if(!K||!C||K.length<2||C.length<2)retu
  $('kn-range').textContent='· '+(Mk.length?'T'+parseInt(Mk[0][0])+' – T'+parseInt(Mk[Mk.length-1][0])+'/'+Mk[Mk.length-1][0].slice(3):'');
  $('kn-grp').innerHTML=KG.map(g=>{const sl=rows.filter(r=>r[1]===g).reduce((a,r)=>a+(+r[iSL]||0),0),dt=rows.filter(r=>r[1]===g).reduce((a,r)=>a+(+r[iDT]||0),0),w=totSL?sl/totSL*100:0;
   return `<div class="kg" style="--g:${KGC[g]}"><div class="n"><i></i>${esc(KGS[g])}</div><div class="v">${nf(sl)}<small>${pct(sl,totSL)}</small></div><div class="d">DT ${fm(dt)} · ${pct(dt,totDT)} DT</div><div class="b"><span style="width:${Math.max(w,sl?1.5:0)}%"></span></div></div>`}).join('');
- $('kn-cw').style.height=Math.max(12,rows.length*2.1+3)+'rem';
- draw('rv-k',{type:'bar',data:{labels:rows.map(r=>r[0]),datasets:[{label:'SL lũy kế',data:rows.map(r=>+r[iSL]||0),backgroundColor:rows.map(r=>KGC[r[1]]||'#64748b'),borderRadius:5,maxBarThickness:20}]},plugins:[KNL],
+ KCI={};const _kc=rows.map(r=>KCH(r));$('kn-cw').style.height=Math.max(12,rows.length*2.1+3)+'rem';
+ draw('rv-k',{type:'bar',data:{labels:rows.map(r=>r[0]),datasets:[{label:'SL lũy kế',_kc,data:rows.map(r=>+r[iSL]||0),backgroundColor:_kc,borderRadius:8,borderSkipped:false,maxBarThickness:24,barPercentage:.82,categoryPercentage:.9}]},plugins:[KNL],
   options:{responsive:true,maintainAspectRatio:false,animation:{duration:600},indexAxis:'y',layout:{padding:{right:4}},plugins:{legend:{display:false},tooltip:tt(c=>{const r=rows[c.dataIndex];return [' '+r[1],' SL: '+nf(c.raw)+' gói ('+pct(c.raw,totSL)+')',' DT: '+fm(+r[iDT]||0)]})},
-   scales:{x:{beginAtZero:true,grace:'22%',grid:{color:'#f1f5f9'},ticks:{color:'#94a3b8',font:{size:11},maxRotation:0,maxTicksLimit:innerWidth<640?4:8,callback:v=>nf(v)}},y:{grid:{display:false},ticks:{color:'#334155',font:{size:11,weight:'600'},callback:function(v){const l=this.getLabelForValue(v);const n=innerWidth<640?16:22;return l.length>n?l.slice(0,n-1)+'…':l}}}}}});
- $('kn-head').innerHTML='<tr><th>Tháng</th>'+KG.map(g=>`<th><span class="dt" style="background:${KGC[g]}"></span><span class="ln">${esc(KGS[g])}</span><span class="sn">${esc(KGX[g])}</span></th>`).join('')+'<th>Tổng</th></tr>';
+   scales:{x:{beginAtZero:true,grace:innerWidth<640?'70%':'28%',grid:{display:false},ticks:{color:'#94a3b8',font:{size:11},maxRotation:0,maxTicksLimit:innerWidth<640?4:8,callback:v=>nf(v)}},y:{grid:{display:false},ticks:{color:'#334155',font:{size:11,weight:'600'},callback:function(v){const l=this.getLabelForValue(v);const n=innerWidth<640?16:22;return l.length>n?l.slice(0,n-1)+'…':l}}}}}});
+ $('kn-head').innerHTML='<tr><th>Tháng</th>'+KG.map(g=>`<th style="--hc:${KGC[g]}"><span class="dt" style="background:${KGC[g]}"></span><span class="ln">${esc(KGS[g])}</span><span class="sn">${esc(KGX[g])}</span></th>`).join('')+'<th>Tổng</th></tr>';
  const sums=gi.map(i=>Mk.reduce((a,r)=>a+(+r[i]||0),0)),tt2=Mk.reduce((a,r)=>a+(+r[iT]||0),0);
- $('kn-body').innerHTML=Mk.map(r=>`<tr><td>${esc(MN(r[0]))}</td>${gi.map(i=>`<td>${nf(+r[i]||0)}</td>`).join('')}<td><b>${nf(+r[iT]||0)}</b></td></tr>`).join('')+
+ $('kn-body').innerHTML=Mk.map(r=>`<tr><td>${esc(MN(r[0]))}</td>${gi.map(i=>{const v=+r[i]||0;return `<td${v?'':' class="z"'}>${nf(v)}</td>`}).join('')}<td><b>${nf(+r[iT]||0)}</b></td></tr>`).join('')+
   `<tr class="tot"><td>Lũy kế</td>${sums.map(v=>`<td>${nf(v)}</td>`).join('')}<td>${nf(tt2)}</td></tr><tr class="tot kpr"><td><span class="ln">Tỷ trọng</span><span class="sn">Tỷ lệ</span></td>${sums.map(v=>`<td>${pct(v,tt2)}</td>`).join('')}<td>100%</td></tr>`;
 
 }
-const KNL={id:'knl',afterDatasetsDraw(ch){const x=ch.ctx,m=ch.getDatasetMeta(0),d=ch.data.datasets[0].data,t=d.reduce((a,b)=>a+b,0);x.save();x.font='700 11px '+Chart.defaults.font.family;x.fillStyle='#334155';x.textBaseline='middle';
- const R=ch.chartArea.right;m.data.forEach((b,i)=>{const s=nf(d[i])+'  ·  '+pct(d[i],t),w=x.measureText(s).width;if(b.x+6+w>R&&b.x-b.base>w+12){x.fillStyle='#fff';x.fillText(s,b.x-w-8,b.y)}else{x.fillStyle='#334155';x.fillText(s,b.x+6,b.y)}});x.restore()}};
+const KCP={'Kênh online':['#2563eb','#0ea5e9','#6366f1','#06b6d4','#3b82f6','#0284c7'],'Kênh OB Telesale':['#ea580c','#f59e0b'],'Kênh nhân viên':['#16a34a','#10b981'],'Kênh điểm bán/ĐUQ':['#7c3aed','#a855f7'],'Kênh TĐL/chuỗi bán lẻ':['#db2777','#f43f5e']};
+let KCI={};function KCH(r){const g=r[1],k=g+'|'+r[0];if(!KCI[k]){const n=Object.keys(KCI).filter(x=>x.startsWith(g+'|')).length;KCI[k]=(KCP[g]||['#64748b'])[n%((KCP[g]||[1]).length)]}return KCI[k]}
+const KNL={id:'knl',
+ beforeDatasetsDraw(ch){const x=ch.ctx,m=ch.getDatasetMeta(0),a=ch.chartArea;x.save();x.fillStyle='rgba(148,163,184,.10)';m.data.forEach(b=>{const h=b.height||18;x.beginPath();x.roundRect(a.left,b.y-h/2,a.right-a.left,h,8);x.fill()});x.restore()},
+ afterDatasetsDraw(ch){const x=ch.ctx,m=ch.getDatasetMeta(0),d=ch.data.datasets[0].data,t=d.reduce((a,b)=>a+b,0),R=ch.chartArea.right,bg=ch.data.datasets[0]._kc||[];x.save();x.textBaseline='middle';
+ m.data.forEach((b,i)=>{const v=nf(d[i]),p=pct(d[i],t);x.font='800 11.5px '+Chart.defaults.font.family;const w1=x.measureText(v).width;x.font='700 10.5px '+Chart.defaults.font.family;const w2=x.measureText(p).width;const W=w1+w2+22,H=20;const col=bg[i]||'#2563eb';
+  let px=b.x+6,inside=false;if(px+W>R&&b.x-b.base>W+10){px=b.x-W-6;inside=true}
+  x.fillStyle=inside?'rgba(255,255,255,.95)':'#fff';x.shadowColor='rgba(15,23,42,.15)';x.shadowBlur=6;x.shadowOffsetY=1;x.beginPath();x.roundRect(px,b.y-H/2,W,H,10);x.fill();x.shadowColor='transparent';
+  x.strokeStyle=col;x.globalAlpha=.35;x.lineWidth=1;x.stroke();x.globalAlpha=1;
+  x.font='800 11.5px '+Chart.defaults.font.family;x.fillStyle='#0f172a';x.fillText(v,px+8,b.y+.5);
+  x.font='700 10.5px '+Chart.defaults.font.family;x.fillStyle=col;x.fillText(p,px+14+w1,b.y+.5)});x.restore()}};
 
 let selM=null;
 function renderTop(){const Mx=REV.M;if(!Mx||Mx.length<3)return;const h=Mx[0],cols=h.map((x,i)=>({i,m:(String(x).match(/(\d{2}\/\d{4})/)||[])[1],lk:/lũy/i.test(x)})).filter(c=>c.m||c.lk);
