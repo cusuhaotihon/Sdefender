@@ -265,6 +265,28 @@ html:not(.ok) #sdfStar{display:none}
 .st-menu b{display:block;font-size:.88rem;font-weight:800}.st-menu small{display:block;font-size:.72rem;color:#64748b;margin-top:.1rem}
 @media(max-width:640px){.st-btn{width:4.4rem;height:4.4rem}.st-menu{width:min(17.5rem,calc(100vw - 6.5rem))}}
 @media(prefers-reduced-motion:reduce){.st-btn,.st-eyes{animation:none}}
+
+.topbar{background:linear-gradient(120deg,#eaf2ff 0%,#f5f0ff 45%,#fff7fb 100%)!important;border:1.5px solid #d6e3fb!important;box-shadow:0 14px 34px -18px rgba(37,99,235,.35)}
+.tb-bg{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;z-index:0}
+.tb-bg svg{position:absolute;right:-1rem;top:0;height:100%;width:46%;max-width:36rem;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%);mask-image:linear-gradient(90deg,transparent 0,#000 30%)}
+.topbar>*:not(.tb-bg){position:relative;z-index:1}
+.topbar .chibi-logo{position:relative;width:4.1rem;height:4.1rem;border-radius:1.2rem;background:linear-gradient(160deg,#ffffff,#e3edff);box-shadow:0 8px 18px -6px rgba(37,99,235,.45),inset 0 0 0 2px #fff;padding:.35rem;animation:chBob 3.4s ease-in-out infinite}
+.topbar .chibi-logo svg{width:100%;height:100%;overflow:visible}
+.ch-eyes{transform-box:fill-box;transform-origin:center;animation:stBlink 3.8s infinite}
+.ch-tag{position:absolute;bottom:-.45rem;left:50%;transform:translateX(-50%);font-size:.58rem;font-weight:900;letter-spacing:.06em;color:#fff;background:linear-gradient(180deg,#3b82f6,#1d4ed8);border:2px solid #fff;border-radius:999px;padding:.05rem .45rem;box-shadow:0 3px 8px rgba(29,78,216,.35)}
+@keyframes chBob{0%,100%{transform:translateY(0) rotate(0)}50%{transform:translateY(-3px) rotate(-3deg)}}
+.topbar .eyebrow span{display:inline-block;font-size:.66rem;font-weight:800;letter-spacing:.08em;color:#6d28d9;background:rgba(237,233,254,.9);border:1px solid #ddd6fe;border-radius:999px;padding:.18rem .65rem;margin-bottom:.35rem}
+.topbar .title{font-size:1.75rem;font-weight:900;color:#1e40af;letter-spacing:-.015em;text-shadow:0 2px 0 #fff,0 6px 16px rgba(59,130,246,.25)}
+.ti-sp{display:inline-block;font-size:1.1rem;vertical-align:super;animation:spk 2.2s ease-in-out infinite}
+@keyframes spk{0%,100%{transform:scale(1) rotate(0);opacity:1}50%{transform:scale(1.25) rotate(15deg);opacity:.7}}
+.topbar .brand{gap:1.05rem}
+.topbar .pill{border-width:1.5px!important;border-radius:999px;font-weight:700;padding:.42rem .95rem;backdrop-filter:blur(4px)}
+.topbar .pill.pl-own{background:#eef5ff;border-color:#c7dbff;color:#1e3a8a}
+.topbar .pill.pl-week{background:#f4efff;border-color:#ddd2fe;color:#4c1d95}
+.topbar .pill.pl-dept{background:#ebfaf6;border-color:#bfeee2;color:#115e59}
+.topbar .tb-meta{border-top:1.5px dashed #cbdcf7}
+@media(max-width:640px){.topbar .eyebrow span{font-size:.56rem;letter-spacing:.03em;padding:.15rem .5rem}.tb-bg svg{width:85%;opacity:.55}.topbar .title{font-size:1.4rem}.topbar .chibi-logo{width:3.5rem;height:3.5rem}}
+@media(prefers-reduced-motion:reduce){.topbar .chibi-logo,.ch-eyes,.ti-sp{animation:none}}
 .stack{display:flex;flex-direction:column;gap:.9rem;min-width:0}
 /* table */
 .tw{overflow-x:auto}
@@ -340,8 +362,17 @@ html:not(.ok) .page{display:none}html.ok #gate{display:none}
 </style><script>try{if(localStorage.getItem('sd_gate_v1')==='6bb0987b77706c012029bfa5c7f12f9e3dc177d7ef28f5d55ea3b0f8e7677c0b')document.documentElement.classList.add('ok')}catch(e){}</script></head><body><div id="gate"><form class="gbox" id="gform" autocomplete="off"><div class="logo">SDF</div><h1>Xác thực truy cập</h1><p>Trả lời câu hỏi dưới đây để xem dashboard</p><label for="gans">Dashboard về dịch vụ gì?</label><input id="gans" type="text" placeholder="Nhập câu trả lời" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="submit">Vào xem</button><div class="gerr" id="gerr"></div><div class="mark">Made by <b>cusuhao</b></div></form></div>
 <div class="page">
 
-<div id="g-ov"><div class="topbar">
- <div class="tb-top"><div class="brand"><div class="logo">SDF</div><div><div class="eyebrow">Dashboard · Báo cáo công việc tuần</div><div class="title">VNPT S-Defender</div></div></div>
+<div id="g-ov"><div class="topbar"><div class="tb-bg" aria-hidden="true"><svg viewBox="240 4 420 250" preserveAspectRatio="xMaxYMid slice"><defs><filter id="tbblur" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="1.6"/></filter><linearGradient id="tbh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient><linearGradient id="tbs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs>
+<g filter="url(#tbblur)" opacity=".5">
+<rect x="250" y="14" width="420" height="230" rx="16" fill="#fff" stroke="#c7d7f5" stroke-width="2"/>
+<rect x="250" y="14" width="420" height="26" rx="16" fill="#e6efff"/><circle cx="270" cy="27" r="4.5" fill="#f87171"/><circle cx="285" cy="27" r="4.5" fill="#fbbf24"/><circle cx="300" cy="27" r="4.5" fill="#34d399"/><rect x="320" y="21" width="170" height="12" rx="6" fill="#fff"/>
+<rect x="268" y="52" width="70" height="10" rx="5" fill="#2563eb"/><rect x="430" y="53" width="38" height="8" rx="4" fill="#94a3b8"/><rect x="476" y="53" width="38" height="8" rx="4" fill="#94a3b8"/><rect x="522" y="53" width="38" height="8" rx="4" fill="#94a3b8"/><rect x="574" y="49" width="60" height="16" rx="8" fill="url(#tbh)"/>
+<rect x="262" y="76" width="396" height="130" rx="12" fill="url(#tbh)" opacity=".18"/>
+<rect x="282" y="96" width="150" height="16" rx="6" fill="#1e3a8a"/><rect x="282" y="120" width="190" height="9" rx="4.5" fill="#64748b"/><rect x="282" y="135" width="160" height="9" rx="4.5" fill="#64748b"/><rect x="282" y="158" width="86" height="24" rx="12" fill="url(#tbh)"/><rect x="376" y="158" width="70" height="24" rx="12" fill="#fff" stroke="#93c5fd" stroke-width="2"/>
+<path d="M560 88 L606 104 L606 136 C606 164 586 182 560 192 C534 182 514 164 514 136 L514 104 Z" fill="url(#tbs)"/><path d="M542 138 L556 152 L582 124" fill="none" stroke="#fff" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="612" y="96" width="34" height="58" rx="7" fill="#fff" stroke="#93c5fd" stroke-width="2"/><circle cx="629" cy="118" r="9" fill="#fecaca"/><path d="M624 113 L634 123 M634 113 L624 123" stroke="#ef4444" stroke-width="2.6" stroke-linecap="round"/><rect x="619" y="134" width="20" height="5" rx="2.5" fill="#cbd5e1"/>
+</g></svg></div>
+ <div class="tb-top"><div class="brand"><div class="logo chibi-logo"><svg viewBox="0 0 64 64" aria-hidden="true"><defs><linearGradient id="csh" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7cb3ff"/><stop offset="1" stop-color="#2f6bf0"/></linearGradient></defs><path d="M32 5 C40 9 48 11 55 11 C56 32 52 48 32 59 C12 48 8 32 9 11 C16 11 24 9 32 5 Z" fill="url(#csh)" stroke="#1d4ed8" stroke-width="2.5" stroke-linejoin="round"/><ellipse cx="22" cy="18" rx="7" ry="3.5" fill="#fff" opacity=".45" transform="rotate(-25 22 18)"/><ellipse cx="18.5" cy="37" rx="4.4" ry="2.6" fill="#ffb3c7" opacity=".8"/><ellipse cx="45.5" cy="37" rx="4.4" ry="2.6" fill="#ffb3c7" opacity=".8"/><g class="ch-eyes"><ellipse cx="24.5" cy="30" rx="3.6" ry="4.8" fill="#10224d"/><ellipse cx="39.5" cy="30" rx="3.6" ry="4.8" fill="#10224d"/><circle cx="25.8" cy="28.2" r="1.4" fill="#fff"/><circle cx="40.8" cy="28.2" r="1.4" fill="#fff"/></g><path d="M28.5 38 Q32 41.5 35.5 38" fill="none" stroke="#10224d" stroke-width="2" stroke-linecap="round"/></svg><span class="ch-tag">SDF</span></div><div><div class="eyebrow"><span>📋 Dashboard · Báo cáo công việc tuần</span></div><div class="title">VNPT S-Defender <span class="ti-sp">✨</span></div></div></div>
   <div class="tb-act"><div class="jwrap"><button id="jpg" class="pdfbtn" type="button" aria-haspopup="true" aria-expanded="false"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5L5 21"/></svg><span>Xuất ảnh JPG</span><svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg></button><div class="jmenu" id="jmenu" hidden><button type="button" data-g="a4">Báo cáo tổng hợp A4 (1 trang)<small>Tóm gọn nội dung chính, khổ A4 dọc</small></button><button type="button" data-g="g-ov">Ảnh tổng quan<small>Chỉ số, biểu đồ tròn, kết quả hoàn thành</small></button><button type="button" data-g="g-pr">Ảnh tiến độ &amp; theo dõi<small>Đang triển khai, vướng mắc, sắp đến hạn</small></button><button type="button" data-g="g-rv">Ảnh sản lượng &amp; doanh thu<small>Chỉ số, biểu đồ theo tháng, tỉnh, gói</small></button><button type="button" data-g="g-dt">Ảnh danh mục chi tiết<small>Bảng đầy đủ các đầu việc</small></button><button type="button" data-g="all">Ảnh toàn bộ trang<small>Gộp tất cả</small></button></div></div>
   <button id="pdf" class="pdfbtn" type="button"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12m0 0l-4.5-4.5M12 15l4.5-4.5M4 20h16"/></svg>Xuất PDF</button></div></div>
  <div class="tb-meta"><div class="tb-pills"><span class="pill pl-own" id="p-own"></span><span class="pill pl-week" id="p-week"></span><span class="pill pl-dept" id="p-dept"></span><span class="status" id="p-st"></span></div>
