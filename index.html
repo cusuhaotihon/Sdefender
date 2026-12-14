@@ -209,6 +209,16 @@ html{scroll-behavior:smooth}.rv-title{display:flex;align-items:baseline;gap:.7re
 .pkt .mix{display:flex;height:.42rem;border-radius:9px;overflow:hidden;margin-top:.4rem;background:#e2e8f0;gap:1px}.pkt .mix i{display:block;height:100%;min-width:2px}
 .pk-legend{display:flex;flex-wrap:wrap;gap:.4rem 1rem;align-items:center;font-size:.74rem;color:#475569;margin:0 0 .6rem}.pk-legend b{color:#312e81}
 .pk-legend .sw{display:inline-block;width:2.2rem;height:.55rem;border-radius:4px;background:linear-gradient(90deg,rgba(79,70,229,.08),rgba(79,70,229,.56));vertical-align:middle;margin:0 .3rem}
+
+.knt thead th{vertical-align:bottom!important;text-align:center!important;height:3.6rem;padding:.45rem .35rem .6rem!important;line-height:1.2}
+.knt thead th:first-child{text-align:left!important}
+.knt th .dt{display:block!important;margin:0 auto .3rem!important;width:.62rem!important;height:.62rem!important}
+.knt thead th .ln{display:block;white-space:normal}.knt thead th .sn{display:none}@media(max-width:640px){.knt thead th .ln{display:none}.knt thead th .sn{display:block}.knt thead th{height:3.2rem}}
+.knt td{text-align:center!important}.knt td:first-child{text-align:left!important}
+.knt td:last-child,.pkt td:nth-last-child(2){text-align:center!important}
+.pkt td:last-child{text-align:left!important}
+.knt thead th:last-child{text-align:center!important}
+.pkt thead th:last-child{text-align:left!important}
 .stack{display:flex;flex-direction:column;gap:.9rem;min-width:0}
 /* table */
 .tw{overflow-x:auto}
@@ -752,7 +762,7 @@ $('pk-m').querySelectorAll('button').forEach(b=>b.onclick=()=>{pkMet=b.dataset.v
 $('colAll').onclick=()=>{document.querySelectorAll('.card:has(>.card-head .cbtn)').forEach(c=>setCard(c,true,true))};
 $('expAll').onclick=()=>{document.querySelectorAll('.card:has(>.card-head .cbtn)').forEach(c=>setCard(c,false,true));setTimeout(resizeCharts,30)};
 async function withExpanded(fn){const was=[...document.querySelectorAll('.card.collapsed')];was.forEach(c=>c.classList.remove('collapsed'));resizeCharts();await new Promise(r=>setTimeout(r,250));try{return await fn()}finally{was.forEach(c=>c.classList.add('collapsed'))}}
-const BUILD='1797222669';
+const BUILD='1797222750';
 let verShown=false;
 async function checkVer(){if(verShown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(j.v&&j.v!==BUILD){verShown=true;verPopup()}}catch(e){}}
 function verPopup(){const el=document.createElement('div');el.id='ver';el.className='ov';el.innerHTML='<div class="pop" role="dialog"><h3>Có phiên bản mới</h3><p>Giao diện dashboard vừa được cập nhật.</p><button id="verok">Tải lại để dùng bản mới</button> <button id="verno" class="ghost">Để sau</button></div>';document.body.appendChild(el);$('verok').onclick=()=>location.reload();$('verno').onclick=()=>el.remove()}
