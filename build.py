@@ -269,7 +269,7 @@ html:not(.ok) #sdfStar{display:none}
 .topbar{background:linear-gradient(120deg,#eaf2ff 0%,#f5f0ff 45%,#fff7fb 100%)!important;border:1.5px solid #d6e3fb!important;box-shadow:0 14px 34px -18px rgba(37,99,235,.35)}
 .tb-bg{position:absolute;inset:0;border-radius:inherit;overflow:hidden;pointer-events:none;z-index:0}
 .tb-bg svg{position:absolute;right:-1rem;top:0;height:100%;width:46%;max-width:36rem;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%);mask-image:linear-gradient(90deg,transparent 0,#000 30%)}
-.topbar>*:not(.tb-bg){position:relative;z-index:1}
+.topbar>*:not(.tb-bg){position:relative;z-index:1}.topbar>.tb-top{z-index:5}
 .topbar .chibi-logo{position:relative;width:4.1rem;height:4.1rem;border-radius:1.2rem;background:linear-gradient(160deg,#ffffff,#e3edff);box-shadow:0 8px 18px -6px rgba(37,99,235,.45),inset 0 0 0 2px #fff;padding:.35rem;animation:chBob 3.4s ease-in-out infinite}
 .topbar .chibi-logo svg{width:100%;height:100%;overflow:visible}
 .ch-eyes{transform-box:fill-box;transform-origin:center;animation:stBlink 3.8s infinite}
