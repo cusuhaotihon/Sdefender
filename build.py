@@ -498,10 +498,10 @@ function render(){
  // kpis
  const nrisk=risks.length+late.length;
  $('kpis').innerHTML=[
-  {c:'green',icon:KI.ok,anim:'ic-pop',to:done.length,kind:'int',label:'Việc hoàn thành',sub:'Tổng: '+n+' đầu việc'},
-  {c:'blue',icon:KI.run,anim:'ic-spin',to:act.length,kind:'int',label:'Đang triển khai',sub:'TB tiến độ: '+Math.round(avgAct)+'%',side:ringSVG(avgAct)},
-  nrisk?{c:'amber',icon:KI.warn,anim:'ic-wig',to:nrisk,kind:'int',label:'Rủi ro cần xử lý',sub:risks.length?risks.length+' vướng mắc'+(late.length?' · '+late.length+' trễ hạn':''):late.length+' việc trễ hạn'}:{c:'green',icon:KI.shield,anim:'ic-pop',to:0,kind:'int',label:'Rủi ro cần xử lý',sub:'Không có vướng mắc'},
-  {c:'purple',icon:KI.pie,anim:'ic-bob',to:rate,kind:'pct',label:'Tỉ lệ hoàn thành',sub:done.length+'/'+n+' đầu việc xong',side:ringSVG(rate)}
+  {c:'teal',icon:KI.ok,anim:'ic-pop',to:done.length,kind:'int',label:'Việc hoàn thành',sub:'Tổng: '+n+' đầu việc'},
+  {c:'cyan',icon:KI.run,anim:'ic-spin',to:act.length,kind:'int',label:'Đang triển khai',sub:'TB tiến độ: '+Math.round(avgAct)+'%',side:ringSVG(avgAct)},
+  nrisk?{c:'red',icon:KI.warn,anim:'ic-wig',to:nrisk,kind:'int',label:'Rủi ro cần xử lý',sub:risks.length?risks.length+' vướng mắc'+(late.length?' · '+late.length+' trễ hạn':''):late.length+' việc trễ hạn'}:{c:'amber',icon:KI.shield,anim:'ic-pop',to:0,kind:'int',label:'Rủi ro cần xử lý',sub:'Không có vướng mắc'},
+  {c:'pink',icon:KI.pie,anim:'ic-bob',to:rate,kind:'pct',label:'Tỉ lệ hoàn thành',sub:done.length+'/'+n+' đầu việc xong',side:ringSVG(rate)}
  ].map(tile).join('');animateTiles($('kpis'));
  // donut
  const sts=Object.keys(SC).map(s=>({s,v:T.filter(t=>t.status===s).length})).filter(x=>x.v);
@@ -704,7 +704,7 @@ const KI={
  up:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M23 6l-9.5 9.5-5-5L1 18"/><path d="M17 6h6v6"/></svg>',
  down:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M23 18l-9.5-9.5-5 5L1 6"/><path d="M17 18h6v-6"/></svg>',
  bars:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>'};
-const KC={green:['#16a34a','#ecfdf5','#34d399','#16a34a'],blue:['#2563eb','#eff6ff','#60a5fa','#2563eb'],amber:['#d97706','#fffbeb','#fbbf24','#d97706'],purple:['#7c3aed','#f5f3ff','#a78bfa','#7c3aed'],orange:['#ea580c','#fff7ed','#fb923c','#ea580c'],red:['#dc2626','#fef2f2','#f87171','#dc2626']};
+const KC={green:['#16a34a','#ecfdf5','#34d399','#16a34a'],blue:['#2563eb','#eff6ff','#60a5fa','#2563eb'],amber:['#d97706','#fffbeb','#fbbf24','#d97706'],purple:['#7c3aed','#f5f3ff','#a78bfa','#7c3aed'],orange:['#ea580c','#fff7ed','#fb923c','#ea580c'],red:['#dc2626','#fef2f2','#f87171','#dc2626'],teal:['#0d9488','#f0fdfa','#2dd4bf','#0d9488'],cyan:['#0891b2','#ecfeff','#22d3ee','#0891b2'],indigo:['#4f46e5','#eef2ff','#818cf8','#4f46e5'],pink:['#db2777','#fdf2f8','#f472b6','#db2777']};
 function sparkSVG(v){const w=92,h=36,p=4,mx=Math.max(...v)||1,mn=Math.min(...v,0),pts=v.map((y,i)=>[p+i*(w-2*p)/Math.max(1,v.length-1),h-p-(y-mn)/(mx-mn||1)*(h-2*p)]);
  const d=pts.map((q,i)=>(i?'L':'M')+q[0].toFixed(1)+' '+q[1].toFixed(1)).join(' '),len=Math.round(pts.reduce((a,q,i)=>i?a+Math.hypot(q[0]-pts[i-1][0],q[1]-pts[i-1][1]):0,0))+4,l=pts[pts.length-1];
  return `<svg class="spark" width="92" height="36" viewBox="0 0 ${w} ${h}" style="--len:${len}" aria-hidden="true"><path class="ar" d="${d} L${l[0].toFixed(1)} ${h} L${pts[0][0].toFixed(1)} ${h} Z"/><path class="ln" d="${d}"/><circle cx="${l[0].toFixed(1)}" cy="${l[1].toFixed(1)}" r="3"/></svg>`}
