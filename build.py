@@ -296,24 +296,24 @@ html:not(.ok) #sdfStar{display:none}
 .gopts button.bad{background:#fef2f2!important;border-color:#fca5a5!important}.gopts button.bad b{background:#ef4444;color:#fff}
 .free{display:inline-block;font-size:.62rem;font-weight:800;color:#047857;background:#d1fae5;border:1px solid #a7f3d0;border-radius:999px;padding:.05rem .45rem;margin-left:.35rem;vertical-align:middle;letter-spacing:.02em}
 
-#g-rv .card:has(#pv-body){--cc:#059669;--cr:5,150,105}
-.pvt{border-color:#a7e3c9!important;box-shadow:0 10px 26px -12px rgba(5,150,105,.4)!important}
-.pvt thead th{background:linear-gradient(180deg,#e3f8ee,#c9efdc)!important;color:#065f46!important;border-right:1px solid rgba(255,255,255,.7)!important;border-bottom:3px solid var(--hc,#6ee7b7)!important}
-.pvt td{border-right-color:#ecf7f1!important;border-bottom-color:#ecf7f1!important}
-.pvt td.pv-n{text-align:left!important;font-weight:800;color:#065f46;background:#f4fbf7!important;white-space:nowrap}
+#g-rv .card:has(#pv-body){--cc:#4f46e5;--cr:79,70,229}
+.pvt{border-color:#c7cdfb!important;box-shadow:0 10px 26px -12px rgba(79,70,229,.4)!important}
+.pvt thead th{background:linear-gradient(180deg,#eef0ff,#dde2ff)!important;color:#3730a3!important;border-right:1px solid rgba(255,255,255,.7)!important;border-bottom:3px solid var(--hc,#a5b4fc)!important}
+.pvt td{border-right-color:#eef0fb!important;border-bottom-color:#eef0fb!important}
+.pvt td.pv-n{text-align:left!important;font-weight:800;color:#3730a3;background:#f6f7ff!important;white-space:nowrap}
 .pvt td.pv-n small{display:block;font-weight:600;color:#64748b;font-size:.68rem}
-.pvt td.pv-r{width:3rem;font-weight:800;color:#059669;background:#f4fbf7!important}
-.pvt td:nth-last-child(2){font-weight:800;color:#065f46;background:#effaf4!important}
-.pvt td.pv-s{text-align:left!important}.pvt td.pv-s .bar2{display:inline-block;height:.45rem;border-radius:9px;background:linear-gradient(90deg,#6ee7b7,#059669);vertical-align:middle;margin-left:.4rem}
-.pvt tbody tr:hover td{background:#e6f7ef!important}.pvt td.pv-n .sn,.pvt tr.tot .sn{display:none}.pvt td:last-child{background:#fff!important;color:#065f46!important}.pv-card .pk-legend b{color:#047857}
-.pvt tr.tot td,.pvt tfoot td{background:linear-gradient(180deg,#effaf4,#dcf3e7)!important;color:#065f46!important;border-top:2px solid #86d9b4!important}
+.pvt td.pv-r{width:3rem;font-weight:800;color:#4f46e5;background:#f6f7ff!important}
+.pvt td:nth-last-child(2){font-weight:800;color:#3730a3;background:#f1f3ff!important}
+.pvt td.pv-s{text-align:left!important}.pvt td.pv-s .bar2{display:inline-block;height:.45rem;border-radius:9px;background:linear-gradient(90deg,#a5b4fc,#4f46e5);vertical-align:middle;margin-left:.4rem}
+.pvt tbody tr:hover td{background:#e8ebff!important}.pvt td.pv-n .sn,.pvt tr.tot .sn{display:none}.pvt td:last-child{background:#fff!important;color:#3730a3!important}.pv-card .pk-legend b{color:#4338ca}
+.pvt tr.tot td,.pvt tfoot td{background:linear-gradient(180deg,#f1f3ff,#e0e5ff)!important;color:#3730a3!important;border-top:2px solid #b4bdf8!important}
 .pvt th:first-child,.pvt td:first-child{width:3rem}.pvt th:nth-child(2),.pvt td:nth-child(2){width:11rem}.pvt th:last-child,.pvt td:last-child{width:11rem}
-.pvw{max-height:34rem;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain;border-radius:12px;scrollbar-width:thin;scrollbar-color:#6ee7b7 #ecfdf5;-webkit-overflow-scrolling:touch}
-.pvw::-webkit-scrollbar{width:8px}.pvw::-webkit-scrollbar-track{background:#ecfdf5;border-radius:9px}.pvw::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#a7f3d0,#34d399);border-radius:9px}
+.pvw{max-height:24rem;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain;border-radius:12px;scrollbar-width:thin;scrollbar-color:#a5b4fc #eef2ff;-webkit-overflow-scrolling:touch}
+.pvw::-webkit-scrollbar{width:8px}.pvw::-webkit-scrollbar-track{background:#eef2ff;border-radius:9px}.pvw::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#c7d2fe,#818cf8);border-radius:9px}
 .pvw .pvt{border-collapse:separate!important;border-spacing:0;overflow:visible!important}.pvw .pvt thead th{position:sticky;top:0;z-index:2}.pvw .pvt tfoot td{position:sticky;bottom:0;z-index:2}
-.pv-hint{text-align:center;font-size:.72rem;font-weight:600;color:#059669;margin-top:.45rem;opacity:.85}
+.pv-hint{text-align:center;font-size:.72rem;font-weight:600;color:#4f46e5;margin-top:.45rem;opacity:.85}
 html.noanim .pvw{max-height:none!important;overflow:visible!important}html.noanim .pv-hint{display:none}
-.pv-card .pk-sel{border-color:#86d9b4}.pv-card .pk-sel span{color:#047857}
+.pv-card .pk-sel{border-color:#b4bdf8}.pv-card .pk-sel span{color:#4338ca}
 @media(max-width:640px){.pvt th,.pvt td{padding-left:.12rem!important;padding-right:.12rem!important}.pvt thead th{font-size:.52rem!important}.pvt th:nth-child(3),.pvt td:nth-child(3){width:3.1rem}.pvt th:nth-child(2),.pvt td:nth-child(2){width:2.4rem}.pvt td.pv-n small,.pvt td.pv-n .ln{display:none}.pvt td.pv-n .sn,.pvt tr.tot .sn{display:inline}.pvt tr.tot .ln{display:none}.pvt th:nth-last-child(2),.pvt td:nth-last-child(2){width:3.2rem}.pvt td.pv-r{font-size:.6rem!important}.pvt th:last-child,.pvt td:last-child{display:none}.pvt th:first-child,.pvt td:first-child{width:1.35rem}.pvt td{font-size:.64rem!important}.pvt th:nth-child(2),.pvt td:nth-child(2){width:2.15rem}.pvt th:first-child,.pvt td:first-child{width:1.15rem}.pvw .pvt tfoot td{font-size:.56rem!important;letter-spacing:-.03em;text-overflow:clip!important}.pvt thead th{text-overflow:clip!important}}
 .stack{display:flex;flex-direction:column;gap:.9rem;min-width:0}
 /* table */
@@ -440,7 +440,7 @@ html:not(.ok) .page{display:none}html.ok #gate{display:none}
  <div class="card pv-card" style="margin-top:.9rem"><div class="card-head"><div class="card-title">Sản lượng gói theo tỉnh</div>
   <div class="pk-ctl pv-ctl"><label class="pk-sel"><span>Kỳ</span><select id="pv-per" aria-label="Kỳ"></select></label></div></div>
   <div class="card-body"><div class="pk-legend" id="pv-ins"></div><div class="knw pvw" id="pv-wrap"><table class="dvt knt pvt"><thead id="pv-head"></thead><tbody id="pv-body"></tbody><tfoot id="pv-foot"></tfoot></table></div>
-  <div class="pv-hint" id="pv-hint">↕ Lướt trong bảng để xem đủ các tỉnh</div></div></div>
+  <div class="pv-hint" id="pv-hint">↕ Lướt trong bảng để xem các tỉnh còn lại</div></div></div>
 </div>
 <div id="g-pr"><div class="grid-main">
  <div class="card"><div class="card-head"><div class="card-title"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 11-9-9"/><path d="M21 3v9h-9"/></svg>Trạng thái tổng quan</div></div>
@@ -878,7 +878,7 @@ function renderPK(){const P=REV.P2||REV.P;if(!P||P.length<2)return;const h=P[0],
   `<tr class="tot"><td>Tổng</td>${T.map(v=>`<td>${f(v)}</td>`).join('')}<td>${f(TT)}</td><td></td></tr><tr class="tot kpr"><td><span class="ln">Tỷ trọng</span><span class="sn">Tỷ lệ</span></td>${T.map(v=>`<td>${pct(v,TT)}</td>`).join('')}<td>100%</td><td></td></tr>`}
 
 const PVN={AGG:'An Giang',BNH:'Bắc Ninh',CBG:'Cao Bằng',CMU:'Cà Mau',CTO:'Cần Thơ',DBN:'Điện Biên',DLC:'Đắk Lắk',DNG:'Đà Nẵng',DNI:'Đồng Nai',DTP:'Đồng Tháp',GLI:'Gia Lai',HCM:'TP. Hồ Chí Minh',HNI:'Hà Nội',HPG:'Hải Phòng',HTH:'Hà Tĩnh',HUE:'Huế',HYN:'Hưng Yên',KHA:'Khánh Hòa',LCI:'Lào Cai',LCU:'Lai Châu',LDG:'Lâm Đồng',LSN:'Lạng Sơn',NAN:'Nghệ An',NBH:'Ninh Bình',PTO:'Phú Thọ',QNH:'Quảng Ninh',QNI:'Quảng Ngãi',QTI:'Quảng Trị',SLA:'Sơn La',THA:'Thanh Hóa',TNH:'Tây Ninh',TNN:'Thái Nguyên',TQG:'Tuyên Quang',VLG:'Vĩnh Long'};
-let pvSel='all';
+let pvSel='all';function pvFit(){const w=$('pv-wrap');if(!w)return;requestAnimationFrame(()=>{const rs=[...document.querySelectorAll('#pv-body tr')].slice(0,5),h=$('pv-head').offsetHeight+$('pv-foot').offsetHeight+rs.reduce((a,r)=>a+r.offsetHeight,0)+2;if(h>40)w.style.maxHeight=h+'px'})}addEventListener('resize',()=>pvFit());try{new ResizeObserver(()=>pvFit()).observe(document.getElementById('pv-head'))}catch(e){}
 function renderPV(){const PP=REV.PP;if(!PP||PP.length<2||!$('pv-body'))return;const h=PP[0],pc0=h.slice(2,-1),FM=['SDE10','SDE125','SCAM99','SDE35','Khác','MP'],FL={SDE10:'SDE10',SDE125:'SDE125 (+6M/12M)',SCAM99:'SCAM99 (+6M/12M)',SDE35:'SDE35','Khác':'VCLOUD',MP:'Miễn phí (SCAF+SDRF)'},FS={SDE10:'SDE10',SDE125:'S125',SCAM99:'SCAM',SDE35:'S35','Khác':'VCL',MP:'MP'},FC={SDE10:'#3b82f6',SDE125:'#10b981',SCAM99:'#f59e0b',SDE35:'#8b5cf6','Khác':'#94a3b8',MP:'#ec4899'},PF=pk=>/^(SCAF|SDRF)$/i.test(String(pk).trim())?'MP':FAM(pk);
  const rows=PP.slice(1).filter(r=>r[0]&&/^\d{2}\/\d{4}$/.test(r[1]));const ms=[...new Set(rows.map(r=>r[1]))].sort((a,b)=>MK(a).localeCompare(MK(b)));
  const ps=$('pv-per');if(pvSel!=='all'&&!ms.includes(pvSel))pvSel='all';ps.innerHTML='<option value="all">Lũy kế T'+parseInt(ms[0])+'–T'+parseInt(ms[ms.length-1])+'</option>'+ms.slice().reverse().map(m=>`<option value="${m}">Tháng ${m}</option>`).join('');ps.value=pvSel;
@@ -887,7 +887,7 @@ function renderPV(){const PP=REV.PP;if(!PP||PP.length<2||!$('pv-body'))return;co
  $('pv-head').innerHTML='<tr><th>#</th><th>Tỉnh</th>'+cols.map(i=>`<th style="--hc:${FC[FM[i]]}"><span class="dt" style="background:${FC[FM[i]]}"></span><span class="ln">${FL[FM[i]]}</span><span class="sn">${FS[FM[i]]}</span></th>`).join('')+'<th>Tổng</th><th>Tỷ trọng</th></tr>';
  const med=['🥇','🥈','🥉'],show=L;
  $('pv-body').innerHTML=show.map((x,k)=>`<tr><td class="pv-r">${med[k]||k+1}</td><td class="pv-n"><span class="ln">${esc(PVN[x.p]||x.p)}</span><span class="sn">${esc(x.p)}</span><small>${esc(x.p)}</small></td>`+cols.map((i,ci)=>{const v=x.a[i];if(!v)return '<td class="z">0</td>';const rgb=HX(FC[FM[i]]),al=(0.04+Math.sqrt(v/cm[ci])*0.26).toFixed(3);return `<td style="background:rgba(${rgb},${al})!important">${nf(v)}</td>`}).join('')+`<td>${nf(x.t)}</td><td class="pv-s">${pct(x.t,TT)}<span class="bar2" style="width:${Math.max(3,x.t/mx*80)}px"></span></td></tr>`).join('');
- $('pv-foot').innerHTML=`<tr class="tot"><td></td><td><span class="ln">Tổng ${L.length} tỉnh</span><span class="sn">Tổng</span></td>${cols.map(i=>`<td>${nf(T[i])}</td>`).join('')}<td>${nf(TT)}</td><td>100%</td></tr>`;
+ $('pv-foot').innerHTML=`<tr class="tot"><td></td><td><span class="ln">Tổng ${L.length} tỉnh</span><span class="sn">Tổng</span></td>${cols.map(i=>`<td>${nf(T[i])}</td>`).join('')}<td>${nf(TT)}</td><td>100%</td></tr>`;pvFit();
  const t3=L.slice(0,3).reduce((s,x)=>s+x.t,0),top=L[0];
  $('pv-ins').innerHTML=top?`<span>Dẫn đầu: <b>${esc(PVN[top.p]||top.p)}</b> (${nf(top.t)} gói · ${pct(top.t,TT)})</span><span>Top 3 tỉnh chiếm <b>${pct(t3,TT)}</b></span><span>SDE10 chiếm <b>${pct(T[0],TT)}</b> sản lượng</span>${T[5]?`<span>Gói miễn phí: <b>${nf(T[5])}</b></span>`:''}`:''}
 
