@@ -287,6 +287,13 @@ html:not(.ok) #sdfStar{display:none}
 .topbar .tb-meta{border-top:1.5px dashed #cbdcf7}
 @media(max-width:640px){.topbar .eyebrow span{font-size:.56rem;letter-spacing:.03em;padding:.15rem .5rem}.tb-bg svg{width:85%;opacity:.55}.topbar .title{font-size:1.4rem}.topbar .chibi-logo{width:3.5rem;height:3.5rem}}
 @media(prefers-reduced-motion:reduce){.topbar .chibi-logo,.ch-eyes,.ti-sp{animation:none}}
+.gq{font-size:.98rem;font-weight:800;color:#1e3a8a;margin:0 0 .75rem;text-align:left}
+.gopts{display:flex;flex-direction:column;gap:.55rem}
+.gopts button{display:flex!important;align-items:center;gap:.75rem;width:100%;margin:0!important;text-align:left;font:inherit;font-size:.95rem!important;font-weight:700!important;color:#0f172a!important;background:#f8fafc!important;border:1.5px solid #e2e8f0!important;border-radius:.8rem!important;padding:.65rem .8rem!important;box-shadow:none!important;cursor:pointer;transition:background .15s,border-color .15s,transform .15s}
+.gopts button b{flex:none;width:1.9rem;height:1.9rem;border-radius:.55rem;display:grid;place-items:center;background:#e0e7ff;color:#3730a3;font-weight:900}
+.gopts button:hover{background:#eef4ff!important;border-color:#93c5fd!important;transform:translateX(2px)}
+.gopts button.good{background:#ecfdf5!important;border-color:#34d399!important}.gopts button.good b{background:#10b981;color:#fff}
+.gopts button.bad{background:#fef2f2!important;border-color:#fca5a5!important}.gopts button.bad b{background:#ef4444;color:#fff}
 .stack{display:flex;flex-direction:column;gap:.9rem;min-width:0}
 /* table */
 .tw{overflow-x:auto}
@@ -359,7 +366,7 @@ html:not(.ok) .page{display:none}html.ok #gate{display:none}
 .gbox button:hover{filter:brightness(1.05)}.gerr{min-height:1.1rem;margin-top:.6rem;font-size:.8rem;font-weight:600;color:#b91c1c}
 .gbox.shake{animation:gsh .35s}@keyframes gsh{25%{transform:translateX(-7px)}50%{transform:translateX(7px)}75%{transform:translateX(-4px)}}
 .gbox .mark{margin:.9rem 0 0}
-</style><script>try{if(localStorage.getItem('sd_gate_v1')==='6bb0987b77706c012029bfa5c7f12f9e3dc177d7ef28f5d55ea3b0f8e7677c0b')document.documentElement.classList.add('ok')}catch(e){}</script></head><body><div id="gate"><form class="gbox" id="gform" autocomplete="off"><div class="logo">SDF</div><h1>Xác thực truy cập</h1><p>Trả lời câu hỏi dưới đây để xem dashboard</p><label for="gans">Dashboard về dịch vụ gì?</label><input id="gans" type="text" placeholder="Nhập câu trả lời" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="submit">Vào xem</button><div class="gerr" id="gerr"></div><div class="mark">Made by <b>cusuhao</b></div></form></div>
+</style><script>try{if(localStorage.getItem('sd_gate_v2')==='1e7be159cbf5d5a11d0c541090a303da57eb3457726a809a638da63083591d37')document.documentElement.classList.add('ok')}catch(e){}</script></head><body><div id="gate"><form class="gbox" id="gform" autocomplete="off"><div class="logo">SDF</div><h1>Xác thực truy cập</h1><p>Chọn đáp án đúng để xem dashboard</p><div class="gq">Web này được xây dựng bởi?</div><div class="gopts"><button type="button" data-a="Thu Hà"><b>A</b>Thu Hà</button><button type="button" data-a="Suhao"><b>B</b>Suhao</button><button type="button" data-a="Cusuhaotihon"><b>C</b>Cusuhaotihon</button></div><div class="gerr" id="gerr"></div><div class="mark">Made by <b>cusuhao</b></div></form></div>
 <div class="page">
 
 <div id="g-ov"><div class="topbar"><div class="tb-bg" aria-hidden="true"><svg viewBox="240 4 420 250" preserveAspectRatio="xMaxYMid slice"><defs><filter id="tbblur" x="-5%" y="-5%" width="110%" height="110%"><feGaussianBlur stdDeviation="1.6"/></filter><linearGradient id="tbh" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#3b82f6"/><stop offset="1" stop-color="#8b5cf6"/></linearGradient><linearGradient id="tbs" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#60a5fa"/><stop offset="1" stop-color="#2563eb"/></linearGradient></defs>
@@ -894,13 +901,14 @@ if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(
 try{const c=JSON.parse(localStorage.getItem('sd_cache_v1')||'null');if(c&&c.D&&Array.isArray(c.D.tasks)&&c.D.tasks.length){D=c.D;HAVE=true}if(c&&c.REV&&c.REV.T&&c.REV.T.length>2)REV=c.REV}catch(e){}
 render();renderRev();initCollapse();check();checkVer();chkRev();setInterval(check,CFG.POLL_MS);setInterval(chkRev,CFG.REV_MS);setInterval(checkVer,CFG.VER_MS);window.addEventListener('focus',()=>{check();chkRev();checkVer()});window.addEventListener('online',()=>{check();chkRev()});document.addEventListener('visibilitychange',()=>{if(!document.hidden){check();checkVer()}});
 
-(function(){const H='6bb0987b77706c012029bfa5c7f12f9e3dc177d7ef28f5d55ea3b0f8e7677c0b',f=document.getElementById('gform');if(!f)return;
- const norm=v=>v.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/gi,'d').toLowerCase().replace(/[^a-z0-9]/g,'').replace(/^(dichvu|dv)/,'').replace(/^vnpt/,'');
+(function(){const H='1e7be159cbf5d5a11d0c541090a303da57eb3457726a809a638da63083591d37',f=document.getElementById('gform');if(!f)return;
+ const norm=v=>v.normalize('NFD').replace(/[̀-ͯ]/g,'').replace(/đ/gi,'d').toLowerCase().replace(/[^a-z0-9]/g,'');
  const sha=async t=>{const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(t));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')};
- if(!document.documentElement.classList.contains('ok'))setTimeout(()=>{try{document.getElementById('gans').focus()}catch(e){}},50);
- f.onsubmit=async e=>{e.preventDefault();const v=norm(document.getElementById('gans').value);let ok=false;try{ok=(await sha('sdf-gate|'+v))===H}catch(x){}
-  if(ok){try{localStorage.setItem('sd_gate_v1',H)}catch(x){}document.documentElement.classList.add('ok');setTimeout(()=>{try{render();renderRev();resizeCharts()}catch(x){}},30)}
-  else{const b=f;b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');document.getElementById('gerr').textContent='Chưa đúng, vui lòng thử lại.';document.getElementById('gans').select()}};
+ f.onsubmit=e=>e.preventDefault();
+ f.querySelectorAll('.gopts button').forEach(btn=>btn.onclick=async()=>{let ok=false;try{ok=(await sha('sdf-gate2|'+norm(btn.dataset.a)))===H}catch(x){}
+  f.querySelectorAll('.gopts button').forEach(x=>x.classList.remove('bad','good'));
+  if(ok){btn.classList.add('good');try{localStorage.setItem('sd_gate_v2',H)}catch(x){}setTimeout(()=>{document.documentElement.classList.add('ok');setTimeout(()=>{try{render();renderRev();resizeCharts()}catch(x){}},30)},350)}
+  else{btn.classList.add('bad');f.classList.remove('shake');void f.offsetWidth;f.classList.add('shake');document.getElementById('gerr').textContent='Chưa đúng, chọn lại nhé!'}});
 })();
 
 (function(){const H=document.documentElement,K='sd_view_v1',menu=$('st-menu'),btn=$('st-btn'),tip=$('st-tip');if(!btn)return;
