@@ -346,10 +346,10 @@ html:not(.ok) .page{display:none}html.ok #gate{display:none}
   <div class="card"><div class="card-head"><div class="card-title">Cơ cấu sản lượng theo gói</div></div><div class="card-body"><div class="chart-wrap" style="height:16rem"><canvas id="rv-g"></canvas></div><div class="legend-row" id="rv-gl"></div></div></div>
  </div>
  <div class="card"><div class="card-head"><div class="card-title">Doanh thu theo từng dịch vụ (gói cước)</div></div><div class="card-body" style="padding:0"><div class="tw"><table class="dvt"><thead><tr><th>Dịch vụ</th><th>Đơn giá PB (đ)</th><th>SL lũy kế</th><th>DT gói cước lũy kế</th><th>Tỉ trọng</th><th>DT gói cước <span id="dv-l">T11</span></th><th>So với <span id="dv-p">T10</span></th><th>DT dịch vụ lũy kế</th></tr></thead><tbody id="dv-body"></tbody></table></div></div></div>
- <div class="card kn-card" style="margin-top:.9rem"><div class="card-head"><div class="card-title">Sản lượng theo kênh bán · gói S-Defender <small id="kn-range" style="font-weight:600;opacity:.75;text-transform:none;letter-spacing:0"></small></div></div><div class="card-body">
+ <div class="card kn-card" style="margin-top:.9rem"><div class="card-head"><div class="card-title"><span><span id="kn-tt">Sản lượng</span> theo kênh bán · gói S-Defender</span> <small id="kn-range" style="font-weight:600;opacity:.75;text-transform:none;letter-spacing:0"></small></div><div class="pk-ctl"><div class="seg" id="kn-m" role="tablist"><button type="button" data-v="sl" class="on">📦 Sản lượng</button><button type="button" data-v="dt">💰 Doanh thu</button></div></div></div><div class="card-body">
   <div class="kn-grp" id="kn-grp"></div>
-  <div class="kn-grid"><div><div class="kn-sub">Sản lượng lũy kế theo kênh bán</div><div class="chart-wrap" id="kn-cw" style="height:20rem"><canvas id="rv-k"></canvas></div></div>
-  <div><div class="kn-sub">Sản lượng theo tháng & nhóm kênh</div><div class="knw"><table class="dvt knt"><thead id="kn-head"></thead><tbody id="kn-body"></tbody></table></div></div></div>
+  <div class="kn-grid"><div><div class="kn-sub" id="kn-s1">Sản lượng lũy kế theo kênh bán</div><div class="chart-wrap" id="kn-cw" style="height:20rem"><canvas id="rv-k"></canvas></div></div>
+  <div><div class="kn-sub" id="kn-s2">Sản lượng theo tháng & nhóm kênh</div><div class="knw"><table class="dvt knt"><thead id="kn-head"></thead><tbody id="kn-body"></tbody></table></div></div></div>
  </div></div>
  <div class="card pk-card" style="margin-top:.9rem"><div class="card-head"><div class="card-title">Chi tiết kênh bán theo gói</div>
   <div class="pk-ctl"><div class="seg" id="pk-m" role="tablist"><button type="button" data-v="sl" class="on">📦 Sản lượng</button><button type="button" data-v="dt">💰 Doanh thu</button></div><label class="pk-sel"><span>Kỳ</span><select id="pk-p" aria-label="Kỳ"></select></label></div></div>
@@ -686,11 +686,16 @@ function renderKN(){const S=window.PVK||REV,K=S.K,C=S.C;if(!K||!C||K.length<2||C
  const totSL=rows.reduce((a,r)=>a+(+r[iSL]||0),0),totDT=rows.reduce((a,r)=>a+(+r[iDT]||0),0);
  $('kn-range').textContent='· '+(Mk.length?'T'+parseInt(Mk[0][0])+' – T'+parseInt(Mk[Mk.length-1][0])+'/'+Mk[Mk.length-1][0].slice(3):'');
  $('kn-grp').style.gridTemplateColumns=innerWidth>1100?'repeat('+KG.length+',minmax(0,1fr))':'';$('kn-grp').innerHTML=KG.map(g=>{const sl=rows.filter(r=>r[1]===g).reduce((a,r)=>a+(+r[iSL]||0),0),dt=rows.filter(r=>r[1]===g).reduce((a,r)=>a+(+r[iDT]||0),0),w=totSL?sl/totSL*100:0;
-  const h=KGC[g],rgb=[1,3,5].map(i=>parseInt(h.substr(i,2),16)).join(',');return `<div class="kg" style="--g:${h};--gr:${rgb}"><div class="n"><i></i>${esc(KGS[g])}</div><div class="v">${nf(sl)}<small>${pct(sl,totSL)}</small></div><div class="d">DT ${fm(dt)} · ${pct(dt,totDT)} DT</div><div class="b"><span style="width:${Math.max(w,sl?1.5:0)}%"></span></div></div>`}).join('');
- KCI={};const _kc=rows.map(r=>KCH(r));$('kn-cw').style.height=Math.max(12,rows.length*2.1+3)+'rem';
- draw('rv-k',{type:'bar',data:{labels:rows.map(r=>r[0]),datasets:[{label:'SL lũy kế',_kc,data:rows.map(r=>+r[iSL]||0),backgroundColor:_kc,borderRadius:8,borderSkipped:false,maxBarThickness:24,barPercentage:.82,categoryPercentage:.9}]},plugins:[KNL],
-  options:{responsive:true,maintainAspectRatio:false,animation:{duration:600},indexAxis:'y',layout:{padding:{right:4}},plugins:{legend:{display:false},tooltip:tt(c=>{const r=rows[c.dataIndex];return [' '+r[1],' SL: '+nf(c.raw)+' gói ('+pct(c.raw,totSL)+')',' DT: '+fm(+r[iDT]||0)]})},
-   scales:{x:{beginAtZero:true,grace:innerWidth<640?'70%':'28%',grid:{display:false},ticks:{color:'#94a3b8',font:{size:11},maxRotation:0,maxTicksLimit:innerWidth<640?4:8,callback:v=>nf(v)}},y:{grid:{display:false},ticks:{color:'#334155',font:{size:11,weight:'600'},callback:function(v){const l=this.getLabelForValue(v);const n=innerWidth<640?16:22;return l.length>n?l.slice(0,n-1)+'…':l}}}}}});
+  const h=KGC[g],rgb=[1,3,5].map(i=>parseInt(h.substr(i,2),16)).join(',');return `<div class="kg" style="--g:${h};--gr:${rgb}"><div class="n"><i></i>${esc(KGS[g])}</div>${knMet==='dt'?`<div class="v">${fm(dt)}<small>${pct(dt,totDT)}</small></div><div class="d">SL ${nf(sl)} · ${pct(sl,totSL)} SL</div>`:`<div class="v">${nf(sl)}<small>${pct(sl,totSL)}</small></div><div class="d">DT ${fm(dt)} · ${pct(dt,totDT)} DT</div>`}<div class="b"><span style="width:${knMet==='dt'?Math.max(totDT?dt/totDT*100:0,dt?1.5:0):Math.max(w,sl?1.5:0)}%"></span></div></div>`}).join('');
+ const DTM=knMet==='dt';$('kn-tt').textContent=DTM?'Doanh thu':'Sản lượng';$('kn-s1').textContent=(DTM?'Doanh thu':'Sản lượng')+' lũy kế theo kênh bán';$('kn-s2').textContent=(DTM?'Doanh thu':'Sản lượng')+' theo tháng & nhóm kênh';
+ KCI={};rows.forEach(r=>KCH(r));if(DTM)rows.sort((a,b)=>(+b[iDT]||0)-(+a[iDT]||0));const _kc=rows.map(r=>KCH(r)),vix=DTM?iDT:iSL,vtot=DTM?totDT:totSL,vf=DTM?fmc:nf;$('kn-cw').style.height=Math.max(12,rows.length*2.1+3)+'rem';
+ draw('rv-k',{type:'bar',data:{labels:rows.map(r=>r[0]),datasets:[{label:DTM?'DT lũy kế':'SL lũy kế',_kc,_vf:vf,data:rows.map(r=>+r[vix]||0),backgroundColor:_kc,borderRadius:8,borderSkipped:false,maxBarThickness:24,barPercentage:.82,categoryPercentage:.9}]},plugins:[KNL],
+  options:{responsive:true,maintainAspectRatio:false,animation:{duration:600},indexAxis:'y',layout:{padding:{right:4}},plugins:{legend:{display:false},tooltip:tt(c=>{const r=rows[c.dataIndex];return [' '+r[1],' SL: '+nf(+r[iSL]||0)+' gói ('+pct(+r[iSL]||0,totSL)+')',' DT: '+fm(+r[iDT]||0)+' ('+pct(+r[iDT]||0,totDT)+')']})},
+   scales:{x:{beginAtZero:true,grace:innerWidth<640?'70%':'28%',grid:{display:false},ticks:{color:'#94a3b8',font:{size:11},maxRotation:0,maxTicksLimit:innerWidth<640?4:8,callback:v=>DTM?(v>=1e9?(v/1e9).toFixed(1).replace('.',',')+' tỷ':nf(Math.round(v/1e6))+' tr'):nf(v)}},y:{grid:{display:false},ticks:{color:'#334155',font:{size:11,weight:'600'},callback:function(v){const l=this.getLabelForValue(v);const n=innerWidth<640?16:22;return l.length>n?l.slice(0,n-1)+'…':l}}}}}});
+ if(DTM){const P2=REV.P2||REV.P||[],ph=P2[0]||[],pM=1,pG=3,pD=ph.findIndex(x=>/^DT/.test(x)),gd={};P2.slice(1).forEach(r=>{const k=r[pM]+'|'+r[pG];gd[k]=(gd[k]||0)+(+r[pD]||0)});
+  $('kn-head').innerHTML='<tr><th>Tháng</th>'+KG.map(g=>`<th style="--hc:${KGC[g]}"><span class="dt" style="background:${KGC[g]}"></span><span class="ln">${esc(KGS[g])}</span><span class="sn">${esc(KGX[g])}</span></th>`).join('')+'<th>Tổng</th></tr>';
+  const ds=KG.map(()=>0);let dT=0;$('kn-body').innerHTML=Mk.map(r=>{const vs=KG.map(g=>gd[r[0]+'|'+g]||0),t=+r[iDTt]||vs.reduce((a,b)=>a+b,0);vs.forEach((v,i)=>ds[i]+=v);dT+=t;return `<tr><td>${esc(MN(r[0]))}</td>${vs.map(v=>v?`<td>${fmc(v)}</td>`:'<td class="z">0</td>').join('')}<td><b>${fmc(t)}</b></td></tr>`}).join('')+
+   `<tr class="tot"><td>Lũy kế</td>${ds.map(v=>`<td>${fmc(v)}</td>`).join('')}<td>${fmc(dT)}</td></tr><tr class="tot kpr"><td><span class="ln">Tỷ trọng</span><span class="sn">Tỷ lệ</span></td>${ds.map(v=>`<td>${pct(v,dT)}</td>`).join('')}<td>100%</td></tr>`;return}
  $('kn-head').innerHTML='<tr><th>Tháng</th>'+KG.map(g=>`<th style="--hc:${KGC[g]}"><span class="dt" style="background:${KGC[g]}"></span><span class="ln">${esc(KGS[g])}</span><span class="sn">${esc(KGX[g])}</span></th>`).join('')+'<th>Tổng</th></tr>';
  const sums=gi.map(i=>Mk.reduce((a,r)=>a+(+r[i]||0),0)),tt2=Mk.reduce((a,r)=>a+(+r[iT]||0),0),dsum=di.map(i=>Mk.reduce((a,r)=>a+(+r[i]||0),0)),dtt=Mk.reduce((a,r)=>a+(+r[iDTt]||0),0);
  const cell=(v,d)=>hasD?(v||d?`<td><b class="sl">${nf(v)}</b><span class="dv">${fmc(d)}</span></td>`:'<td class="z">0</td>'):(v?`<td>${nf(v)}</td>`:'<td class="z">0</td>');
@@ -703,14 +708,14 @@ let KCI={};function KCH(r){const g=r[1],k=g+'|'+r[0];if(!KCI[k]){const n=Object.
 const KNL={id:'knl',
  beforeDatasetsDraw(ch){const x=ch.ctx,m=ch.getDatasetMeta(0),a=ch.chartArea;x.save();x.fillStyle='rgba(148,163,184,.10)';m.data.forEach(b=>{const h=b.height||18;x.beginPath();x.roundRect(a.left,b.y-h/2,a.right-a.left,h,8);x.fill()});x.restore()},
  afterDatasetsDraw(ch){const x=ch.ctx,m=ch.getDatasetMeta(0),d=ch.data.datasets[0].data,t=d.reduce((a,b)=>a+b,0),R=ch.chartArea.right,bg=ch.data.datasets[0]._kc||[];x.save();x.textBaseline='middle';
- m.data.forEach((b,i)=>{const v=nf(d[i]),p=pct(d[i],t);x.font='800 11.5px '+Chart.defaults.font.family;const w1=x.measureText(v).width;x.font='700 10.5px '+Chart.defaults.font.family;const w2=x.measureText(p).width;const W=w1+w2+22,H=20;const col=bg[i]||'#2563eb';
+ const VF=ch.data.datasets[0]._vf||nf;m.data.forEach((b,i)=>{const v=VF(d[i]),p=pct(d[i],t);x.font='800 11.5px '+Chart.defaults.font.family;const w1=x.measureText(v).width;x.font='700 10.5px '+Chart.defaults.font.family;const w2=x.measureText(p).width;const W=w1+w2+22,H=20;const col=bg[i]||'#2563eb';
   let px=b.x+6,inside=false;if(px+W>R&&b.x-b.base>W+10){px=b.x-W-6;inside=true}
   x.fillStyle=inside?'rgba(255,255,255,.95)':'#fff';x.shadowColor='rgba(15,23,42,.15)';x.shadowBlur=6;x.shadowOffsetY=1;x.beginPath();x.roundRect(px,b.y-H/2,W,H,10);x.fill();x.shadowColor='transparent';
   x.strokeStyle=col;x.globalAlpha=.35;x.lineWidth=1;x.stroke();x.globalAlpha=1;
   x.font='800 11.5px '+Chart.defaults.font.family;x.fillStyle='#0f172a';x.fillText(v,px+8,b.y+.5);
   x.font='700 10.5px '+Chart.defaults.font.family;x.fillStyle=col;x.fillText(p,px+14+w1,b.y+.5)});x.restore()}};
 
-let pkSel=null,pkMet='sl';const KPA={'Kênh online':'#a5c8fb','Kênh OB Telesale':'#fdc59a','Kênh nhân viên':'#a7e8bd','Kênh điểm bán/ĐUQ':'#cdbffb','Kênh TĐL/chuỗi bán lẻ':'#f7b8d6'};const HX=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)).join(',');
+let pkSel=null,pkMet='sl',knMet='sl';const KPA={'Kênh online':'#a5c8fb','Kênh OB Telesale':'#fdc59a','Kênh nhân viên':'#a7e8bd','Kênh điểm bán/ĐUQ':'#cdbffb','Kênh TĐL/chuỗi bán lẻ':'#f7b8d6'};const HX=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)).join(',');
 function renderPK(){const P=REV.P2||REV.P;if(!P||P.length<2)return;const h=P[0],iP=0,iM=1,iC=2,iG=3,iS=h.findIndex(x=>/^SL$/.test(x)),iD=h.findIndex(x=>/^DT/.test(x));
  const rowsAll=P.slice(1).filter(r=>r[0]&&/^\d{2}\/\d{4}$/.test(r[iM]));if(!rowsAll.length)return;
  const months=[...new Set(rowsAll.map(r=>r[iM]))].sort((a,b)=>(a.slice(3)+a.slice(0,2)).localeCompare(b.slice(3)+b.slice(0,2)));
@@ -759,10 +764,11 @@ function initCollapse(){document.querySelectorAll('.card').forEach(c=>{const h=c
  const sel=h.querySelector('.msel');if(sel)h.insertBefore(b,null);else h.appendChild(b);
  if(CS[cardKey(c)])setCard(c,true,false)})}
 $('pk-m').querySelectorAll('button').forEach(b=>b.onclick=()=>{pkMet=b.dataset.v;$('pk-m').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));renderPK()});$('pk-p').onchange=e=>{pkSel=e.target.value;renderPK()};
+$('kn-m').querySelectorAll('button').forEach(b=>b.onclick=()=>{knMet=b.dataset.v;$('kn-m').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));renderKN()});
 $('colAll').onclick=()=>{document.querySelectorAll('.card:has(>.card-head .cbtn)').forEach(c=>setCard(c,true,true))};
 $('expAll').onclick=()=>{document.querySelectorAll('.card:has(>.card-head .cbtn)').forEach(c=>setCard(c,false,true));setTimeout(resizeCharts,30)};
 async function withExpanded(fn){const was=[...document.querySelectorAll('.card.collapsed')];was.forEach(c=>c.classList.remove('collapsed'));resizeCharts();await new Promise(r=>setTimeout(r,250));try{return await fn()}finally{was.forEach(c=>c.classList.add('collapsed'))}}
-const BUILD='1797222800';
+const BUILD='1797222917';
 let verShown=false;
 async function checkVer(){if(verShown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(j.v&&j.v!==BUILD){verShown=true;verPopup()}}catch(e){}}
 function verPopup(){const el=document.createElement('div');el.id='ver';el.className='ov';el.innerHTML='<div class="pop" role="dialog"><h3>Có phiên bản mới</h3><p>Giao diện dashboard vừa được cập nhật.</p><button id="verok">Tải lại để dùng bản mới</button> <button id="verno" class="ghost">Để sau</button></div>';document.body.appendChild(el);$('verok').onclick=()=>location.reload();$('verno').onclick=()=>el.remove()}
