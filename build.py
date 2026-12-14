@@ -208,9 +208,9 @@ html{scroll-behavior:smooth}.rv-title{display:flex;align-items:baseline;gap:.7re
 .pk-card .pk-sel{border-color:#a5b4fc;box-shadow:0 2px 8px -2px rgba(79,70,229,.25)}.pk-card .pk-sel span{color:#4338ca}
 .pkt td.hc{color:#0f172a;font-weight:700}.pkt td.hc.hi{font-weight:800}
 .pkt td .p{color:#475569!important}
-.pkt .mix{display:flex;height:.42rem;border-radius:9px;overflow:hidden;margin-top:.4rem;background:#e2e8f0;gap:1px}.pkt .mix i{display:block;height:100%;min-width:2px}
+.pkt .mix{display:flex;height:.45rem;border-radius:9px;overflow:hidden;margin-top:.4rem;background:#eef2f7;gap:1px}.pkt .mix i{display:block;height:100%;min-width:2px}
 .pk-legend{display:flex;flex-wrap:wrap;gap:.4rem 1rem;align-items:center;font-size:.74rem;color:#475569;margin:0 0 .6rem}.pk-legend b{color:#312e81}
-.pk-legend .sw{display:inline-block;width:2.2rem;height:.55rem;border-radius:4px;background:linear-gradient(90deg,rgba(79,70,229,.08),rgba(79,70,229,.56));vertical-align:middle;margin:0 .3rem}
+.pk-legend .sw{display:inline-block;width:2.2rem;height:.55rem;border-radius:4px;background:linear-gradient(90deg,rgba(79,70,229,.04),rgba(79,70,229,.24));vertical-align:middle;margin:0 .3rem}
 
 .knt thead th{vertical-align:bottom!important;text-align:center!important;height:3.6rem;padding:.45rem .35rem .6rem!important;line-height:1.2}
 .knt thead th:first-child{text-align:left!important}
@@ -712,7 +712,7 @@ const KNL={id:'knl',
   x.font='800 11.5px '+Chart.defaults.font.family;x.fillStyle='#0f172a';x.fillText(v,px+8,b.y+.5);
   x.font='700 10.5px '+Chart.defaults.font.family;x.fillStyle=col;x.fillText(p,px+14+w1,b.y+.5)});x.restore()}};
 
-let pkSel=null,pkMet='sl';const HX=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)).join(',');
+let pkSel=null,pkMet='sl';const KPA={'Kênh online':'#a5c8fb','Kênh OB Telesale':'#fdc59a','Kênh nhân viên':'#a7e8bd','Kênh điểm bán/ĐUQ':'#cdbffb','Kênh TĐL/chuỗi bán lẻ':'#f7b8d6'};const HX=h=>[1,3,5].map(i=>parseInt(h.substr(i,2),16)).join(',');
 function renderPK(){const P=REV.P2||REV.P;if(!P||P.length<2)return;const h=P[0],iP=0,iM=1,iC=2,iG=3,iS=h.findIndex(x=>/^SL$/.test(x)),iD=h.findIndex(x=>/^DT/.test(x));
  const rowsAll=P.slice(1).filter(r=>r[0]&&/^\d{2}\/\d{4}$/.test(r[iM]));if(!rowsAll.length)return;
  const months=[...new Set(rowsAll.map(r=>r[iM]))].sort((a,b)=>(a.slice(3)+a.slice(0,2)).localeCompare(b.slice(3)+b.slice(0,2)));
@@ -726,8 +726,8 @@ function renderPK(){const P=REV.P2||REV.P;if(!P||P.length<2)return;const h=P[0],
  $('pk-head').innerHTML='<tr><th>Gói</th>'+KGL.map(g=>`<th style="--hc:${KGC[g]}"><span class="dt" style="background:${KGC[g]}"></span><span class="ln">${esc(KGS[g])}</span><span class="sn">${esc(KGX[g])}</span></th>`).join('')+'<th>Tổng</th><th>Kênh bán chính</th></tr>';
  const T=KGL.map(()=>0);rows.forEach(r=>r.a.forEach((v,i)=>T[i]+=v));const TT=T.reduce((a,b)=>a+b,0);
  $('pk-body').innerHTML=rows.map(r=>{const c=Object.entries(chs[r.p]||{}).sort((a,b)=>b[1].v-a[1].v),cs=c.reduce((a,x)=>a+x[1].v,0),tp=c[0];
-  const mix=r.a.map((v,i)=>v?`<i style="width:${v/r.t*100}%;background:${KGC[KGL[i]]}" title="${esc(KGS[KGL[i]])}: ${pct(v,r.t)}"></i>`:'').join('');
-  return `<tr><td class="pk-n">${esc(r.p)}<span class="mix">${mix}</span></td>`+r.a.map((v,i)=>{if(!v)return '<td class="z">0</td>';const sh=v/r.t,al=(0.06+Math.sqrt(sh)*0.5).toFixed(3),rgb=HX(KGC[KGL[i]]);return `<td class="hc${sh>=.5?' hi':''}" style="background:rgba(${rgb},${al})!important">${f(v)}<span class="p">${pct(v,r.t)}</span></td>`}).join('')+`<td>${f(r.t)}</td><td>${tp&&tp[1].v?`<span class="pill" style="--pc:${KGC[tp[1].g]||'#2563eb'}">${esc(tp[0])}</span><small>${pct(tp[1].v,cs)}</small>`:''}</td></tr>`}).join('')+
+  const mix=r.a.map((v,i)=>v?`<i style="width:${v/r.t*100}%;background:${KPA[KGL[i]]}" title="${esc(KGS[KGL[i]])}: ${pct(v,r.t)}"></i>`:'').join('');
+  return `<tr><td class="pk-n">${esc(r.p)}<span class="mix">${mix}</span></td>`+r.a.map((v,i)=>{if(!v)return '<td class="z">0</td>';const sh=v/r.t,al=(0.03+Math.sqrt(sh)*0.2).toFixed(3),rgb=HX(KGC[KGL[i]]);return `<td class="hc${sh>=.5?' hi':''}" style="background:rgba(${rgb},${al})!important">${f(v)}<span class="p">${pct(v,r.t)}</span></td>`}).join('')+`<td>${f(r.t)}</td><td>${tp&&tp[1].v?`<span class="pill" style="--pc:${KGC[tp[1].g]||'#2563eb'}">${esc(tp[0])}</span><small>${pct(tp[1].v,cs)}</small>`:''}</td></tr>`}).join('')+
   `<tr class="tot"><td>Tổng</td>${T.map(v=>`<td>${f(v)}</td>`).join('')}<td>${f(TT)}</td><td></td></tr><tr class="tot kpr"><td><span class="ln">Tỷ trọng</span><span class="sn">Tỷ lệ</span></td>${T.map(v=>`<td>${pct(v,TT)}</td>`).join('')}<td>100%</td><td></td></tr>`}
 
 let selM=null;
