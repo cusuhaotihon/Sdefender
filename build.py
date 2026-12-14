@@ -236,6 +236,32 @@ html{scroll-behavior:smooth}.rv-title{display:flex;align-items:baseline;gap:.7re
 .pk-card .seg{background:#fff3e8;border-color:#f6cfae}.pk-card .seg button{color:#c2410c}.pk-card .seg button.on{color:#fff;background:linear-gradient(180deg,#f59e5b,#ea7a3a);box-shadow:0 4px 12px -2px rgba(234,122,58,.45)}
 .pk-card .pk-sel{border-color:#f6c09a;box-shadow:0 2px 8px -2px rgba(234,122,58,.25)}.pk-card .pk-sel span{color:#c2410c}
 .pk-legend b{color:#9a3412}.pk-legend .sw{background:linear-gradient(90deg,rgba(234,122,58,.05),rgba(234,122,58,.3))}
+
+html.v-rv #prk,html.v-rv #g-pr,html.v-rv #g-dt,html.v-rv .t-pr,html.v-pr #rvk,html.v-pr #g-rv,html.v-pr .t-rv,html.v-rv #jmenu [data-g="g-pr"],html.v-rv #jmenu [data-g="g-dt"],html.v-pr #jmenu [data-g="g-rv"]{display:none!important}
+#sdfStar{position:fixed;right:max(1rem,env(safe-area-inset-right));bottom:max(1rem,env(safe-area-inset-bottom));z-index:90;display:flex;flex-direction:column;align-items:flex-end;gap:.5rem;pointer-events:none}
+html:not(.ok) #sdfStar{display:none}
+#sdfStar>*{pointer-events:auto}
+.st-btn{width:5.2rem;height:5.2rem;border:0;background:none;padding:0;cursor:pointer;filter:drop-shadow(0 8px 14px rgba(232,146,15,.38));animation:stBob 3.2s ease-in-out infinite;-webkit-tap-highlight-color:transparent}
+.st-btn svg{width:100%;height:100%;overflow:visible;transition:transform .25s cubic-bezier(.34,1.56,.64,1)}
+.st-btn:hover svg{transform:rotate(-8deg) scale(1.08)}
+.st-btn.st-pop svg{animation:stPop .45s cubic-bezier(.34,1.56,.64,1)}
+.st-eyes{transform-box:fill-box;transform-origin:center;animation:stBlink 4.2s infinite}
+@keyframes stBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-6px)}}
+@keyframes stBlink{0%,90%,100%{transform:scaleY(1)}93%{transform:scaleY(.1)}96%{transform:scaleY(1)}97.5%{transform:scaleY(.15)}99%{transform:scaleY(1)}}
+@keyframes stPop{0%{transform:scale(1)}35%{transform:scale(.82,1.12)}70%{transform:scale(1.12,.9)}100%{transform:scale(1)}}
+.st-tip{max-width:15rem;background:#fff;color:#7c2d12;font-size:.8rem;font-weight:700;border:1.5px solid #fcd34d;border-radius:1rem 1rem .3rem 1rem;padding:.55rem .8rem;box-shadow:0 10px 24px -8px rgba(245,158,11,.45);opacity:0;transform:translateY(6px);transition:opacity .3s,transform .3s;pointer-events:none!important}
+.st-tip.on{opacity:1;transform:none}
+.st-menu{width:17.5rem;background:#fff;border:1px solid #fde4b0;border-radius:1.1rem;padding:.55rem;box-shadow:0 22px 48px -14px rgba(15,23,42,.35),0 0 0 4px rgba(253,230,138,.25);opacity:0;transform:translateY(10px) scale(.96);transform-origin:bottom right;visibility:hidden;transition:opacity .2s,transform .2s,visibility .2s}
+.st-menu.on{opacity:1;transform:none;visibility:visible}
+.st-h{font-size:.7rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#b45309;padding:.25rem .5rem .45rem}
+.st-menu button{display:flex;align-items:center;gap:.7rem;width:100%;text-align:left;font:inherit;background:transparent;border:1.5px solid transparent;border-radius:.8rem;padding:.55rem .6rem;cursor:pointer;color:#0f172a;transition:background .15s,border-color .15s}
+.st-menu button:hover{background:#fffbeb}
+.st-menu button.on{background:#fff7e0;border-color:#fcd34d}
+.st-menu button.on b::after{content:' ✓';color:#d97706}
+.st-ic{flex:none;width:2.3rem;height:2.3rem;border-radius:.7rem;display:grid;place-items:center;font-size:1.15rem}
+.st-menu b{display:block;font-size:.88rem;font-weight:800}.st-menu small{display:block;font-size:.72rem;color:#64748b;margin-top:.1rem}
+@media(max-width:640px){.st-btn{width:4.4rem;height:4.4rem}.st-menu{width:min(17.5rem,calc(100vw - 2rem))}}
+@media(prefers-reduced-motion:reduce){.st-btn,.st-eyes{animation:none}}
 .stack{display:flex;flex-direction:column;gap:.9rem;min-width:0}
 /* table */
 .tw{overflow-x:auto}
@@ -319,34 +345,12 @@ html:not(.ok) .page{display:none}html.ok #gate{display:none}
   <div class="tb-sync noexp" id="p-sync"><span class="pulse"></span><span id="p-sync-t">Đang đồng bộ dữ liệu nguồn…</span></div>
   </div>
 </div>
-<div class="toolbar noexp"><div class="tabs"><a href="#g-ov" style="--tc:#2563eb"><i></i>Tổng quan</a><a href="#g-pr" style="--tc:#16a34a"><i></i>Tiến độ</a><a href="#g-rv" style="--tc:#ea580c"><i></i>Doanh thu</a><a href="#g-dt" style="--tc:#7c3aed"><i></i>Chi tiết</a></div><div class="tbtns"><button type="button" id="colAll">Thu gọn tất cả</button><button type="button" id="expAll">Mở rộng tất cả</button></div></div>
-<div class="grp-label">Tiến độ công việc</div>
-<div class="kpi-row" id="kpis"></div>
+<div class="toolbar noexp"><div class="tabs"><a href="#g-ov" style="--tc:#2563eb"><i></i>Tổng quan</a><a href="#g-rv" class="t-rv" style="--tc:#ea580c"><i></i>Doanh thu</a><a href="#g-pr" class="t-pr" style="--tc:#16a34a"><i></i>Tiến độ</a><a href="#g-dt" class="t-pr" style="--tc:#7c3aed"><i></i>Chi tiết</a></div><div class="tbtns"><button type="button" id="colAll">Thu gọn tất cả</button><button type="button" id="expAll">Mở rộng tất cả</button></div></div>
 <div id="rvk"><div class="grp-label">Sản lượng &amp; doanh thu <small id="rv-range"></small></div><div class="kpi-row" id="rv-kpis"></div></div>
+<div id="prk"><div class="grp-label">Tiến độ công việc</div>
+<div class="kpi-row" id="kpis"></div></div>
 
-<div class="grid-main">
- <div class="card"><div class="card-head"><div class="card-title"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 11-9-9"/><path d="M21 3v9h-9"/></svg>Trạng thái tổng quan</div></div>
-  <div class="card-body"><div class="donut-wrap"><canvas id="donut"></canvas><div class="donut-center"><div class="donut-pct" id="d-pct"></div><div class="donut-label">Hoàn thành</div></div></div><div class="legend-row" id="d-leg"></div></div></div>
- <div class="card"><div class="card-head"><div class="card-title"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Kết quả đã hoàn thành</div><span class="count" id="c-done"></span></div>
-  <div class="card-body"><div class="task-list" id="done"></div></div></div>
-</div>
 
-</div>
-<div id="g-pr"><div class="grid-2">
- <div class="card"><div class="card-head"><div class="card-title"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Đang triển khai</div><span class="count" id="c-act"></span></div>
-  <div class="card-body"><div class="prog-list" id="prog"></div></div></div>
- <div class="stack">
- <div class="card"><div class="card-head"><div class="card-title"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Tiến độ trung bình theo người phụ trách</div></div>
-  <div class="card-body"><div class="chart-wrap"><canvas id="owners"></canvas></div></div></div>
- <div class="card"><div class="card-head"><div class="card-title"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 4h.01M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg>Vướng mắc / Rủi ro</div><span class="count" id="c-risk"></span></div>
-  <div class="card-body"><div class="tw"><table class="risk-table"><thead><tr><th>Đầu việc</th><th>Vướng mắc</th><th>Phụ trách</th></tr></thead><tbody id="risks"></tbody></table></div></div></div>
-</div></div>
-
-<div style="margin-bottom:.9rem">
- <div class="card"><div class="card-head"><div class="card-title"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Việc cần theo dõi · sắp đến hạn</div><span class="count" id="c-plan"></span></div>
-  <div class="card-body"><div class="plan-list" id="plan"></div>
-  <div class="plan-leg"><span><i class="p-dot p-h"></i>Cao (≤ 7 ngày hoặc trễ)</span><span><i class="p-dot p-m"></i>Trung bình (≤ 14 ngày)</span><span><i class="p-dot p-l"></i>Bình thường</span></div></div></div>
-</div>
 </div>
 <div id="g-rv" style="margin-bottom:.9rem">
  <div class="rv-title"><span>Biểu đồ sản lượng &amp; doanh thu S-Defender</span></div>
@@ -372,12 +376,45 @@ html:not(.ok) .page{display:none}html.ok #gate{display:none}
   <div class="pk-ctl"><div class="seg" id="pk-m" role="tablist"><button type="button" data-v="sl" class="on">📦 Sản lượng</button><button type="button" data-v="dt">💰 Doanh thu</button></div><label class="pk-sel"><span>Kỳ</span><select id="pk-p" aria-label="Kỳ"></select></label></div></div>
   <div class="card-body"><div class="pk-legend" id="pk-ins"></div><div class="knw"><table class="dvt knt pkt"><thead id="pk-head"></thead><tbody id="pk-body"></tbody></table></div></div></div>
 </div>
+<div id="g-pr"><div class="grid-main">
+ <div class="card"><div class="card-head"><div class="card-title"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 11-9-9"/><path d="M21 3v9h-9"/></svg>Trạng thái tổng quan</div></div>
+  <div class="card-body"><div class="donut-wrap"><canvas id="donut"></canvas><div class="donut-center"><div class="donut-pct" id="d-pct"></div><div class="donut-label">Hoàn thành</div></div></div><div class="legend-row" id="d-leg"></div></div></div>
+ <div class="card"><div class="card-head"><div class="card-title"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>Kết quả đã hoàn thành</div><span class="count" id="c-done"></span></div>
+  <div class="card-body"><div class="task-list" id="done"></div></div></div>
+</div>
+<div class="grid-2">
+ <div class="card"><div class="card-head"><div class="card-title"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h4l3-8 4 16 3-8h4"/></svg>Đang triển khai</div><span class="count" id="c-act"></span></div>
+  <div class="card-body"><div class="prog-list" id="prog"></div></div></div>
+ <div class="stack">
+ <div class="card"><div class="card-head"><div class="card-title"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Tiến độ trung bình theo người phụ trách</div></div>
+  <div class="card-body"><div class="chart-wrap"><canvas id="owners"></canvas></div></div></div>
+ <div class="card"><div class="card-head"><div class="card-title"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 9v4m0 4h.01M10.3 3.9L1.8 18a2 2 0 001.7 3h17a2 2 0 001.7-3L13.7 3.9a2 2 0 00-3.4 0z"/></svg>Vướng mắc / Rủi ro</div><span class="count" id="c-risk"></span></div>
+  <div class="card-body"><div class="tw"><table class="risk-table"><thead><tr><th>Đầu việc</th><th>Vướng mắc</th><th>Phụ trách</th></tr></thead><tbody id="risks"></tbody></table></div></div></div>
+</div></div>
+
+<div style="margin-bottom:.9rem">
+ <div class="card"><div class="card-head"><div class="card-title"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></svg>Việc cần theo dõi · sắp đến hạn</div><span class="count" id="c-plan"></span></div>
+  <div class="card-body"><div class="plan-list" id="plan"></div>
+  <div class="plan-leg"><span><i class="p-dot p-h"></i>Cao (≤ 7 ngày hoặc trễ)</span><span><i class="p-dot p-m"></i>Trung bình (≤ 14 ngày)</span><span><i class="p-dot p-l"></i>Bình thường</span></div></div></div>
+</div>
+</div>
 <div id="g-dt"><div class="card" style="margin-bottom:.9rem"><div class="card-head"><div class="card-title"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 5h18M3 12h18M3 19h18"/></svg>Danh sách chi tiết đầu việc</div><div style="display:flex;align-items:center;gap:.6rem"><span class="count" id="c-all"></span><button id="tgd" class="tgbtn" type="button" aria-expanded="false">Hiện</button></div></div><div id="dbody" hidden>
  <div class="tw"><table class="detail"><thead><tr><th>STT</th><th>Đầu việc</th><th>Phụ trách</th><th>Trạng thái</th><th>Tiến độ</th><th>Bắt đầu</th><th>Deadline</th><th>Kết quả / Sản phẩm đầu ra</th></tr></thead><tbody id="all"></tbody></table></div><div class="dcards" id="allm"></div></div></div>
 <div class="note" id="note"></div></div>
 <div class="mark">Made by <b>cusuhao</b></div>
 </div>
 
+<div id="sdfStar" class="noexp"><div class="st-tip" id="st-tip">Chạm vào tớ để chọn chế độ xem nhé! ✨</div>
+<div class="st-menu" id="st-menu" role="menu"><div class="st-h">Chọn chế độ xem</div>
+<button type="button" data-v="rv" role="menuitem"><span class="st-ic" style="background:#fff1e6">💰</span><span><b>Doanh thu &amp; sản lượng</b><small>Chỉ xem số liệu kinh doanh</small></span></button>
+<button type="button" data-v="pr" role="menuitem"><span class="st-ic" style="background:#e9f8ef">📋</span><span><b>Tiến độ công việc</b><small>Chỉ xem đầu việc &amp; tiến độ</small></span></button>
+<button type="button" data-v="all" role="menuitem"><span class="st-ic" style="background:#eef4ff">✨</span><span><b>Xem tất cả</b><small>Doanh thu trước, tiến độ sau</small></span></button></div>
+<button type="button" class="st-btn" id="st-btn" aria-label="Chọn chế độ xem" aria-haspopup="menu"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="stg" cx="42%" cy="38%" r="70%"><stop offset="0" stop-color="#fff8c2"/><stop offset=".45" stop-color="#ffd84a"/><stop offset="1" stop-color="#f6a723"/></radialGradient></defs>
+<g class="st-body"><path d="M50.0 17.0 L66.5 33.3 L87.1 43.9 L76.6 64.7 L72.9 87.6 L50.0 84.0 L27.1 87.6 L23.4 64.7 L12.9 43.9 L33.5 33.3 Z" fill="#e8920f" stroke="#e8920f" stroke-width="19" stroke-linejoin="round"/><path d="M50.0 17.0 L66.5 33.3 L87.1 43.9 L76.6 64.7 L72.9 87.6 L50.0 84.0 L27.1 87.6 L23.4 64.7 L12.9 43.9 L33.5 33.3 Z" fill="url(#stg)" stroke="url(#stg)" stroke-width="14" stroke-linejoin="round"/>
+<ellipse cx="40" cy="44" rx="9" ry="5" fill="#fff" opacity=".55" transform="rotate(-25 40 44)"/>
+<ellipse cx="33.5" cy="65.5" rx="5.6" ry="3.4" fill="#ff8fab" opacity=".6"/><ellipse cx="66.5" cy="65.5" rx="5.6" ry="3.4" fill="#ff8fab" opacity=".6"/>
+<g class="st-eyes"><ellipse cx="41.5" cy="57" rx="4.8" ry="6.4" fill="#3a2414"/><ellipse cx="58.5" cy="57" rx="4.8" ry="6.4" fill="#3a2414"/><circle cx="43.3" cy="54.2" r="2" fill="#fff"/><circle cx="60.3" cy="54.2" r="2" fill="#fff"/><circle cx="40.4" cy="59.6" r=".9" fill="#fff" opacity=".8"/><circle cx="57.4" cy="59.6" r=".9" fill="#fff" opacity=".8"/></g>
+<path d="M46 66.5 Q50 70.5 54 66.5" fill="none" stroke="#3a2414" stroke-width="2.2" stroke-linecap="round"/></g></svg></button></div>
 <script>
 let D=__DATA__;
 let REV=__REV__;
@@ -821,6 +858,17 @@ render();renderRev();initCollapse();check();checkVer();chkRev();setInterval(chec
  f.onsubmit=async e=>{e.preventDefault();const v=norm(document.getElementById('gans').value);let ok=false;try{ok=(await sha('sdf-gate|'+v))===H}catch(x){}
   if(ok){try{localStorage.setItem('sd_gate_v1',H)}catch(x){}document.documentElement.classList.add('ok');setTimeout(()=>{try{render();renderRev();resizeCharts()}catch(x){}},30)}
   else{const b=f;b.classList.remove('shake');void b.offsetWidth;b.classList.add('shake');document.getElementById('gerr').textContent='Chưa đúng, vui lòng thử lại.';document.getElementById('gans').select()}};
+})();
+
+(function(){const H=document.documentElement,K='sd_view_v1',menu=$('st-menu'),btn=$('st-btn'),tip=$('st-tip');if(!btn)return;
+ const set=(v,scroll)=>{H.classList.remove('v-rv','v-pr');if(v==='rv'||v==='pr')H.classList.add('v-'+v);menu.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));try{localStorage.setItem(K,v)}catch(e){}
+  setTimeout(()=>{try{resizeCharts()}catch(e){}},60);if(scroll)window.scrollTo({top:0,behavior:'smooth'})};
+ let v='all';try{v=localStorage.getItem(K)||'all'}catch(e){}set(v);
+ btn.onclick=e=>{e.stopPropagation();btn.classList.remove('st-pop');void btn.offsetWidth;btn.classList.add('st-pop');tip.classList.remove('on');menu.classList.toggle('on')};
+ menu.querySelectorAll('button').forEach(b=>b.onclick=e=>{e.stopPropagation();set(b.dataset.v,true);menu.classList.remove('on')});
+ document.addEventListener('click',e=>{if(!menu.contains(e.target))menu.classList.remove('on')});
+ document.addEventListener('keydown',e=>{if(e.key==='Escape')menu.classList.remove('on')});
+ try{if(!localStorage.getItem('sd_star_tip')){setTimeout(()=>{if(H.classList.contains('ok')){tip.classList.add('on');setTimeout(()=>tip.classList.remove('on'),5000);localStorage.setItem('sd_star_tip','1')}},1800)}}catch(e){}
 })();
 </script></body></html>'''
 import time
