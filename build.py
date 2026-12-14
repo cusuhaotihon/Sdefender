@@ -868,7 +868,7 @@ render();renderRev();initCollapse();check();checkVer();chkRev();setInterval(chec
  menu.querySelectorAll('button').forEach(b=>b.onclick=e=>{e.stopPropagation();set(b.dataset.v,true);menu.classList.remove('on')});
  document.addEventListener('click',e=>{if(!menu.contains(e.target))menu.classList.remove('on')});
  document.addEventListener('keydown',e=>{if(e.key==='Escape')menu.classList.remove('on')});
- try{if(!localStorage.getItem('sd_star_tip')){setTimeout(()=>{if(H.classList.contains('ok')){tip.classList.add('on');setTimeout(()=>tip.classList.remove('on'),5000);localStorage.setItem('sd_star_tip','1')}},1800)}}catch(e){}
+ const showTip=()=>{if(!H.classList.contains('ok'))return setTimeout(showTip,800);if(menu.classList.contains('on'))return;tip.classList.add('on');setTimeout(()=>tip.classList.remove('on'),5000)};setTimeout(showTip,1500);
 })();
 </script></body></html>'''
 import time
