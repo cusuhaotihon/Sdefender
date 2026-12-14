@@ -306,11 +306,15 @@ html:not(.ok) #sdfStar{display:none}
 .pvt td:nth-last-child(2){font-weight:800;color:#065f46;background:#effaf4!important}
 .pvt td.pv-s{text-align:left!important}.pvt td.pv-s .bar2{display:inline-block;height:.45rem;border-radius:9px;background:linear-gradient(90deg,#6ee7b7,#059669);vertical-align:middle;margin-left:.4rem}
 .pvt tbody tr:hover td{background:#e6f7ef!important}.pvt td.pv-n .sn,.pvt tr.tot .sn{display:none}.pvt td:last-child{background:#fff!important;color:#065f46!important}.pv-card .pk-legend b{color:#047857}
-.pvt tr.tot td{background:linear-gradient(180deg,#effaf4,#dcf3e7)!important;color:#065f46!important;border-top:2px solid #86d9b4!important}
+.pvt tr.tot td,.pvt tfoot td{background:linear-gradient(180deg,#effaf4,#dcf3e7)!important;color:#065f46!important;border-top:2px solid #86d9b4!important}
 .pvt th:first-child,.pvt td:first-child{width:3rem}.pvt th:nth-child(2),.pvt td:nth-child(2){width:11rem}.pvt th:last-child,.pvt td:last-child{width:11rem}
-.pv-more{font:inherit;font-size:.82rem;font-weight:700;color:#047857;background:#ecfdf5;border:1.5px solid #a7f3d0;border-radius:999px;padding:.45rem 1.1rem;cursor:pointer}.pv-more:hover{background:#d1fae5}
+.pvw{max-height:34rem;overflow-x:hidden!important;overflow-y:auto!important;overscroll-behavior:contain;border-radius:12px;scrollbar-width:thin;scrollbar-color:#6ee7b7 #ecfdf5;-webkit-overflow-scrolling:touch}
+.pvw::-webkit-scrollbar{width:8px}.pvw::-webkit-scrollbar-track{background:#ecfdf5;border-radius:9px}.pvw::-webkit-scrollbar-thumb{background:linear-gradient(180deg,#a7f3d0,#34d399);border-radius:9px}
+.pvw .pvt{border-collapse:separate!important;border-spacing:0;overflow:visible!important}.pvw .pvt thead th{position:sticky;top:0;z-index:2}.pvw .pvt tfoot td{position:sticky;bottom:0;z-index:2}
+.pv-hint{text-align:center;font-size:.72rem;font-weight:600;color:#059669;margin-top:.45rem;opacity:.85}
+html.noanim .pvw{max-height:none!important;overflow:visible!important}html.noanim .pv-hint{display:none}
 .pv-card .pk-sel{border-color:#86d9b4}.pv-card .pk-sel span{color:#047857}
-@media(max-width:640px){.pvt th,.pvt td{padding-left:.12rem!important;padding-right:.12rem!important}.pvt thead th{font-size:.52rem!important}.pvt th:nth-child(3),.pvt td:nth-child(3){width:3.1rem}.pvt th:nth-child(2),.pvt td:nth-child(2){width:2.4rem}.pvt td.pv-n small,.pvt td.pv-n .ln{display:none}.pvt td.pv-n .sn,.pvt tr.tot .sn{display:inline}.pvt tr.tot .ln{display:none}.pvt th:nth-last-child(2),.pvt td:nth-last-child(2){width:3.2rem}.pvt td.pv-r{font-size:.6rem!important}.pvt th:last-child,.pvt td:last-child{display:none}.pvt th:first-child,.pvt td:first-child{width:1.35rem}.pvt td{font-size:.64rem!important}}
+@media(max-width:640px){.pvt th,.pvt td{padding-left:.12rem!important;padding-right:.12rem!important}.pvt thead th{font-size:.52rem!important}.pvt th:nth-child(3),.pvt td:nth-child(3){width:3.1rem}.pvt th:nth-child(2),.pvt td:nth-child(2){width:2.4rem}.pvt td.pv-n small,.pvt td.pv-n .ln{display:none}.pvt td.pv-n .sn,.pvt tr.tot .sn{display:inline}.pvt tr.tot .ln{display:none}.pvt th:nth-last-child(2),.pvt td:nth-last-child(2){width:3.2rem}.pvt td.pv-r{font-size:.6rem!important}.pvt th:last-child,.pvt td:last-child{display:none}.pvt th:first-child,.pvt td:first-child{width:1.35rem}.pvt td{font-size:.64rem!important}.pvt th:nth-child(2),.pvt td:nth-child(2){width:2.15rem}.pvt th:first-child,.pvt td:first-child{width:1.15rem}.pvw .pvt tfoot td{font-size:.56rem!important;letter-spacing:-.03em;text-overflow:clip!important}.pvt thead th{text-overflow:clip!important}}
 .stack{display:flex;flex-direction:column;gap:.9rem;min-width:0}
 /* table */
 .tw{overflow-x:auto}
@@ -435,8 +439,8 @@ html:not(.ok) .page{display:none}html.ok #gate{display:none}
   <div class="card-body"><div class="pk-legend" id="pk-ins"></div><div class="knw"><table class="dvt knt pkt"><thead id="pk-head"></thead><tbody id="pk-body"></tbody></table></div></div></div>
  <div class="card pv-card" style="margin-top:.9rem"><div class="card-head"><div class="card-title">Sản lượng gói theo tỉnh</div>
   <div class="pk-ctl pv-ctl"><label class="pk-sel"><span>Kỳ</span><select id="pv-per" aria-label="Kỳ"></select></label></div></div>
-  <div class="card-body"><div class="pk-legend" id="pv-ins"></div><div class="knw"><table class="dvt knt pvt"><thead id="pv-head"></thead><tbody id="pv-body"></tbody></table></div>
-  <div style="text-align:center;margin-top:.7rem"><button type="button" class="pv-more" id="pv-more">Hiện tất cả tỉnh ▾</button></div></div></div>
+  <div class="card-body"><div class="pk-legend" id="pv-ins"></div><div class="knw pvw" id="pv-wrap"><table class="dvt knt pvt"><thead id="pv-head"></thead><tbody id="pv-body"></tbody><tfoot id="pv-foot"></tfoot></table></div>
+  <div class="pv-hint" id="pv-hint">↕ Lướt trong bảng để xem đủ các tỉnh</div></div></div>
 </div>
 <div id="g-pr"><div class="grid-main">
  <div class="card"><div class="card-head"><div class="card-title"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 11-9-9"/><path d="M21 3v9h-9"/></svg>Trạng thái tổng quan</div></div>
@@ -874,19 +878,18 @@ function renderPK(){const P=REV.P2||REV.P;if(!P||P.length<2)return;const h=P[0],
   `<tr class="tot"><td>Tổng</td>${T.map(v=>`<td>${f(v)}</td>`).join('')}<td>${f(TT)}</td><td></td></tr><tr class="tot kpr"><td><span class="ln">Tỷ trọng</span><span class="sn">Tỷ lệ</span></td>${T.map(v=>`<td>${pct(v,TT)}</td>`).join('')}<td>100%</td><td></td></tr>`}
 
 const PVN={AGG:'An Giang',BNH:'Bắc Ninh',CBG:'Cao Bằng',CMU:'Cà Mau',CTO:'Cần Thơ',DBN:'Điện Biên',DLC:'Đắk Lắk',DNG:'Đà Nẵng',DNI:'Đồng Nai',DTP:'Đồng Tháp',GLI:'Gia Lai',HCM:'TP. Hồ Chí Minh',HNI:'Hà Nội',HPG:'Hải Phòng',HTH:'Hà Tĩnh',HUE:'Huế',HYN:'Hưng Yên',KHA:'Khánh Hòa',LCI:'Lào Cai',LCU:'Lai Châu',LDG:'Lâm Đồng',LSN:'Lạng Sơn',NAN:'Nghệ An',NBH:'Ninh Bình',PTO:'Phú Thọ',QNH:'Quảng Ninh',QNI:'Quảng Ngãi',QTI:'Quảng Trị',SLA:'Sơn La',THA:'Thanh Hóa',TNH:'Tây Ninh',TNN:'Thái Nguyên',TQG:'Tuyên Quang',VLG:'Vĩnh Long'};
-let pvSel='all',pvAll=false;
-function renderPV(){const PP=REV.PP;if(!PP||PP.length<2||!$('pv-body'))return;const h=PP[0],pc0=h.slice(2,-1),FM=['SDE10','SDE125','SCAM99','SDE35','Khác'],FL={SDE10:'SDE10',SDE125:'SDE125 (+6M/12M)',SCAM99:'SCAM99 (+6M/12M)',SDE35:'SDE35','Khác':'VCLOUD'},FS={SDE10:'SDE10',SDE125:'S125',SCAM99:'SCAM',SDE35:'S35','Khác':'VCL'},FC={SDE10:'#3b82f6',SDE125:'#10b981',SCAM99:'#f59e0b',SDE35:'#8b5cf6','Khác':'#94a3b8'};
+let pvSel='all';
+function renderPV(){const PP=REV.PP;if(!PP||PP.length<2||!$('pv-body'))return;const h=PP[0],pc0=h.slice(2,-1),FM=['SDE10','SDE125','SCAM99','SDE35','Khác','MP'],FL={SDE10:'SDE10',SDE125:'SDE125 (+6M/12M)',SCAM99:'SCAM99 (+6M/12M)',SDE35:'SDE35','Khác':'VCLOUD',MP:'Miễn phí (SCAF+SDRF)'},FS={SDE10:'SDE10',SDE125:'S125',SCAM99:'SCAM',SDE35:'S35','Khác':'VCL',MP:'MP'},FC={SDE10:'#3b82f6',SDE125:'#10b981',SCAM99:'#f59e0b',SDE35:'#8b5cf6','Khác':'#94a3b8',MP:'#ec4899'},PF=pk=>/^(SCAF|SDRF)$/i.test(String(pk).trim())?'MP':FAM(pk);
  const rows=PP.slice(1).filter(r=>r[0]&&/^\d{2}\/\d{4}$/.test(r[1]));const ms=[...new Set(rows.map(r=>r[1]))].sort((a,b)=>MK(a).localeCompare(MK(b)));
  const ps=$('pv-per');if(pvSel!=='all'&&!ms.includes(pvSel))pvSel='all';ps.innerHTML='<option value="all">Lũy kế T'+parseInt(ms[0])+'–T'+parseInt(ms[ms.length-1])+'</option>'+ms.slice().reverse().map(m=>`<option value="${m}">Tháng ${m}</option>`).join('');ps.value=pvSel;
- const agg={};rows.forEach(r=>{if(pvSel!=='all'&&r[1]!==pvSel)return;const a=agg[r[0]]||(agg[r[0]]=FM.map(()=>0));pc0.forEach((pk,k)=>{a[FM.indexOf(FAM(pk))]+=(+r[2+k]||0)})});
+ const agg={};rows.forEach(r=>{if(pvSel!=='all'&&r[1]!==pvSel)return;const a=agg[r[0]]||(agg[r[0]]=FM.map(()=>0));pc0.forEach((pk,k)=>{a[FM.indexOf(PF(pk))]+=(+r[2+k]||0)})});
  const L=Object.entries(agg).map(([p,a])=>({p,a,t:a.reduce((x,y)=>x+y,0)})).filter(x=>x.t>0).sort((x,y)=>y.t-x.t),T=FM.map((_,i)=>L.reduce((s,x)=>s+x.a[i],0)),TT=T.reduce((a,b)=>a+b,0),cols=FM.map((_,i)=>i).filter(i=>T[i]>0),mx=L.length?L[0].t:1,cm=cols.map(i=>Math.max(...L.map(x=>x.a[i]))||1);
  $('pv-head').innerHTML='<tr><th>#</th><th>Tỉnh</th>'+cols.map(i=>`<th style="--hc:${FC[FM[i]]}"><span class="dt" style="background:${FC[FM[i]]}"></span><span class="ln">${FL[FM[i]]}</span><span class="sn">${FS[FM[i]]}</span></th>`).join('')+'<th>Tổng</th><th>Tỷ trọng</th></tr>';
- const med=['🥇','🥈','🥉'],show=pvAll?L:L.slice(0,10);
- $('pv-body').innerHTML=show.map((x,k)=>`<tr><td class="pv-r">${med[k]||k+1}</td><td class="pv-n"><span class="ln">${esc(PVN[x.p]||x.p)}</span><span class="sn">${esc(x.p)}</span><small>${esc(x.p)}</small></td>`+cols.map((i,ci)=>{const v=x.a[i];if(!v)return '<td class="z">0</td>';const rgb=HX(FC[FM[i]]),al=(0.04+Math.sqrt(v/cm[ci])*0.26).toFixed(3);return `<td style="background:rgba(${rgb},${al})!important">${nf(v)}</td>`}).join('')+`<td>${nf(x.t)}</td><td class="pv-s">${pct(x.t,TT)}<span class="bar2" style="width:${Math.max(3,x.t/mx*80)}px"></span></td></tr>`).join('')+
-  `<tr class="tot"><td></td><td><span class="ln">Tổng ${L.length} tỉnh</span><span class="sn">Tổng</span></td>${cols.map(i=>`<td>${nf(T[i])}</td>`).join('')}<td>${nf(TT)}</td><td>100%</td></tr>`;
- $('pv-more').style.display=L.length>10?'':'none';$('pv-more').textContent=pvAll?'Thu gọn top 10 ▴':'Hiện tất cả '+L.length+' tỉnh ▾';
+ const med=['🥇','🥈','🥉'],show=L;
+ $('pv-body').innerHTML=show.map((x,k)=>`<tr><td class="pv-r">${med[k]||k+1}</td><td class="pv-n"><span class="ln">${esc(PVN[x.p]||x.p)}</span><span class="sn">${esc(x.p)}</span><small>${esc(x.p)}</small></td>`+cols.map((i,ci)=>{const v=x.a[i];if(!v)return '<td class="z">0</td>';const rgb=HX(FC[FM[i]]),al=(0.04+Math.sqrt(v/cm[ci])*0.26).toFixed(3);return `<td style="background:rgba(${rgb},${al})!important">${nf(v)}</td>`}).join('')+`<td>${nf(x.t)}</td><td class="pv-s">${pct(x.t,TT)}<span class="bar2" style="width:${Math.max(3,x.t/mx*80)}px"></span></td></tr>`).join('');
+ $('pv-foot').innerHTML=`<tr class="tot"><td></td><td><span class="ln">Tổng ${L.length} tỉnh</span><span class="sn">Tổng</span></td>${cols.map(i=>`<td>${nf(T[i])}</td>`).join('')}<td>${nf(TT)}</td><td>100%</td></tr>`;
  const t3=L.slice(0,3).reduce((s,x)=>s+x.t,0),top=L[0];
- $('pv-ins').innerHTML=top?`<span>Dẫn đầu: <b>${esc(PVN[top.p]||top.p)}</b> (${nf(top.t)} gói · ${pct(top.t,TT)})</span><span>Top 3 tỉnh chiếm <b>${pct(t3,TT)}</b></span><span>SDE10 chiếm <b>${pct(T[0],TT)}</b> sản lượng</span>`:''}
+ $('pv-ins').innerHTML=top?`<span>Dẫn đầu: <b>${esc(PVN[top.p]||top.p)}</b> (${nf(top.t)} gói · ${pct(top.t,TT)})</span><span>Top 3 tỉnh chiếm <b>${pct(t3,TT)}</b></span><span>SDE10 chiếm <b>${pct(T[0],TT)}</b> sản lượng</span>${T[5]?`<span>Gói miễn phí: <b>${nf(T[5])}</b></span>`:''}`:''}
 
 let selM=null;
 function renderTop(){const Mx=REV.M;if(!Mx||Mx.length<3)return;const h=Mx[0],cols=h.map((x,i)=>({i,m:(String(x).match(/(\d{2}\/\d{4})/)||[])[1],lk:/lũy/i.test(x)})).filter(c=>c.m||c.lk);
@@ -921,7 +924,7 @@ function initCollapse(){document.querySelectorAll('.card').forEach(c=>{const h=c
 $('pk-m').querySelectorAll('button').forEach(b=>b.onclick=()=>{pkMet=b.dataset.v;$('pk-m').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));renderPK()});$('pk-p').onchange=e=>{pkSel=e.target.value;pkWk='all';renderPK()};$('pk-wk').onchange=e=>{pkWk=e.target.value;renderPK()};
 $('kn-m').querySelectorAll('button').forEach(b=>b.onclick=()=>{knMet=b.dataset.v;$('kn-m').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));renderKN()});
 $('dv-per').onchange=e=>{dvSel=e.target.value;dvWk='all';renderDV()};$('dv-wk').onchange=e=>{dvWk=e.target.value;renderDV()};
-$('pv-per').onchange=e=>{pvSel=e.target.value;renderPV()};$('pv-more').onclick=()=>{pvAll=!pvAll;renderPV()};
+$('pv-per').onchange=e=>{pvSel=e.target.value;renderPV()};
 $('colAll').onclick=()=>{document.querySelectorAll('.card:has(>.card-head .cbtn)').forEach(c=>setCard(c,true,true))};
 $('expAll').onclick=()=>{document.querySelectorAll('.card:has(>.card-head .cbtn)').forEach(c=>setCard(c,false,true));setTimeout(resizeCharts,30)};
 async function withExpanded(fn){const was=[...document.querySelectorAll('.card.collapsed')];was.forEach(c=>c.classList.remove('collapsed'));resizeCharts();await new Promise(r=>setTimeout(r,250));try{return await fn()}finally{was.forEach(c=>c.classList.add('collapsed'))}}
