@@ -854,7 +854,7 @@ $('kn-m').querySelectorAll('button').forEach(b=>b.onclick=()=>{knMet=b.dataset.v
 $('colAll').onclick=()=>{document.querySelectorAll('.card:has(>.card-head .cbtn)').forEach(c=>setCard(c,true,true))};
 $('expAll').onclick=()=>{document.querySelectorAll('.card:has(>.card-head .cbtn)').forEach(c=>setCard(c,false,true));setTimeout(resizeCharts,30)};
 async function withExpanded(fn){const was=[...document.querySelectorAll('.card.collapsed')];was.forEach(c=>c.classList.remove('collapsed'));resizeCharts();await new Promise(r=>setTimeout(r,250));try{return await fn()}finally{was.forEach(c=>c.classList.add('collapsed'))}}
-const BUILD='1797232688';
+const BUILD='1797233064';
 let verShown=false;
 async function checkVer(){if(verShown)return;try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const j=await r.json();if(j.v&&j.v!==BUILD){verShown=true;verPopup()}}catch(e){}}
 function verPopup(){const el=document.createElement('div');el.id='ver';el.className='ov';el.innerHTML='<div class="pop" role="dialog"><h3>Có phiên bản mới</h3><p>Giao diện dashboard vừa được cập nhật.</p><button id="verok">Tải lại để dùng bản mới</button> <button id="verno" class="ghost">Để sau</button></div>';document.body.appendChild(el);$('verok').onclick=()=>location.reload();$('verno').onclick=()=>el.remove()}
@@ -906,16 +906,16 @@ render();renderRev();initCollapse();check();checkVer();chkRev();setInterval(chec
 (function(){const cv=document.createElement('canvas');cv.id='bgfx';cv.setAttribute('aria-hidden','true');document.body.prepend(cv);
  const ctx=cv.getContext('2d'),page=document.querySelector('.page'),RM=matchMedia('(prefers-reduced-motion: reduce)');
  const PAL=['#60a5fa','#818cf8','#a78bfa','#f472b6','#34d399','#fbbf24','#38bdf8'],EMO=['📈','✨','💰','⭐','📊','💎','🎯'],CH='0123456789%₫+↑▲.,';
- let W=0,H=0,dpr=1,cols=[],sp=[],em=[],zones=[],run=false,last=0;
+ let FULL=false,W=0,H=0,dpr=1,cols=[],sp=[],em=[],zones=[],run=false,last=0;
  const rnd=(a,b)=>a+Math.random()*(b-a),pick=a=>a[Math.floor(Math.random()*a.length)];
  function setup(){dpr=Math.min(2,devicePixelRatio||1);W=innerWidth;H=innerHeight;cv.width=W*dpr;cv.height=H*dpr;ctx.setTransform(dpr,0,0,dpr,0,0);
   const r=page.getBoundingClientRect(),L=r.left-18,R=r.right+18;zones=[];if(L>70)zones.push([8,L]);if(W-R>70)zones.push([R,W-8]);
-  run=zones.length>0&&!RM.matches;cv.classList.toggle('on',run);cols=[];sp=[];em=[];if(!run)return;
-  zones.forEach(([a,b])=>{for(let x=a+12;x<b-8;x+=26){cols.push(mk(x,true))}const n=Math.round((b-a)*H/16000);for(let i=0;i<n;i++)sp.push({x:rnd(a+6,b-6),y:rnd(0,H),r:rnd(2,4.5),p:rnd(0,6.28),s:rnd(.6,1.6),c:pick(PAL)});const m=Math.max(2,Math.round((b-a)*H/60000));for(let i=0;i<m;i++)em.push({x:rnd(a+20,b-20),y:rnd(0,H),v:rnd(10,22),e:pick(EMO),w:rnd(0,6.28),z:rnd(18,26)})})}
+  FULL=!zones.length;if(FULL)zones=[[0,W]];run=!RM.matches;cv.classList.toggle('on',run);cols=[];sp=[];em=[];if(!run)return;
+  zones.forEach(([a,b])=>{for(let x=a+12;x<b-8;x+=(FULL?38:26)){cols.push(mk(x,true))}const n=Math.round((b-a)*H/16000);for(let i=0;i<n;i++)sp.push({x:rnd(a+6,b-6),y:rnd(0,H),r:rnd(2,4.5),p:rnd(0,6.28),s:rnd(.6,1.6),c:pick(PAL)});const m=FULL?Math.max(2,Math.round((b-a)*H/140000)):Math.max(2,Math.round((b-a)*H/60000));for(let i=0;i<m;i++)em.push({x:rnd(a+20,b-20),y:rnd(0,H),v:rnd(10,22),e:pick(EMO),w:rnd(0,6.28),z:rnd(18,26)})})}
  function mk(x,init){const n=Math.floor(rnd(6,14));return{x,y:init?rnd(-H,H):rnd(-260,-40),v:rnd(22,55),c:pick(PAL),s:Math.round(rnd(12,17)),ch:Array.from({length:n},()=>pick(CH)),t:0}}
  function star(x,y,r){ctx.beginPath();for(let i=0;i<8;i++){const a=i*Math.PI/4,rr=i%2?r*.38:r;ctx.lineTo(x+Math.cos(a)*rr,y+Math.sin(a)*rr)}ctx.closePath();ctx.fill()}
  function frame(t){requestAnimationFrame(frame);if(!run||document.hidden)return;if(t-last<33)return;const dt=Math.min(.1,(t-last)/1000);last=t;
-  ctx.clearRect(0,0,W,H);ctx.textAlign='center';ctx.textBaseline='middle';
+  ctx.clearRect(0,0,W,H);cv.style.opacity=FULL?.55:1;ctx.textAlign='center';ctx.textBaseline='middle';
   cols.forEach((c,ci)=>{c.y+=c.v*dt;c.t+=dt;if(c.t>.35){c.t=0;c.ch[Math.floor(Math.random()*c.ch.length)]=pick(CH)}
    ctx.font='700 '+c.s+'px ui-monospace,SFMono-Regular,Menlo,monospace';const step=c.s+5;
    for(let i=0;i<c.ch.length;i++){const y=c.y-i*step;if(y<-20||y>H+20)continue;ctx.globalAlpha=i===0?.95:Math.max(0,.62-i*.045);ctx.fillStyle=c.c;if(i===0){ctx.shadowColor=c.c;ctx.shadowBlur=10}ctx.fillText(c.ch[i],c.x,y);ctx.shadowBlur=0}
