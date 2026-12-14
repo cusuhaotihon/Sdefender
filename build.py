@@ -731,3 +731,53 @@ B=str(int(time.time()))
 open('index.html','w').write(html.replace('__DATA__',json.dumps(data,ensure_ascii=False)).replace('__REV__',json.dumps(json.load(open('rev.json')),ensure_ascii=False)).replace('__BUILD__',B))
 json.dump({'v':B},open('version.json','w'))
 
+
+# ---------- BẢN THỬ: bảng chi tiết kênh theo gói (preview.html) ----------
+import os
+if os.path.exists('pk_preview.json'):
+    _PK=open('pk_preview.json').read()
+    _card='''
+ <div class="card pk-card" style="margin-top:.9rem"><div class="card-head"><div class="card-title">Chi tiết kênh bán theo gói</div>
+  <div class="pk-ctl"><select id="pk-m" class="msel" aria-label="Chỉ số"><option value="sl">Sản lượng</option><option value="dt">Doanh thu</option></select><select id="pk-p" class="msel" aria-label="Kỳ"></select></div></div>
+  <div class="card-body"><div class="knw"><table class="dvt knt pkt"><thead id="pk-head"></thead><tbody id="pk-body"></tbody></table></div></div></div>'''
+    _css=r'''<style>
+.pv-banner{display:flex;align-items:center;gap:.6rem;flex-wrap:wrap;font-size:.82rem;color:#7c2d12;background:#fff7ed;border:1px dashed #fdba74;border-radius:.7rem;padding:.5rem .85rem;margin-bottom:.9rem}.pv-banner a{color:#1d4ed8;font-weight:700;text-decoration:none}
+#g-rv .card:has(#pk-body){--cc:#0f766e;--cr:15,118,110}
+.pk-ctl{display:flex;gap:.4rem;margin-left:auto}
+.pkt th:first-child,.pkt td:first-child{width:13.5rem;text-align:left}
+.pkt th:last-child,.pkt td:last-child{width:11.5rem;text-align:left!important}
+.pkt td:nth-last-child(2){font-weight:800;color:#0e7490;background:#ecfeff!important}
+.pkt td:last-child{background:#fff!important;color:#334155!important;font-weight:600;font-size:.74rem}
+.pkt td .p{display:block;font-size:.66rem;font-weight:600;color:#94a3b8;margin-top:.05rem}
+.pkt td .pill{display:inline-block;max-width:100%;overflow:hidden;text-overflow:ellipsis;vertical-align:middle;border-radius:999px;padding:.12rem .5rem;font-weight:700;font-size:.7rem;color:#fff;background:var(--pc)}
+.pkt td .pill+small{margin-left:.3rem;color:#64748b;font-weight:700}
+.pkt td.pk-n{font-weight:800;color:#0e7490;background:#f0fafc!important;white-space:normal!important;word-break:break-all;font-size:.76rem}
+.pkt td.pk-n small{display:block;font-weight:600;color:#64748b;font-size:.64rem}
+@media(max-width:640px){.pkt th:last-child,.pkt td:last-child{display:none}.pkt td .p{display:none}.pkt th:first-child,.pkt td:first-child{width:4.7rem}.pkt td{font-size:.64rem!important;padding-left:.15rem!important;padding-right:.2rem!important}.pkt th:nth-child(7),.pkt td:nth-child(7){width:auto}.pkt th:nth-child(2),.pkt td:nth-child(2),.pkt th:nth-last-child(2),.pkt td:nth-last-child(2){width:3.4rem}.pkt td.pk-n{font-size:.58rem!important}.pk-ctl{margin-left:0;width:100%}.pk-ctl .msel{flex:1}.card-head:has(.pk-ctl){flex-wrap:wrap}}
+</style>
+'''
+    _js=r'''<script>
+const PK=__PK__;
+(function(){const G=PK.G,GC=['#2563eb','#ea580c','#16a34a','#7c3aed','#db2777','#94a3b8'],GS=['Online','OB Telesale','Nhân viên','Điểm bán/ĐUQ','TĐL/chuỗi','Chưa xác định'],GX=['Online','OB','NV','ĐB','TĐL','KXĐ'];
+ const months=[...new Set(PK.rows.map(r=>r[1]))];const ps=$('pk-p');ps.innerHTML='<option value="all">Lũy kế T'+parseInt(months[0])+'–T'+parseInt(months[months.length-1])+'</option>'+months.slice().reverse().map(m=>`<option value="${m}">Tháng ${m}</option>`).join('');
+ const chColor=c=>/OB|CCOS/.test(c)?'#ea580c':/Employee|CCBS|OneBSS/.test(c)?'#16a34a':/Digishop$|^App Digishop|Service Sale \(/.test(c)?'#7c3aed':/API/.test(c)?'#db2777':'#2563eb';
+ function draw(){const met=$('pk-m').value,per=$('pk-p').value,off=met==='sl'?2:8;
+  const agg={};PK.rows.forEach(r=>{if(per!=='all'&&r[1]!==per)return;const a=agg[r[0]]||(agg[r[0]]=[0,0,0,0,0,0]);for(let i=0;i<6;i++)a[i]+=r[off+i]});
+  const rows=Object.entries(agg).map(([p,a])=>({p,a,t:a.reduce((x,y)=>x+y,0)})).filter(x=>x.t>0).sort((x,y)=>y.t-x.t);
+  const cols=[0,1,2,3,4,5].filter(i=>i<5||rows.some(r=>r.a[5]));const f=met==='sl'?nf:fm;
+  $('pk-head').innerHTML='<tr><th>Gói</th>'+cols.map(i=>`<th style="--hc:${GC[i]}"><span class="dt" style="background:${GC[i]}"></span><span class="ln">${GS[i]}</span><span class="sn">${GX[i]}</span></th>`).join('')+'<th>Tổng</th><th>Kênh bán chính</th></tr>';
+  const T=[0,0,0,0,0,0];rows.forEach(r=>r.a.forEach((v,i)=>T[i]+=v));const TT=T.reduce((a,b)=>a+b,0);
+  $('pk-body').innerHTML=rows.map(r=>{const tp=PK.top[r.p];return `<tr><td class="pk-n">${esc(r.p)}</td>`+cols.map(i=>{const v=r.a[i];return v?`<td>${f(v)}<span class="p">${pct(v,r.t)}</span></td>`:'<td class="z">0</td>'}).join('')+`<td>${f(r.t)}</td><td>${tp?`<span class="pill" style="--pc:${chColor(tp[0])}">${esc(tp[0])}</span><small>${pct(tp[1],1)}</small>`:'<span style="color:#94a3b8">Không có dữ liệu kênh</span>'}</td></tr>`}).join('')+
+   `<tr class="tot"><td>Tổng</td>${cols.map(i=>`<td>${f(T[i])}</td>`).join('')}<td>${f(TT)}</td><td></td></tr><tr class="tot kpr"><td><span class="ln">Tỷ trọng</span><span class="sn">Tỷ lệ</span></td>${cols.map(i=>`<td>${pct(T[i],TT)}</td>`).join('')}<td>100%</td><td></td></tr>`}
+ $('pk-m').onchange=draw;$('pk-p').onchange=draw;draw()})();
+</script>
+'''
+    _h=open('index.html').read()
+    _pv=_h.replace('</tbody></table></div></div></div>\n <div class="card kn-card"','</tbody></table></div></div></div>\n <div class="card kn-card"',1)
+    _i=_pv.index('<div class="card kn-card"');_j=_pv.index('</div></div>',_pv.index('id="kn-body"'))+len('</div></div>')
+    _j=_pv.index('</div></div>',_j)+len('</div></div>')
+    _pv=_pv[:_j]+_card+_pv[_j:]
+    _pv=_pv.replace('</head>',_css+'</head>',1)
+    _pv=_pv.replace('<div class="page">','<div class="page"><div class="pv-banner">🧪 Bản thử: thêm bảng "Chi tiết kênh bán theo gói" ở cuối phần Doanh thu. <a href="./">← Về trang chính</a></div>',1)
+    _pv=_pv.replace('</body>',_js.replace('__PK__',_PK)+'</body>',1)
+    open('preview.html','w').write(_pv)
