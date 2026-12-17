@@ -620,7 +620,7 @@ function buildA4(){
  try{const M=REV.T.slice(1).filter(r=>/^\d{2}\/\d{4}$/.test(r[0])),tt=revTot(M),h=REV.T[0],iD=h.findIndex(x=>/^DT dịch vụ/.test(x)),iG=h.findIndex(x=>/^DT gói cước/.test(x)),L=M[M.length-1],Pv=M[M.length-2];
   let FREE=0;try{const D2=REV.D,dh=D2[0],iL=dh.findIndex(x=>/^SL lũy/.test(x));D2.slice(1).forEach(r=>{if(r[0]&&!/^tổng$/i.test(r[0])&&r[1]!==''&&+r[1]===0)FREE+=(+r[iL]||0)})}catch(e){}
   const cell=(t,v,s)=>`<div><div class="a-rl">${t}</div><div class="a-rv">${v}</div><div class="a-rs">${s}</div></div>`;
-  revStrip=`<div class="a-c a-rev"><div class="a-h">Sản lượng &amp; doanh thu · T${parseInt(M[0][0])}–T${parseInt(L[0])}/${L[0].slice(3)}</div><div class="a-rg">${cell('DT gói cước lũy kế',fm(tt[iG]),'DT dịch vụ '+fm(tt[iD]))}${cell('Sản lượng lũy kế',nf(tt[1])+' gói',(FREE?'Gói miễn phí: '+nf(FREE)+' · ':'')+'Trả sau: '+nf(tt[h.findIndex(x=>/trả sau/i.test(x))]))}${cell('DT gói cước T'+parseInt(L[0]),fm(L[iG]),sgn(pc(L[iG],Pv[iG]))+' so với T'+parseInt(Pv[0]))}${cell('Sản lượng T'+parseInt(L[0]),nf(L[1])+' gói',sgn(pc(L[1],Pv[1]))+' so với T'+parseInt(Pv[0]))}</div></div>`}catch(e){console.error('revStrip',e)}
+  revStrip=`<div class="a-c a-rev"><div class="a-h">Sản lượng &amp; doanh thu · T${parseInt(M[0][0])}–T${parseInt(L[0])}/${L[0].slice(3)}${UPTO(L[0])}</div><div class="a-rg">${cell('DT gói cước lũy kế',fm(tt[iG]),'DT dịch vụ '+fm(tt[iD]))}${cell('Sản lượng lũy kế',nf(tt[1])+' gói',(FREE?'Gói miễn phí: '+nf(FREE)+' · ':'')+'Trả sau: '+nf(tt[h.findIndex(x=>/trả sau/i.test(x))]))}${cell('DT gói cước T'+parseInt(L[0]),fm(L[iG]),sgn(pc(L[iG],Pv[iG]))+' so với T'+parseInt(Pv[0]))}${cell('Sản lượng T'+parseInt(L[0]),nf(L[1])+' gói',sgn(pc(L[1],Pv[1]))+' so với T'+parseInt(Pv[0]))}</div></div>`}catch(e){console.error('revStrip',e)}
  const html=css+`<div class="a-pg">
  <div class="a-hd"><div class="a-lg">SDF</div><div><div class="a-ey">Báo cáo tổng hợp · Tiến độ công việc tuần</div><div class="a-tt">VNPT S-Defender</div></div>
   <div class="a-mt"><b>Tuần ${isoWeek(today)}</b> · ${pad(mon.getDate())}–${f2(fri)}/${fri.getFullYear()}<br>${esc(depts.join(', ')||'Ban Sản phẩm')}<br><span class="a-st" style="background:${st[0]};color:${st[1]}">● ${st[2]}</span></div></div>
@@ -751,6 +751,9 @@ function animateTiles(root){const rm=matchMedia('(prefers-reduced-motion:reduce)
   const step=t=>{const p=Math.min(1,Math.max(0,(t-t0)/dur)),e=1-Math.pow(1-p,3);el.innerHTML=f(to*e);if(p<1)el._r=requestAnimationFrame(step);else el.innerHTML=f(to)};el._r=requestAnimationFrame(step)});
  root.querySelectorAll('.ring .fg').forEach(c=>requestAnimationFrame(()=>requestAnimationFrame(()=>{c.style.strokeDashoffset=c.dataset.off})))}
 const MN=m=>'T'+parseInt(m);
+function PARTD(){const o={};try{const T=REV.T,h=T[0],j=h.findIndex(x=>/đến ngày/i.test(x));if(j>=0)T.slice(1).forEach(r=>{if(/^\d{2}\/\d{4}$/.test(r[0])&&+r[j]>0)o[r[0]]=+r[j]})}catch(e){}return o}
+function UPTO(m){const d=PARTD()[m];return d?' (đến '+String(d).padStart(2,'0')+'/'+String(m).slice(0,2)+')':''}
+function MNL(m){const u=UPTO(m);return u?[MN(m),u.trim()]:MN(m)}
 const fm=n=>n>=1e9?(n/1e9).toFixed(2).replace('.',',')+' tỷ':n>=1e6?Math.round(n/1e6).toLocaleString('vi-VN')+' triệu':Math.round(n).toLocaleString('vi-VN')+' đ';
 const nf=n=>Math.round(n).toLocaleString('vi-VN');
 const pc=(a,b)=>b?((a-b)/b*100):0;
@@ -761,16 +764,16 @@ function renderRev(){
  const M=REV.T.slice(1).filter(r=>/^\d{2}\/\d{4}$/.test(r[0])),tot=revTot(M);
  const last=M[M.length-1],prev=M[M.length-2];
  const iDV=REV.T[0].findIndex(h=>/^DT dịch vụ/.test(h)),iGC=REV.T[0].findIndex(h=>/^DT gói cước/.test(h)),iSL=1,iTS=REV.T[0].findIndex(h=>/trả sau/i.test(h));
- $('rv-range').textContent='Tháng '+M[0][0]+' – '+last[0];
+ $('rv-range').textContent='Tháng '+M[0][0]+' – '+last[0]+(UPTO(last[0])?' · số liệu T'+parseInt(last[0])+UPTO(last[0]).replace(' (',' ').replace(')',''):'');
  const dg=pc(last[iGC],prev[iGC]),ds=pc(last[iSL],prev[iSL]);
  $('rv-kpis').innerHTML=[
   {c:'blue',icon:KI.cash,anim:'ic-bob',to:tot[iGC],kind:'money',label:'DT gói cước lũy kế',sub:'DT dịch vụ: '+fm(tot[iDV]),side:sparkSVG(M.map(r=>r[iGC]))},
   {c:'green',icon:KI.box,anim:'ic-bob',to:tot[iSL],kind:'int',label:'Sản lượng lũy kế',sub:'Trả sau: '+nf(tot[iTS]),side:sparkSVG(M.map(r=>r[iSL]))},
-  {c:'purple',icon:dg>=0?KI.up:KI.down,anim:'ic-pop',to:last[iGC],kind:'money',label:'DT gói cước '+MN(last[0]),sub:'So với '+MN(prev[0])+': '+fm(prev[iGC]),side:chipH(dg)},
-  {c:'orange',icon:KI.bars,anim:'ic-pop',to:last[iSL],kind:'int',label:'Sản lượng '+MN(last[0]),sub:'So với '+MN(prev[0])+': '+nf(prev[iSL])+' gói',side:chipH(ds)}
+  {c:'purple',icon:dg>=0?KI.up:KI.down,anim:'ic-pop',to:last[iGC],kind:'money',label:'DT gói cước '+MN(last[0])+UPTO(last[0]),sub:'So với '+MN(prev[0])+': '+fm(prev[iGC]),side:chipH(dg)},
+  {c:'orange',icon:KI.bars,anim:'ic-pop',to:last[iSL],kind:'int',label:'Sản lượng '+MN(last[0])+UPTO(last[0]),sub:'So với '+MN(prev[0])+': '+nf(prev[iSL])+' gói',side:chipH(ds)}
  ].map(tile).join('');animateTiles($('rv-kpis'));
- const lab=M.map(r=>MN(r[0]));
- const ax={y:{beginAtZero:true,grid:{color:'#f1f5f9'},ticks:{color:'#94a3b8',font:{size:11}}},x:{grid:{display:false},ticks:{color:'#475569',font:{size:11}}}};
+ const lab=M.map(r=>MNL(r[0]));
+ const ax={y:{beginAtZero:true,grid:{color:'#f1f5f9'},ticks:{color:'#94a3b8',font:{size:11}}},x:{grid:{display:false},ticks:{color:'#475569',font:{size:11},maxRotation:0,autoSkip:false}}};
  const base={responsive:true,maintainAspectRatio:false,animation:{duration:600}};
  draw('rv-m',{type:'bar',data:{labels:lab,datasets:[{label:'DT gói cước',data:M.map(r=>Math.round(r[iGC]/1e6)),backgroundColor:'#3b82f6',borderRadius:5},{label:'DT dịch vụ',data:M.map(r=>Math.round(r[iDV]/1e6)),backgroundColor:'#34d399',borderRadius:5}]},
   options:{...base,plugins:{legend:{position:'bottom',labels:{boxWidth:10,font:{size:11}}},tooltip:tt(c=>' '+c.dataset.label+': '+nf(c.raw)+' triệu')},scales:{...ax,y:{...ax.y,ticks:{...ax.y.ticks,callback:v=>nf(v)}}}}});
@@ -792,18 +795,18 @@ function SNM(n){return String(n||'').trim().replace(/^MI_/i,'').replace(/^VCLOUD
 function renderDV(){const D2=REV.D;if(!D2||D2.length<3)return;const h=D2[0];
  const sl=h.map((x,i)=>({i,m:(String(x).match(/^SL (\d{2}\/\d{4})$/)||[])[1]})).filter(c=>c.m),dc=h.map((x,i)=>({i,m:(String(x).match(/^DT gói cước (\d{2}\/\d{4})/)||[])[1]})).filter(c=>c.m);
  const rows=D2.slice(1).filter(r=>!/^tổng$/i.test(r[0])&&r[0]);if(!rows.length||!dc.length)return;
- const ps=$('dv-per');if(ps){const ms=dc.map(c=>c.m);if(dvSel!=='all'&&!ms.includes(dvSel))dvSel='all';ps.innerHTML='<option value="all">Lũy kế T'+parseInt(ms[0])+'–T'+parseInt(ms[ms.length-1])+'</option>'+ms.slice().reverse().map(m=>`<option value="${m}">Tháng ${m}</option>`).join('');ps.value=dvSel}
+ const ps=$('dv-per');if(ps){const ms=dc.map(c=>c.m);if(dvSel!=='all'&&!ms.includes(dvSel))dvSel='all';ps.innerHTML='<option value="all">Lũy kế T'+parseInt(ms[0])+'–T'+parseInt(ms[ms.length-1])+UPTO(ms[ms.length-1])+'</option>'+ms.slice().reverse().map(m=>`<option value="${m}">Tháng ${m}${UPTO(m)}</option>`).join('');ps.value=dvSel}
  $('dv-wl').style.display=dvSel==='all'?'none':'';if(dvSel!=='all')dvWk=fillWk($('dv-wk'),dvSel,dvWk);else dvWk='all';
  const iDV=h.findIndex(x=>/^DT dịch vụ lũy/.test(x)),chg=(a,b)=>b?`<span class="${a>=b?'up':'dn'}">${sgn(pc(a,b))}</span>`:'–';
  const sum=(r,cs)=>cs.reduce((a,c)=>a+(+r[c.i]||0),0);let H,V;
- if(dvSel==='all'){const lastC=dc[dc.length-1],prevC=dc[dc.length-2],T=t=>'T'+parseInt(t.m);
+ if(dvSel==='all'){const lastC=dc[dc.length-1],prevC=dc[dc.length-2],T=t=>'T'+parseInt(t.m)+UPTO(t.m);
   H=['Dịch vụ','Đơn giá PB (đ)','SL lũy kế','DT gói cước lũy kế','Tỉ trọng','DT gói cước '+T(lastC),prevC?'So với '+T(prevC):'So với tháng trước','DT dịch vụ lũy kế'];
   V=r=>({sl:sum(r,sl),dt:sum(r,dc),a:+r[lastC.i]||0,b:prevC?+r[prevC.i]||0:0,dv:+r[iDV]||0})}
  else if(dvWk!=='all'&&REV.W){const all=wkAll(),ci=all.findIndex(w=>w.m===dvSel&&String(w.k)===String(dvWk)),cw=all[ci],pw=all[ci-1],agg={};
   REV.W.slice(1).forEach(r=>{const id=r[1]+'#'+r[2];if(id!==cw.id&&(!pw||id!==pw.id))return;const o=agg[r[0]]||(agg[r[0]]={sl:0,dt:0,b:0});if(id===cw.id){o.sl+=(+r[7]||0);o.dt+=(+r[8]||0)}else o.b+=(+r[8]||0)});
   const R=w=>w.a+'–'+w.b;H=['Dịch vụ','Đơn giá PB (đ)','SL '+R(cw),'DT gói cước '+R(cw),'Tỉ trọng',pw?'DT tuần trước ('+R(pw)+')':'Tuần trước',pw?'So với tuần trước':'So với tuần trước','DT dịch vụ '+R(cw)];
   V=r=>{const o=agg[r[0]]||{sl:0,dt:0,b:0};return{sl:o.sl,dt:o.dt,a:o.dt,b:o.b,dv:Math.round(o.sl*(+r[1]||0))}}}
- else{const k=dc.findIndex(c=>c.m===dvSel),c=dc[k],p=dc[k-1],sc=sl.find(x=>x.m===dvSel),T=t=>'T'+parseInt(t.m);
+ else{const k=dc.findIndex(c=>c.m===dvSel),c=dc[k],p=dc[k-1],sc=sl.find(x=>x.m===dvSel),T=t=>'T'+parseInt(t.m)+UPTO(t.m);
   H=['Dịch vụ','Đơn giá PB (đ)','SL '+T(c),'DT gói cước '+T(c),'Tỉ trọng',p?'DT gói cước '+T(p):'Tháng trước',p?'So với '+T(p):'So với tháng trước','DT dịch vụ '+T(c)];
   V=r=>{const q=sc?+r[sc.i]||0:0;return{sl:q,dt:+r[c.i]||0,a:+r[c.i]||0,b:p?+r[p.i]||0:0,dv:Math.round(q*(+r[1]||0))}}}
  $('dv-head').innerHTML='<tr>'+H.map(x=>`<th>${esc(x)}</th>`).join('')+'</tr>';
@@ -812,7 +815,7 @@ function renderDV(){const D2=REV.D;if(!D2||D2.length<3)return;const h=D2[0];
  $('dv-body').innerHTML=vs.map(({r,v})=>`<tr><td>${esc(SNM(r[0]))}${+r[1]?'':' <span class="free">Miễn phí</span>'}</td><td>${+r[1]?nf(r[1]):'0'}</td><td>${nf(v.sl)}</td><td>${fm(v.dt)}<span class="bar" style="width:${Math.max(2,v.dt/mx*60)}px"></span></td><td>${tot?(v.dt/tot*100).toFixed(1).replace('.',','):0}%</td><td>${fm(monthMode?v.b:v.a)}</td><td>${chg(v.a,v.b)}</td><td>${fm(v.dv)}</td></tr>`).join('')+
   `<tr class="tot"><td>Tổng</td><td></td><td>${nf(S('sl'))}</td><td>${fm(tot)}</td><td>100%</td><td>${fm(monthMode?S('b'):S('a'))}</td><td>${chg(S('a'),S('b'))}</td><td>${fm(S('dv'))}</td></tr>`;
  const fams=['SDE125','SDE10','SCAM99','SDE35','Khác'],fc={'SDE125':'#8fd8bb','SDE10':'#93b9ee','SCAM99':'#f4c890','SDE35':'#c5b3ef','Khác':'#cfd8e3'};
- draw('rv-d',{type:'bar',data:{labels:dc.map(c=>'T'+parseInt(c.m)),datasets:fams.map(f=>({label:f,data:dc.map(c=>Math.round(rows.filter(r=>FAM(r[0])===f).reduce((a,r)=>a+(+r[c.i]||0),0)/1e6)),backgroundColor:fc[f],borderRadius:3,borderSkipped:false,stack:'s'})).filter(d=>d.data.some(v=>v>0))},
+ draw('rv-d',{type:'bar',data:{labels:dc.map(c=>MNL(c.m)),datasets:fams.map(f=>({label:f,data:dc.map(c=>Math.round(rows.filter(r=>FAM(r[0])===f).reduce((a,r)=>a+(+r[c.i]||0),0)/1e6)),backgroundColor:fc[f],borderRadius:3,borderSkipped:false,stack:'s'})).filter(d=>d.data.some(v=>v>0))},
   options:{responsive:true,maintainAspectRatio:false,animation:{duration:500},plugins:{legend:{position:'bottom',labels:{boxWidth:10,font:{size:11}}},tooltip:{...tt(c=>' '+c.dataset.label+': '+nf(c.raw)+' triệu'),mode:'index'}},
    scales:{x:{stacked:true,grid:{display:false},ticks:{color:'#475569',font:{size:11}}},y:{stacked:true,beginAtZero:true,grid:{color:'#f1f5f9'},ticks:{color:'#94a3b8',font:{size:11},callback:v=>nf(v)}}}}})}
 const KG0=['Kênh online','Kênh OB Telesale','Kênh nhân viên','Kênh điểm bán/ĐUQ','Kênh TĐL/chuỗi bán lẻ','Chưa xác định'],KGC={'Chưa xác định':'#94a3b8','Kênh online':'#2563eb','Kênh OB Telesale':'#ea580c','Kênh nhân viên':'#16a34a','Kênh điểm bán/ĐUQ':'#7c3aed','Kênh TĐL/chuỗi bán lẻ':'#db2777'};
