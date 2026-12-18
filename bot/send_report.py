@@ -242,56 +242,16 @@ def week_label():
     return now.isocalendar()[1], mon.strftime("%d/%m"), fri.strftime("%d/%m/%Y")
 
 
-def _pd(d):
-    m = re.match(r"\s*(\d{1,2})/(\d{1,2})/(\d{4})", str(d or ""))
-    return (int(m.group(3)), int(m.group(2)), int(m.group(1))) if m else (9999, 12, 31)
-
-
-def progress_lines(info):
-    from datetime import datetime, timedelta, timezone
-
-    now = datetime.now(timezone(timedelta(hours=7)))
-    today = (now.year, now.month, now.day)
-    T = info.get("tasks") or []
-    if not T:
-        return []
-    n, done = len(T), [t for t in T if t["status"] == "Hoàn thành"]
-    act = [t for t in T if t["status"] != "Hoàn thành"]
-    avg = round(sum(t["progress"] for t in act) / len(act)) if act else 100
-
-    def left(t):
-        y, m, d = _pd(t["deadline"])
-        try:
-            return (datetime(y, m, d).date() - datetime(*today).date()).days
-        except ValueError:
-            return 999
-
-    late = [t for t in act if left(t) < 0]
-    out = ["✅ <b>Tiến độ công việc</b>",
-           f"<i>Hoàn thành {len(done)}/{n} việc · đang làm {len(act)} việc, tiến độ TB {avg}%"
-           + (f" · quá hạn {len(late)}" if late else "") + "</i>"]
-    for t in sorted(act, key=lambda t: (_pd(t["deadline"]), -t["progress"])) + sorted(done, key=lambda t: _pd(t["deadline"])):
-        dl = left(t)
-        if t["status"] == "Hoàn thành":
-            ic = "✅"
-        elif dl < 0:
-            ic = "🔴"
-        elif dl <= 7:
-            ic = "🟠"
-        else:
-            ic = "🔵"
-        d = str(t["deadline"])[:5]
-        out.append(f"{ic} <b>{t['progress']}%</b> · {html.escape(str(t['name']))} <i>(hạn {d})</i>")
-    return out
-
-
 def caption_weekly(info):
     wk, mon, fri = week_label()
     w = info.get("wk") or {}
     lines = [f"📋 <b>BÁO CÁO TUẦN {wk} ({mon} – {fri})</b>", "<i>Dịch vụ VNPT S-Defender</i>", ""]
-    pl = progress_lines(info)
-    if pl:
-        lines += pl + [""]
+    if info.get("n"):
+        rate = round(info["done"] / info["n"] * 100)
+        lines += ["✅ <b>Tiến độ công việc</b>",
+                  f"     ▫️ Hoàn thành: <b>{info['done']}/{info['n']}</b> việc ({rate}%)",
+                  f"     ▫️ Đang triển khai: <b>{info['act']}</b> việc · tiến độ TB <b>{info['avg']}%</b>",
+                  f"     ▫️ Rủi ro / vướng mắc: <b>{info['risk']}</b> · quá hạn: <b>{info['late']}</b>", ""]
     if w.get("n"):
         rng = w["from"][:5] if w["from"] == w["to"] else f"{w['from'][:5]} – {w['to'][:5]}"
         lines += [f"📊 <b>Sản lượng, doanh thu trong tuần</b> <i>({rng})</i>",

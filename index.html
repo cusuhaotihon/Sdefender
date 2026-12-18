@@ -633,8 +633,34 @@ function buildA4(){
   let FREE=0;try{const D2=REV.D,dh=D2[0],iL=dh.findIndex(x=>/^SL lũy/.test(x));D2.slice(1).forEach(r=>{if(r[0]&&!/^tổng$/i.test(r[0])&&r[1]!==''&&+r[1]===0)FREE+=(+r[iL]||0)})}catch(e){}
   const cell=(t,v,s)=>`<div><div class="a-rl">${t}</div><div class="a-rv">${v}</div><div class="a-rs">${s}</div></div>`;
   revStrip=`<div class="a-c a-rev"><div class="a-h">Sản lượng &amp; doanh thu · T${parseInt(M[0][0])}–T${parseInt(L[0])}/${L[0].slice(3)}${UPTO(L[0])}</div><div class="a-rg">${cell('DT gói cước lũy kế',fm(tt[iG]),'DT dịch vụ '+fm(tt[iD]))}${cell('Sản lượng lũy kế',nf(tt[1])+' gói',(FREE?'Gói miễn phí: '+nf(FREE)+' · ':'')+'Trả sau: '+nf(tt[h.findIndex(x=>/trả sau/i.test(x))]))}${cell('DT gói cước T'+parseInt(L[0]),fm(L[iG]),sgn(pc(L[iG],Pv[iG]))+' so với T'+parseInt(Pv[0]))}${cell('Sản lượng T'+parseInt(L[0]),nf(L[1])+' gói',sgn(pc(L[1],Pv[1]))+' so với T'+parseInt(Pv[0]))}</div></div>`}catch(e){console.error('revStrip',e)}
+ let a4Charts='';
+ try{const F='Be Vietnam Pro,Segoe UI,sans-serif',sh=v=>v>=1e9?(v/1e9).toFixed(1).replace('.',',')+' tỷ':v>=1e6?Math.round(v/1e6)+' tr':v>=1e3?(v/1e3).toFixed(v>=1e4?0:1).replace('.',',')+'k':String(Math.round(v));
+  const nice=m=>{if(m<=0)return 1;const e=Math.pow(10,Math.floor(Math.log10(m))),f=m/e;return (f<=1?1:f<=2?2:f<=2.5?2.5:f<=5?5:10)*e};
+  const W=352,H=225,L=34,Rr=6,Tp=12,B=22,pw=W-L-Rr,ph=H-Tp-B;
+  const grid=mx=>[0,.5,1].map(t=>{const y=Tp+ph-ph*t;return `<line x1="${L}" x2="${W-Rr}" y1="${y}" y2="${y}" stroke="${t?'#eef2f7':'#cbd5e1'}" stroke-width="1"/><text x="${L-4}" y="${y+3}" text-anchor="end" font-size="8.5" fill="#94a3b8" font-family="${F}">${sh(mx*t)}</text>`}).join('');
+  const bar=(x,y,w,h,c)=>h<=0?'':`<path d="M${x},${y+h}V${y+Math.min(3,h)}Q${x},${y} ${x+Math.min(3,w/2)},${y}H${x+w-Math.min(3,w/2)}Q${x+w},${y} ${x+w},${y+Math.min(3,h)}V${y+h}Z" fill="${c}"/>`;
+  const vbars=(labs,series,cols,every)=>{const mx=nice(Math.max(1,...series.flat()));const n=labs.length,gw=pw/n,k=series.length,bw=Math.max(2,Math.min(14,(gw-3)/k-1));let g=grid(mx);
+   labs.forEach((lb,i)=>{const x0=L+gw*i+(gw-(bw*k+(k-1)*1.5))/2;series.forEach((sr,j)=>{const h=ph*(sr[i]||0)/mx;g+=bar(x0+j*(bw+1.5),Tp+ph-h,bw,h,cols[j])});
+    if(!every||i%every===0||i===n-1)g+=`<text x="${L+gw*i+gw/2}" y="${H-B+12}" text-anchor="middle" font-size="8.5" fill="#64748b" font-family="${F}">${lb}</text>`});
+   const li=n-1,lv=series[0][li]||0;g+=`<text x="${L+gw*li+gw/2}" y="${Tp+ph-ph*lv/mx-3}" text-anchor="middle" font-size="8.5" font-weight="700" fill="#334155" font-family="${F}">${sh(lv)}</text>`;
+   return `<svg width="100%" viewBox="0 0 ${W} ${H}" style="display:block">${g}</svg>`};
+  const lg=(c,t)=>`<span style="display:inline-flex;align-items:center;gap:4px;margin-left:8px;font-weight:600;text-transform:none;letter-spacing:0;color:#475569"><i style="width:8px;height:8px;border-radius:2px;background:${c};display:inline-block;padding:0"></i>${t}</span>`;
+  const h=REV.T[0],iD=h.findIndex(x=>/^DT dịch vụ/.test(x)),iG=h.findIndex(x=>/^DT gói cước/.test(x)),M=REV.T.slice(1).filter(r=>/^\d{2}\/\d{4}$/.test(r[0]));
+  const ml=M.map(r=>'T'+parseInt(r[0])),c1='#2563eb',c2='#f59e0b',c3='#7c3aed',c4='#0891b2';
+  const ch1=`<div class="a-c"><div class="a-h" style="justify-content:flex-start">Doanh thu theo tháng${lg(c1,'Gói cước')}${lg(c2,'Dịch vụ')}</div>${vbars(ml,[M.map(r=>+r[iG]||0),M.map(r=>+r[iD]||0)],[c1,c2])}</div>`;
+  const ch2=`<div class="a-c"><div class="a-h">Sản lượng theo tháng (gói)</div>${vbars(ml,[M.map(r=>+r[1]||0)],[c3])}</div>`;
+  const DY0=(REV.DY||[]).slice(1).filter(r=>/^\d{2}\/\d{2}\/\d{4}$/.test(String(r[0]))),has=new Set(DY0.map(r=>String(r[0])));
+  const DY=window.DR_NODX?DY0:DY0.concat((REV.DX||[]).filter(r=>!has.has(String(r[0])))),ky=d=>d.slice(6)+d.slice(3,5)+d.slice(0,2);
+  const last=DY.map(r=>String(r[0])).sort((x,y)=>ky(x)<ky(y)?1:-1)[0];let ch3='';
+  if(last){const mo=last.slice(3),agg={},nd=+last.slice(0,2);DY.forEach(r=>{const d=String(r[0]);if(d.slice(3)!==mo)return;const a=agg[d]||(agg[d]={sl:0,dt:0});a.sl+=+r[2]||0;a.dt+=+r[3]||0});
+   const ds=[...Array(nd)].map((_,i)=>pad(i+1)+'/'+mo);
+   ch3=`<div class="a-c"><div class="a-h" style="justify-content:flex-start">Sản lượng theo ngày T${parseInt(mo)} (đến ${last.slice(0,5)})${lg(c4,'Gói')}</div>${vbars(ds.map(d=>d.slice(0,2)),[ds.map(d=>(agg[d]||{}).sl||0)],[c4],nd>16?3:1)}</div>`}
+  const D2=REV.D,dh=D2[0],iL=dh.findIndex(x=>/^SL lũy/.test(x)),pk=D2.slice(1).filter(r=>r[0]&&!/^tổng$/i.test(r[0])).map(r=>({n:SNM(r[0]),v:+r[iL]||0})).filter(x=>x.v>0).sort((a,b)=>b.v-a.v).slice(0,7);
+  const pm=Math.max(1,...pk.map(x=>x.v)),tot=pk.reduce((a,x)=>a+x.v,0);
+  const ch4=`<div class="a-c"><div class="a-h">Sản lượng lũy kế theo gói</div>${pk.map(x=>`<div style="display:grid;grid-template-columns:86px 1fr 74px;gap:6px;align-items:center;margin:9px 0;font-size:10.5px"><span style="font-weight:600">${esc(x.n)}</span><div class="a-bar" style="margin:0;height:8px"><div style="width:${Math.max(1,x.v/pm*100)}%;background:${c3}"></div></div><span style="text-align:right;color:#334155"><b>${nf(x.v)}</b> <span style="color:#94a3b8">${Math.round(x.v/(tot||1)*100)}%</span></span></div>`).join('')}</div>`;
+  a4Charts=`<div class="a-2" style="grid-template-columns:1fr 1fr">${ch1}${ch2}</div><div class="a-2" style="grid-template-columns:1fr 1fr">${ch3||'<div></div>'}${ch4}</div>`}catch(e){console.error('a4Charts',e)}
  const html=css+`<div class="a-pg">
- <div class="a-hd"><div class="a-lg">SDF</div><div><div class="a-ey">Báo cáo tổng hợp · Tiến độ công việc tuần</div><div class="a-tt">VNPT S-Defender</div></div>
+ <div class="a-hd"><div class="a-lg">SDF</div><div><div class="a-ey">Báo cáo tuần · Tiến độ &amp; sản lượng, doanh thu</div><div class="a-tt">VNPT S-Defender</div></div>
   <div class="a-mt"><b>Tuần ${isoWeek(today)}</b> · ${pad(mon.getDate())}–${f2(fri)}/${fri.getFullYear()}<br>${esc(depts.join(', ')||'Ban Sản phẩm')}<br><span class="a-st" style="background:${st[0]};color:${st[1]}">● ${st[2]}</span></div></div>
  <div class="a-kr">${kp('#16a34a','',done.length,'Việc hoàn thành','Tổng: '+n+' đầu việc')}${kp('#2563eb','',act.length,'Đang triển khai','TB tiến độ: '+avgAct+'%')}${kp('#d97706','',risks.length+late.length,'Rủi ro cần xử lý',risks.length?risks.length+' vướng mắc':late.length?late.length+' trễ hạn':'Không có vướng mắc')}${kp('#7c3aed','',rate+'<small>%</small>','Tỉ lệ hoàn thành',done.length+'/'+n+' đầu việc xong')}</div>
  ${revStrip}
@@ -642,9 +668,7 @@ function buildA4(){
   <div class="a-c"><div class="a-h">Trạng thái tổng quan</div><div class="a-dn"><svg width="112" height="112" viewBox="0 0 140 140"><circle cx="70" cy="70" r="${R}" fill="none" stroke="#eaeef5" stroke-width="16"/>${arcs}<text x="70" y="75" text-anchor="middle" font-size="26" font-weight="800" fill="#0f172a" font-family="Be Vietnam Pro,sans-serif">${rate}%</text><text x="70" y="92" text-anchor="middle" font-size="10" fill="#64748b" font-family="Be Vietnam Pro,sans-serif">hoàn thành</text></svg><div class="a-lgd">${sts.map(x=>`<div><i style="background:${SC[x.s]}"></i>${x.s}: <b>${x.v}</b></div>`).join('')}</div></div></div>
   <div class="a-c"><div class="a-h">Tiến độ theo người phụ trách</div>${od.map((x,i)=>`<div class="a-ob"><div class="t">${esc(x.o)}<span>${x.n} đầu việc · TB ${x.a}%</span></div><div class="a-bar"><div style="width:${x.a}%;background:${oc[i%5]}"></div></div></div>`).join('')}<div class="a-rk"><b>Vướng mắc / rủi ro:</b> ${risks.length?risks.map(t=>esc(t.issue)).join('; '):'Không có vướng mắc tuần này.'}</div></div>
  </div>
- <div class="a-c"><div class="a-h">Đang triển khai<i>${act.length}</i></div>${act.map(t=>`<div class="a-r"><div><div class="nm">${esc(t.name)}</div><div class="mt">Deadline ${esc(t.deadline)} (${dl(t)}) · ${esc(t.owner)}</div></div><div class="a-bar" style="margin:0"><div style="width:${t.progress||0}%;background:${col(t)}"></div></div><div class="pc" style="color:${col(t)}">${t.progress==null?'–':t.progress+'%'}</div></div>`).join('')||'<div class="mt">Không có.</div>'}</div>
- <div class="a-c"><div class="a-h">Kết quả đã hoàn thành<i>${done.length}</i></div>${done.map(t=>`<div class="a-d"><b>✓</b><div><div class="nm" style="font-weight:600">${esc(t.name)}</div><div style="font-size:9.5px;color:#64748b">Kết quả: ${esc(t.output||'—')} · ${esc(t.owner)}</div></div></div>`).join('')||'<div style="color:#64748b">Chưa có.</div>'}</div>
- <div class="a-c"><div class="a-h">Mốc deadline cần theo dõi<i>${open.length}</i></div>${gk.map(k=>{const g=groups[k];return `<div class="a-ms"><b style="color:${col(g[0])}">${esc(k)} (${dl(g[0])})</b><span>${g.length} việc · Phụ trách: ${esc([...new Set(g.flatMap(t=>t.owner.split(',').map(x=>x.trim())))].join(', '))} · Tiến độ TB ${Math.round(g.reduce((a,t)=>a+(t.progress||0),0)/g.length)}%</span></div>`}).join('')||'<div style="color:#64748b">Không còn.</div>'}</div>
+ ${a4Charts}
  <div class="a-ft"><span>Cập nhật ${esc(D.updated)}</span><span>Người lập: ${esc(owners.join(', '))}</span></div>
  </div>`;
  const host=document.createElement('div');host.style.cssText='position:fixed;left:-10000px;top:0;width:794px;z-index:-1';host.innerHTML=html;document.body.appendChild(host);
@@ -1073,7 +1097,7 @@ $('pv-per').onchange=e=>{pvSel=e.target.value;renderPV()};
 $('colAll').onclick=()=>{document.querySelectorAll('.card:has(>.card-head .cbtn)').forEach(c=>setCard(c,true,true))};
 $('expAll').onclick=()=>{document.querySelectorAll('.card:has(>.card-head .cbtn)').forEach(c=>setCard(c,false,true));setTimeout(resizeCharts,30)};
 async function withExpanded(fn){const was=[...document.querySelectorAll('.card.collapsed')];was.forEach(c=>c.classList.remove('collapsed'));resizeCharts();await new Promise(r=>setTimeout(r,250));try{return await fn()}finally{was.forEach(c=>c.classList.add('collapsed'))}}
-const BUILD='1797585786';
+const BUILD='1797587117';
 let verShown=false;
 async function latestVer(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return null;const j=await r.json();return j.v||null}catch(e){return null}}
 async function hardReload(v){try{await fetch(location.pathname+'?v='+encodeURIComponent(v||Date.now()),{cache:'reload'})}catch(e){}const u=new URL(location.href);u.searchParams.set('v',v||Date.now());location.replace(u.toString())}
