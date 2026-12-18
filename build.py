@@ -79,6 +79,18 @@ html.noanim .k2,html.noanim .k2 *{animation:none!important;transition:none!impor
 .grp-label{font-weight:800;font-size:.95rem;color:#1e3a8a;margin:.15rem 0 .55rem;display:flex;gap:.6rem;align-items:baseline}.grp-label small{font-weight:500;font-size:.76rem;color:#64748b}
 .toolbar{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap;margin:-.3rem 0 .9rem}.tabs{display:flex;gap:.55rem;flex-wrap:wrap;flex:1 1 30rem}.tabs a{flex:1 1 0;min-width:7.5rem;display:inline-flex;align-items:center;justify-content:center;gap:.5rem;font-size:.9rem;font-weight:700;color:#1e3a8a;background:#fff;border:1px solid #cfe0fb;border-radius:.8rem;padding:.65rem 1rem;text-decoration:none;box-shadow:0 2px 6px rgba(37,99,235,.10);transition:transform .15s,box-shadow .15s,background .15s,color .15s}.tabs a i{width:.6rem;height:.6rem;border-radius:50%;background:var(--tc,#2563eb);box-shadow:0 0 0 3px color-mix(in srgb,var(--tc,#2563eb) 18%,transparent)}.tabs a:hover{background:#2563eb;color:#fff;border-color:#2563eb;transform:translateY(-2px);box-shadow:0 6px 14px rgba(37,99,235,.25)}.tabs a:hover i{background:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.3)}
 .tbtns{display:flex;gap:.4rem}.tbtns button,.msel{font:inherit;font-size:.78rem;font-weight:600;color:#334155;background:#fff;border:1px solid var(--border);border-radius:.55rem;padding:.3rem .7rem;cursor:pointer}.tbtns button:hover,.msel:hover{background:#f1f5f9}
+@media(max-width:700px){.toolbar{gap:.4rem;margin:-.4rem 0 .7rem}
+.tabs{flex:1 1 100%;flex-wrap:nowrap;gap:.4rem;overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:none;touch-action:pan-x pan-y;padding:.15rem .1rem .3rem;margin:0 -.1rem;-webkit-mask-image:linear-gradient(90deg,#000 88%,transparent);mask-image:linear-gradient(90deg,#000 88%,transparent)}
+.tabs::-webkit-scrollbar{display:none}
+.tabs a{flex:0 0 auto;min-width:0;white-space:nowrap;font-size:.8rem;gap:.38rem;padding:.42rem .78rem;border-radius:99px;box-shadow:0 1px 3px rgba(37,99,235,.08)}
+.tabs a:last-child{margin-right:1.2rem}
+.tabs a i{width:.48rem;height:.48rem;box-shadow:0 0 0 2px color-mix(in srgb,var(--tc,#2563eb) 18%,transparent)}
+.tabs a:hover{transform:none}
+.tbtns{margin-left:auto;gap:.3rem}.tbtns button{font-size:.7rem;padding:.22rem .55rem;border-radius:99px;color:#64748b}
+html .topbar .tb-pills{gap:.35rem}html .topbar .tb-meta{padding-top:.6rem;gap:.4rem}
+html .topbar .pill{padding:.24rem .62rem;font-size:.72rem;gap:.3rem;border-width:1px!important}
+html .topbar .pill svg{width:13px;height:13px}
+html .topbar .status{padding:.24rem .62rem;font-size:.72rem;gap:.3rem}}
 .cbtn{margin-left:auto;flex:none;width:1.7rem;height:1.7rem;display:inline-flex;align-items:center;justify-content:center;border:0;background:#f1f5f9;border-radius:.5rem;cursor:pointer;color:#475569}.cbtn:hover{background:#e2e8f0}.cbtn svg{transition:transform .2s}.card.collapsed .cbtn svg{transform:rotate(-90deg)}
 .card.collapsed>.card-body{display:none}.card.collapsed>.card-head{border-bottom:0}
 .xjbtn{flex:none;display:inline-flex;align-items:center;gap:.3rem;height:1.7rem;padding:0 .6rem;margin-left:.5rem;border:1px solid #c7d2fe;border-radius:.5rem;background:#eef2ff;color:#4338ca;font:700 .72rem/1 inherit;letter-spacing:.02em;cursor:pointer}.xjbtn:hover{background:#e0e7ff}.xjbtn:disabled{opacity:.6;cursor:wait}
