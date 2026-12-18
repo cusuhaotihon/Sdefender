@@ -56,7 +56,19 @@ def save(name, data):
 def tg(method, data=None, files=None):
     import requests
 
-    r = requests.post(f"https://api.telegram.org/bot{TOKEN}/{method}", data=data, files=files, timeout=60)
+    r = None
+    for attempt in range(4):  # mạng chập chờn: thử lại khi chưa kết nối được tới Telegram
+        try:
+            if files:
+                for v in files.values():
+                    v[1].seek(0)
+            r = requests.post(f"https://api.telegram.org/bot{TOKEN}/{method}", data=data, files=files, timeout=60)
+            break
+        except requests.exceptions.ConnectionError as e:
+            log(f"Lỗi kết nối Telegram (lần {attempt + 1}), thử lại...")
+            time.sleep(5 * (attempt + 1))
+    if r is None:
+        return {"ok": False, "description": "Không kết nối được tới Telegram"}
     try:
         j = r.json()
     except Exception:
