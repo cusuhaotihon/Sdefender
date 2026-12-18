@@ -255,7 +255,7 @@ def caption_weekly(info):
                   f"     ▫️ Đang triển khai: <b>{info['act']}</b> việc · tiến độ TB <b>{info['avg']}%</b>",
                   f"     ▫️ Rủi ro / vướng mắc: <b>{info['risk']}</b> · quá hạn: <b>{info['late']}</b>", ""]
     rng = f"{w.get('from','')[:5]} – {w.get('to','')}"
-    lines += [f"📊 <b>Sản lượng, doanh thu 7 ngày</b> <i>({rng})</i>"]
+    lines += [f"📊 <b>Sản lượng, doanh thu tuần</b> <i>({rng})</i>"]
     if w.get("n"):
         lines += [f"     ▫️ Sản lượng: <b>{vnd(w['sl'])}</b> gói",
                   f"     ▫️ DT gói cước: <b>{vnd(w['dt'])} đ</b>",
