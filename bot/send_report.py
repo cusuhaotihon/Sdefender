@@ -75,18 +75,25 @@ def resolve_chat():
             c = m.get("chat", {})
             if c.get("type") in ("group", "supergroup") and c.get("title"):
                 chats[c["title"]] = c["id"]
+            elif c.get("type") == "private":
+                name = " ".join(x for x in (c.get("first_name"), c.get("last_name")) if x)
+                if name:
+                    chats["Riêng: " + name] = c["id"]
+                if c.get("username"):
+                    chats["@" + c["username"]] = c["id"]
             if m.get("migrate_to_chat_id") and c.get("title"):
                 chats[c["title"]] = m["migrate_to_chat_id"]
     save("chats.json", chats)
     want = norm(CHAT_TITLE)
     exact = [t for t in chats if norm(t) == want]
     part = [t for t in chats if want and want in norm(t)]
-    pick = (exact or part or [None])[0]
+    words = [t for t in chats if want and set(want.split()) <= set(norm(t).replace("riêng:", "").split())]
+    pick = (exact or part or words or [None])[0]
     if not pick:
         log(f'Chưa thấy nhóm "{CHAT_TITLE}". Bot biết {len(chats)} nhóm.')
         log("Hãy thêm bot vào nhóm (hoặc gửi một tin nhắn có @tên_bot trong nhóm) rồi chạy lại trong vòng 24 giờ.")
         sys.exit(1)
-    log(f'Gửi vào nhóm: "{pick}"')
+    log(f'Gửi vào: "{pick}"')
     return pick, chats[pick]
 
 
@@ -123,16 +130,25 @@ def vnd(n):
 
 
 def caption(info):
+    """Nội dung tin nhắn (HTML của Telegram)."""
     t, c = info["tot"], info["cums"]
-    lines = [
-        f"📊 BÁO CÁO SL-DT NGÀY {info['day']}",
-        "Dịch vụ VNPT S-Defender",
-        "",
-        f"• Trong ngày: {vnd(t['sl'])} gói · DT gói cước {vnd(t['dt'])}đ · DT dịch vụ {vnd(t['dv'])}đ",
-    ]
-    for x in c:
-        lines.append(f"• {x['lb']}: {vnd(x['sl'])} gói · DT gói cước {vnd(x['dt'])}đ · DT dịch vụ {vnd(x['dv'])}đ")
-    lines += ["", f"Chi tiết: {SITE}"]
+    day = info["day"]
+
+    def block(icon, title, note, x):
+        return [
+            f"{icon} <b>{title}</b>{note}",
+            f"     ▫️ Sản lượng: <b>{vnd(x['sl'])}</b> gói",
+            f"     ▫️ DT gói cước: <b>{vnd(x['dt'])} đ</b>",
+            f"     ▫️ DT dịch vụ: <b>{vnd(x['dv'])} đ</b>",
+        ]
+
+    lines = [f"📊 <b>BÁO CÁO SL-DT NGÀY {day}</b>", "<i>Dịch vụ VNPT S-Defender</i>", ""]
+    lines += block("🔹", f"Trong ngày {day[:5]}", "", t)
+    if len(c) > 0:
+        lines += [""] + block("🔸", f"Lũy kế tháng {int(day[3:5])}", f" <i>(đến {day[:5]})</i>", c[0])
+    if len(c) > 1:
+        lines += [""] + block("📈", f"Lũy kế năm {day[6:]}", f" <i>(đến {day[:5]})</i>", c[1])
+    lines += ["", f'🔗 <a href="{SITE}">Xem chi tiết trên dashboard</a>']
     return "\n".join(lines)
 
 
@@ -159,7 +175,7 @@ def main():
         return
     for attempt in range(2):
         with OUT.open("rb") as f:
-            j = tg("sendPhoto", {"chat_id": chat_id, "caption": cap}, {"photo": (OUT.name, f, "image/jpeg")})
+            j = tg("sendPhoto", {"chat_id": chat_id, "caption": cap, "parse_mode": "HTML"}, {"photo": (OUT.name, f, "image/jpeg")})
         new_id = (j.get("parameters") or {}).get("migrate_to_chat_id")
         if not j.get("ok") and new_id:
             chats = load("chats.json", {})
