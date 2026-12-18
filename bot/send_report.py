@@ -128,10 +128,10 @@ def caption(info):
         f"📊 BÁO CÁO SL-DT NGÀY {info['day']}",
         "Dịch vụ VNPT S-Defender",
         "",
-        f"• Trong ngày: {vnd(t['sl'])} gói · DT gói cước {vnd(t['dt'])}đ",
+        f"• Trong ngày: {vnd(t['sl'])} gói · DT gói cước {vnd(t['dt'])}đ · DT dịch vụ {vnd(t['dv'])}đ",
     ]
     for x in c:
-        lines.append(f"• {x['lb']}: {vnd(x['sl'])} gói · {vnd(x['dt'])}đ")
+        lines.append(f"• {x['lb']}: {vnd(x['sl'])} gói · DT gói cước {vnd(x['dt'])}đ · DT dịch vụ {vnd(x['dv'])}đ")
     lines += ["", f"Chi tiết: {SITE}"]
     return "\n".join(lines)
 
