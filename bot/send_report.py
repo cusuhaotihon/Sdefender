@@ -28,6 +28,8 @@ FORCE = os.environ.get("FORCE", "false").lower() == "true"
 DRY = os.environ.get("DRY_RUN", "false").lower() == "true"
 # Lịch tự động: chỉ gửi đúng ngày N-2; chạy tay: nếu chưa có N-2 thì dùng ngày mới nhất
 STRICT = os.environ.get("STRICT_DAY", "false").lower() == "true"
+# MODE=tuan: báo cáo tuần tổng hợp toàn trang (ảnh A4) — gửi 16h15 thứ 6
+MODE = os.environ.get("MODE", "ngay").strip().lower()
 
 
 def log(*a):
@@ -191,6 +193,71 @@ def caption(info):
     return "\n".join(lines)
 
 
+# ---------- Báo cáo tuần (tổng hợp toàn trang, ảnh A4) ----------
+async def render_weekly():
+    from playwright.async_api import async_playwright
+
+    async with async_playwright() as p:
+        b = await p.chromium.launch()
+        ctx = await b.new_context(viewport={"width": 1280, "height": 900}, accept_downloads=True, locale="vi-VN",
+                                  timezone_id="Asia/Ho_Chi_Minh", service_workers="block")
+        await ctx.add_init_script(f"try{{localStorage.setItem('sd_gate_v2','{GATE}')}}catch(e){{}}")
+        pg = await ctx.new_page()
+        await pg.goto(f"{SITE}?bot={int(time.time())}", wait_until="networkidle", timeout=120000)
+        await pg.wait_for_function("typeof buildA4==='function' && typeof chkRev==='function' && typeof check==='function'", timeout=60000)
+        await pg.evaluate("Promise.all([check(),chkRev()])")
+        await pg.wait_for_timeout(1500)
+        info = await pg.evaluate("""() => {
+          const T=D.tasks||[],n=T.length,done=T.filter(t=>t.status==='Hoàn thành'),act=T.filter(t=>t.status==='Đang triển khai');
+          const today=new Date();today.setHours(0,0,0,0);const pdx=s=>{const m=String(s||'').match(/(\\d{1,2})\\/(\\d{1,2})\\/(\\d{4})/);return m?new Date(+m[3],+m[2]-1,+m[1]):null};
+          const open=T.filter(t=>t.status!=='Hoàn thành'),late=open.filter(t=>{const d=pdx(t.deadline);return d&&d<today});
+          const risks=T.filter(t=>(t.issue||'').trim()&&!/^\\[/.test(t.issue.trim()));
+          const avg=act.length?Math.round(act.reduce((a,t)=>a+(t.progress||0),0)/act.length):0;
+          const rows=(REV.T||[]).filter(r=>/^\\d{2}\\/\\d{4}$/.test(String(r[0])));const last=rows[rows.length-1]||[];const lk=(REV.T||[]).find(r=>/lũy kế/i.test(String(r[0])))||[];
+          return {n,done:done.length,act:act.length,avg,late:late.length,risk:risks.length,
+            tasks:T.map(t=>({name:t.name,progress:t.progress||0,status:t.status,deadline:t.deadline})),
+            month:String(last[0]||''),upto:String(last[12]||''),msl:last[1]||0,mdv:last[8]||0,mdt:last[9]||0,ysl:lk[1]||0,ydv:lk[8]||0,ydt:lk[9]||0};
+        }""")
+        async with pg.expect_download(timeout=90000) as dl:
+            await pg.evaluate("document.querySelector('#jmenu [data-g=\"a4\"]').click()")
+        d = await dl.value
+        await d.save_as(str(OUT))
+        await b.close()
+        return info
+
+
+def week_label():
+    from datetime import datetime, timedelta, timezone
+
+    now = datetime.now(timezone(timedelta(hours=7)))
+    mon = now - timedelta(days=now.weekday())
+    fri = mon + timedelta(days=4)
+    return now.isocalendar()[1], mon.strftime("%d/%m"), fri.strftime("%d/%m/%Y")
+
+
+def caption_weekly(info):
+    wk, mon, fri = week_label()
+    rate = round(info["done"] / info["n"] * 100) if info["n"] else 0
+    lines = [f"📋 <b>BÁO CÁO TUẦN {wk} ({mon} – {fri})</b>", "<i>Dịch vụ VNPT S-Defender</i>", "",
+             "✅ <b>Tiến độ công việc</b>",
+             f"     ▫️ Hoàn thành: <b>{info['done']}/{info['n']}</b> việc ({rate}%)",
+             f"     ▫️ Đang triển khai: <b>{info['act']}</b> việc · tiến độ TB <b>{info['avg']}%</b>",
+             f"     ▫️ Rủi ro / vướng mắc: <b>{info['risk']}</b> · quá hạn: <b>{info['late']}</b>"]
+    if info.get("month"):
+        m = int(info["month"][:2])
+        upto = f" <i>(đến {int(info['upto']):02d}/{info['month'][:2]})</i>" if str(info.get("upto")).isdigit() else ""
+        lines += ["", f"📊 <b>Sản lượng & doanh thu tháng {m}</b>{upto}",
+                  f"     ▫️ Sản lượng: <b>{vnd(info['msl'])}</b> gói",
+                  f"     ▫️ DT gói cước: <b>{vnd(info['mdt'])} đ</b>",
+                  f"     ▫️ DT dịch vụ: <b>{vnd(info['mdv'])} đ</b>",
+                  "", f"📈 <b>Lũy kế năm {fri[-4:]}</b>",
+                  f"     ▫️ Sản lượng: <b>{vnd(info['ysl'])}</b> gói",
+                  f"     ▫️ DT gói cước: <b>{vnd(info['ydt'])} đ</b>",
+                  f"     ▫️ DT dịch vụ: <b>{vnd(info['ydv'])} đ</b>"]
+    lines += ["", f"🔗 Xem chi tiết: {SITE}"]
+    return "\n".join(lines)
+
+
 def main():
     if not DRY and not TOKEN:
         log("Thiếu token bot: hãy thêm secret TELEGRAM_BOT_TOKEN trong Settings → Secrets and variables → Actions.")
@@ -201,18 +268,25 @@ def main():
             log("Token bot không hợp lệ:", me.get("description"))
             sys.exit(1)
         title, chat_id = resolve_chat()
-    info = asyncio.run(render())
-    if info is None:
-        return
-    log("Ngày báo cáo:", info["day"], "· tổng SL", info["tot"]["sl"])
-    cap = caption(info)
+    if MODE == "tuan":
+        info = asyncio.run(render_weekly())
+        wk, mon, fri = week_label()
+        info["day"] = f"tuần {wk} ({mon} – {fri})"
+        log("Báo cáo tuần:", info["day"])
+        cap = caption_weekly(info)
+    else:
+        info = asyncio.run(render())
+        if info is None:
+            return
+        log("Ngày báo cáo:", info["day"], "· tổng SL", info["tot"]["sl"])
+        cap = caption(info)
     if DRY:
         log(cap)
         return
     sent = load("sent.json", {})
-    key = str(chat_id)
+    key = ("tuan:" if MODE == "tuan" else "") + str(chat_id)
     if sent.get(key) == info["day"] and not FORCE:
-        log(f"Ngày {info['day']} đã gửi vào nhóm này rồi, chưa có số liệu ngày mới nên không gửi lại.")
+        log(f"Báo cáo {info['day']} đã gửi vào nhóm này rồi nên không gửi lại.")
         return
     for attempt in range(2):
         with OUT.open("rb") as f:
@@ -230,7 +304,7 @@ def main():
         sys.exit(1)
     sent[key] = info["day"]
     save("sent.json", sent)
-    log("Đã gửi ảnh báo cáo ngày", info["day"])
+    log("Đã gửi ảnh báo cáo", info["day"])
 
 
 if __name__ == "__main__":
