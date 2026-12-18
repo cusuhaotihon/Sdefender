@@ -77,10 +77,8 @@ def resolve_chat():
                 chats[c["title"]] = c["id"]
             elif c.get("type") == "private":
                 name = " ".join(x for x in (c.get("first_name"), c.get("last_name")) if x)
-                if name:
-                    chats["Riêng: " + name] = c["id"]
-                if c.get("username"):
-                    chats["@" + c["username"]] = c["id"]
+                chats.pop("Riêng: " + name, None)  # đưa lên cuối = gần nhất
+                chats["Riêng: " + (name or str(c["id"]))] = c["id"]
             if m.get("migrate_to_chat_id") and c.get("title"):
                 chats[c["title"]] = m["migrate_to_chat_id"]
     save("chats.json", chats)
@@ -88,9 +86,12 @@ def resolve_chat():
     exact = [t for t in chats if norm(t) == want]
     part = [t for t in chats if want and want in norm(t)]
     words = [t for t in chats if want and set(want.split()) <= set(norm(t).replace("riêng:", "").split())]
+    privs = [t for t in chats if t.startswith("Riêng: ")]
+    if want in ("riêng", "rieng", "private") and privs:
+        words = [privs[-1]]
     pick = (exact or part or words or [None])[0]
     if not pick:
-        log(f'Chưa thấy nhóm "{CHAT_TITLE}". Bot biết {len(chats)} nhóm.')
+        log(f'Chưa thấy nhóm "{CHAT_TITLE}". Bot biết {len(chats) - len(privs)} nhóm và {len(privs)} đoạn chat riêng.')
         log("Hãy thêm bot vào nhóm (hoặc gửi một tin nhắn có @tên_bot trong nhóm) rồi chạy lại trong vòng 24 giờ.")
         sys.exit(1)
     log(f'Gửi vào: "{pick}"')
