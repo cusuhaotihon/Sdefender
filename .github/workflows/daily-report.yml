@@ -2,8 +2,8 @@ name: Bot báo cáo SL-DT ngày
 
 on:
   schedule:
-    # 01:55 UTC = 08:55 giờ Việt Nam; GitHub thường chạy trễ vài phút nên tin đến khoảng 9h
-    - cron: "55 1 * * *"
+    # 02:55 UTC = 09:55 giờ Việt Nam; GitHub thường chạy trễ vài phút nên tin đến khoảng 10h
+    - cron: "55 2 * * *"
   workflow_dispatch:
     inputs:
       chat_title:
@@ -14,6 +14,10 @@ on:
         description: "Gửi lại kể cả khi ngày này đã gửi"
         type: boolean
         default: true
+      dry_run:
+        description: "Chỉ kiểm tra (tìm nhóm, xuất ảnh) — không gửi"
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -28,8 +32,9 @@ jobs:
     timeout-minutes: 20
     env:
       TG_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
-      # Nhóm nhận báo cáo hằng ngày. Đang chạy thử ở nhóm "Chơi đồ".
-      CHAT_TITLE: ${{ inputs.chat_title || 'Chơi đồ' }}
+      # Nhóm nhận báo cáo hằng ngày
+      CHAT_TITLE: ${{ inputs.chat_title || 'VNPT Sdefender-Tài liệu' }}
+      DRY_RUN: ${{ inputs.dry_run && 'true' || 'false' }}
       FORCE: ${{ inputs.force && 'true' || 'false' }}
     steps:
       - uses: actions/checkout@v4

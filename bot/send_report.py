@@ -140,7 +140,7 @@ def main():
     if not DRY and not TOKEN:
         log("Thiếu token bot: hãy thêm secret TELEGRAM_BOT_TOKEN trong Settings → Secrets and variables → Actions.")
         sys.exit(1)
-    if not DRY:
+    if TOKEN:
         me = tg("getMe")
         if not me.get("ok"):
             log("Token bot không hợp lệ:", me.get("description"))
