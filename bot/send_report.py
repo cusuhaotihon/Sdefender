@@ -131,6 +131,8 @@ async def render():
         await pg.wait_for_function("typeof drData==='function' && typeof chkRev==='function'", timeout=60000)
         await pg.evaluate("chkRev()")  # lấy số liệu mới nhất trực tiếp từ Google Sheet
         await pg.wait_for_function("(()=>{const d=drData();return !!(d&&d.days&&d.days.length)})()", timeout=60000)
+        # Ngày gửi là thứ 7/CN: được dùng số liệu sheet dự phòng (giá niêm yết) khi report chưa có ngày N-2
+        await pg.evaluate("(w)=>{window.DR_NODX=!w}", is_weekend() or not STRICT)
         info = await pg.evaluate(
             "(t)=>{drDay=t;renderDR();const d=drData();return {day:drDay,want:t,tot:d.tot,cums:d.cums}}", target_day()
         )
@@ -154,6 +156,12 @@ def target_day():
 
     d = datetime.now(timezone(timedelta(hours=7))) - timedelta(days=2)
     return d.strftime("%d/%m/%Y")
+
+
+def is_weekend():
+    from datetime import datetime, timedelta, timezone
+
+    return datetime.now(timezone(timedelta(hours=7))).weekday() >= 5
 
 
 def vnd(n):

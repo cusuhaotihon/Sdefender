@@ -956,8 +956,13 @@ const num=x=>{const v=parseInt(String(x==null?'':x).replace(/[^\d-]/g,''),10);re
 async function fetchTab(name,numFrom){const r=await fetch(SHEET_BASE+encodeURIComponent(name)+'&t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('rev');
  const rows=csvParse(await r.text()).filter(x=>(x[0]||'').trim());if(rows.length<2)throw new Error('rev');
  return rows.map((x,i)=>i===0?x.map(c=>c.trim()):x.map((c,j)=>j<numFrom?c.trim():num(c)))}
+// Số liệu ngày dự phòng (dùng cho Báo cáo SL-DT ngày khi report chưa có ngày đó): SL theo sheet, DT gói cước = SL × giá niêm yết
+const DX_URL='https://docs.google.com/spreadsheets/d/19jOuOyNTawFQDJ_CrorS4KOHPSqJDI69_UTLeEP6mkI/gviz/tq?tqx=out:csv&headers=0&gid=1473787936';
+const DX_COLS=[['VCLOUD_SDEFENDER_SCA11',11000],['VCLOUD_SDEFENDER_SDR28',28000],['SDE10',10000],['MI_SDE35',35000],['MI_SCAM99',99000],['MI_SCAM99_6M',594000],['MI_SCAM99_12M',1188000],['MI_SDE125',125000],['MI_SDE125_6M',750000],['MI_SDE125_12M',1500000]];
+async function fetchDX(){const r=await fetch(DX_URL+'&t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('dx');const out=[];
+ csvParse(await r.text()).forEach(x=>{const d=String(x[0]||'').trim();if(!/^\d{2}\/\d{2}\/\d{4}$/.test(d))return;DX_COLS.forEach(([c,p],i)=>{const q=num(x[1+2*i]);if(q)out.push([d,c,q,q*p])})});return out}
 async function chkRev(){try{const[T,P,G,M,D,K,C,PK2,WK,PP,DY]=await Promise.all([fetchTab('DT theo tháng',1),fetchTab('DT theo tỉnh',1),fetchTab('DT theo gói',1),fetchTab('SL tỉnh theo tháng',1),fetchTab('DT theo dịch vụ',1),fetchTab('SL theo nhóm kênh',1).catch(()=>REV.K),fetchTab('SL theo kênh bán',2).catch(()=>REV.C),fetchTab('Kênh theo gói',4).catch(()=>REV.P),fetchTab('Kênh theo tuần',7).catch(()=>REV.W),fetchTab('SL gói theo tỉnh',2).catch(()=>REV.PP),fetchTab('DT theo ngày',2).catch(()=>REV.DY)]);
- const nr={T,P,G,M,D,K,C,P2:PK2,W:WK,PP,DY};if(JSON.stringify(nr)!==JSON.stringify(REV)){REV=nr;renderRev();saveCache()}}catch(e){}}
+ const DX=await fetchDX().catch(()=>REV.DX||[]);const nr={T,P,G,M,D,K,C,P2:PK2,W:WK,PP,DY,DX};if(JSON.stringify(nr)!==JSON.stringify(REV)){REV=nr;renderRev();saveCache()}}catch(e){}}
 
 const CKEY='sd_collapsed_v1';let CS={};try{CS=JSON.parse(localStorage.getItem(CKEY))||{}}catch(e){}
 const CHEV='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
@@ -974,7 +979,8 @@ $('pk-m').querySelectorAll('button').forEach(b=>b.onclick=()=>{pkMet=b.dataset.v
 $('kn-m').querySelectorAll('button').forEach(b=>b.onclick=()=>{knMet=b.dataset.v;$('kn-m').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));renderKN()});
 let drDay='';
 function drData(){const D2=REV.D;if(!D2||D2.length<3)return null;const rows=D2.slice(1).filter(r=>r[0]&&!/^tổng$/i.test(r[0]));
- const DY=(REV.DY||[]).slice(1).filter(r=>r[0]&&/^\d{2}\/\d{2}\/\d{4}$/.test(String(r[0])));if(!DY.length)return null;
+ const DY0=(REV.DY||[]).slice(1).filter(r=>r[0]&&/^\d{2}\/\d{2}\/\d{4}$/.test(String(r[0])));const has=new Set(DY0.map(r=>String(r[0])));
+ const DY=window.DR_NODX?DY0:DY0.concat((REV.DX||[]).filter(r=>!has.has(String(r[0]))));if(!DY.length)return null;
  const key=d=>d.slice(6)+d.slice(3,5)+d.slice(0,2),days=[...new Set(DY.map(r=>String(r[0])))].sort((a,b)=>key(a)<key(b)?1:-1);
  if(!days.includes(drDay))drDay=days[0];const o={};DY.forEach(r=>{if(String(r[0])!==drDay)return;const k=String(r[1]).trim(),a=o[k]||(o[k]={sl:0,dt:0});a.sl+=+r[2]||0;a.dt+=+r[3]||0});
  const ORD=['SDE10','SDE125','SCAM99','SDE35','SCA11','SDR28'],grp=r=>!(+r[1])?2:/_(6M|12M)$/i.test(r[0])?1:0,ix=r=>{const i=ORD.indexOf(SNM(r[0]));return i<0?99:i};
@@ -1056,7 +1062,7 @@ $('pv-per').onchange=e=>{pvSel=e.target.value;renderPV()};
 $('colAll').onclick=()=>{document.querySelectorAll('.card:has(>.card-head .cbtn)').forEach(c=>setCard(c,true,true))};
 $('expAll').onclick=()=>{document.querySelectorAll('.card:has(>.card-head .cbtn)').forEach(c=>setCard(c,false,true));setTimeout(resizeCharts,30)};
 async function withExpanded(fn){const was=[...document.querySelectorAll('.card.collapsed')];was.forEach(c=>c.classList.remove('collapsed'));resizeCharts();await new Promise(r=>setTimeout(r,250));try{return await fn()}finally{was.forEach(c=>c.classList.add('collapsed'))}}
-const BUILD='1797584271';
+const BUILD='1797585146';
 let verShown=false;
 async function latestVer(){try{const r=await fetch('version.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return null;const j=await r.json();return j.v||null}catch(e){return null}}
 async function hardReload(v){try{await fetch(location.pathname+'?v='+encodeURIComponent(v||Date.now()),{cache:'reload'})}catch(e){}const u=new URL(location.href);u.searchParams.set('v',v||Date.now());location.replace(u.toString())}
