@@ -35,6 +35,8 @@ jobs:
       # Nhóm nhận báo cáo hằng ngày
       CHAT_TITLE: ${{ inputs.chat_title || 'VNPT Sdefender-Tài liệu' }}
       DRY_RUN: ${{ inputs.dry_run && 'true' || 'false' }}
+      # Lịch tự động chỉ gửi số liệu ngày N-2; chạy tay thì lấy N-2 hoặc ngày mới nhất
+      STRICT_DAY: ${{ github.event_name == 'schedule' && 'true' || 'false' }}
       FORCE: ${{ inputs.force && 'true' || 'false' }}
     steps:
       - uses: actions/checkout@v4

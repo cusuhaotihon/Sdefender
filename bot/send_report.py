@@ -26,6 +26,8 @@ TOKEN = os.environ.get("TG_TOKEN", "").strip()
 CHAT_TITLE = os.environ.get("CHAT_TITLE", "").strip()
 FORCE = os.environ.get("FORCE", "false").lower() == "true"
 DRY = os.environ.get("DRY_RUN", "false").lower() == "true"
+# Lịch tự động: chỉ gửi đúng ngày N-2; chạy tay: nếu chưa có N-2 thì dùng ngày mới nhất
+STRICT = os.environ.get("STRICT_DAY", "false").lower() == "true"
 
 
 def log(*a):
@@ -117,13 +119,29 @@ async def render():
         await pg.wait_for_function("typeof drData==='function' && typeof chkRev==='function'", timeout=60000)
         await pg.evaluate("chkRev()")  # lấy số liệu mới nhất trực tiếp từ Google Sheet
         await pg.wait_for_function("(()=>{const d=drData();return !!(d&&d.days&&d.days.length)})()", timeout=60000)
-        info = await pg.evaluate("(()=>{drDay='';renderDR();const d=drData();return {day:drDay,tot:d.tot,cums:d.cums}})()")
+        info = await pg.evaluate(
+            "(t)=>{drDay=t;renderDR();const d=drData();return {day:drDay,want:t,tot:d.tot,cums:d.cums}}", target_day()
+        )
+        if info["day"] != info["want"]:
+            if STRICT:
+                log(f"Chưa có số liệu ngày {info['want']} (N-2) trên Google Sheet nên hôm nay chưa gửi. Ngày mới nhất đang có: {info['day']}.")
+                await b.close()
+                return None
+            log(f"Chưa có số liệu ngày {info['want']}, dùng ngày mới nhất đang có: {info['day']}.")
         async with pg.expect_download(timeout=60000) as dl:
             await pg.evaluate("drJpg()")
         d = await dl.value
         await d.save_as(str(OUT))
         await b.close()
         return info
+
+
+def target_day():
+    """Ngày báo cáo = N-2 (N là ngày gửi, theo giờ Việt Nam)."""
+    from datetime import datetime, timedelta, timezone
+
+    d = datetime.now(timezone(timedelta(hours=7))) - timedelta(days=2)
+    return d.strftime("%d/%m/%Y")
 
 
 def vnd(n):
@@ -164,6 +182,8 @@ def main():
             sys.exit(1)
         title, chat_id = resolve_chat()
     info = asyncio.run(render())
+    if info is None:
+        return
     log("Ngày báo cáo:", info["day"], "· tổng SL", info["tot"]["sl"])
     cap = caption(info)
     if DRY:
