@@ -1,0 +1,180 @@
+"""Bot báo cáo sản lượng ngày VNPT S-Defender.
+
+Mở dashboard, xuất ảnh "Báo cáo sản lượng ngày" của ngày mới nhất trên Google Sheet
+rồi gửi ảnh vào nhóm Telegram qua bot.
+
+Biến môi trường:
+  TG_TOKEN    token của bot (GitHub secret TELEGRAM_BOT_TOKEN) — không bao giờ in ra log
+  CHAT_TITLE  tên nhóm Telegram cần gửi (khớp gần đúng, không phân biệt hoa thường)
+  FORCE       "true" để gửi lại cả khi ngày này đã gửi vào nhóm đó
+  DRY_RUN     "true" để chỉ xuất ảnh, không gửi
+  SITE        địa chỉ dashboard (mặc định bản trên GitHub Pages)
+"""
+import asyncio
+import json
+import os
+import pathlib
+import sys
+import time
+import unicodedata
+
+SITE = os.environ.get("SITE", "https://cusuhaotihon.github.io/Sdefender/")
+GATE = "1e7be159cbf5d5a11d0c541090a303da57eb3457726a809a638da63083591d37"
+STATE_DIR = pathlib.Path(os.environ.get("STATE_DIR", ".bot-state"))
+OUT = pathlib.Path(os.environ.get("OUT", "bao-cao-ngay.jpg"))
+TOKEN = os.environ.get("TG_TOKEN", "").strip()
+CHAT_TITLE = os.environ.get("CHAT_TITLE", "").strip()
+FORCE = os.environ.get("FORCE", "false").lower() == "true"
+DRY = os.environ.get("DRY_RUN", "false").lower() == "true"
+
+
+def log(*a):
+    print(*a, flush=True)
+
+
+def norm(s):
+    s = unicodedata.normalize("NFC", s or "").casefold().strip()
+    return " ".join(s.split())
+
+
+# ---------- trạng thái (lưu bằng actions/cache, không commit lên repo công khai) ----------
+def load(name, default):
+    try:
+        return json.loads((STATE_DIR / name).read_text("utf-8"))
+    except Exception:
+        return default
+
+
+def save(name, data):
+    STATE_DIR.mkdir(parents=True, exist_ok=True)
+    (STATE_DIR / name).write_text(json.dumps(data, ensure_ascii=False, indent=1), "utf-8")
+
+
+# ---------- Telegram ----------
+def tg(method, data=None, files=None):
+    import requests
+
+    r = requests.post(f"https://api.telegram.org/bot{TOKEN}/{method}", data=data, files=files, timeout=60)
+    try:
+        j = r.json()
+    except Exception:
+        j = {"ok": False, "description": f"HTTP {r.status_code}"}
+    return j
+
+
+def resolve_chat():
+    chats = load("chats.json", {})
+    j = tg("getUpdates", {"allowed_updates": json.dumps(["message", "my_chat_member", "chat_member"])})
+    if not j.get("ok"):
+        log("Không đọc được cập nhật của bot:", j.get("description"))
+    for u in j.get("result", []):
+        for k in ("message", "my_chat_member", "chat_member", "edited_message"):
+            m = u.get(k)
+            if not m:
+                continue
+            c = m.get("chat", {})
+            if c.get("type") in ("group", "supergroup") and c.get("title"):
+                chats[c["title"]] = c["id"]
+            if m.get("migrate_to_chat_id") and c.get("title"):
+                chats[c["title"]] = m["migrate_to_chat_id"]
+    save("chats.json", chats)
+    want = norm(CHAT_TITLE)
+    exact = [t for t in chats if norm(t) == want]
+    part = [t for t in chats if want and want in norm(t)]
+    pick = (exact or part or [None])[0]
+    if not pick:
+        log(f'Chưa thấy nhóm "{CHAT_TITLE}". Bot biết {len(chats)} nhóm.')
+        log("Hãy thêm bot vào nhóm (hoặc gửi một tin nhắn có @tên_bot trong nhóm) rồi chạy lại trong vòng 24 giờ.")
+        sys.exit(1)
+    log(f'Gửi vào nhóm: "{pick}"')
+    return pick, chats[pick]
+
+
+# ---------- Xuất ảnh từ dashboard ----------
+async def render():
+    from playwright.async_api import async_playwright
+
+    async with async_playwright() as p:
+        b = await p.chromium.launch()
+        ctx = await b.new_context(
+            viewport={"width": 1280, "height": 900},
+            accept_downloads=True,
+            locale="vi-VN",
+            timezone_id="Asia/Ho_Chi_Minh",
+            service_workers="block",
+        )
+        await ctx.add_init_script(f"try{{localStorage.setItem('sd_gate_v2','{GATE}')}}catch(e){{}}")
+        pg = await ctx.new_page()
+        await pg.goto(f"{SITE}?bot={int(time.time())}", wait_until="networkidle", timeout=120000)
+        await pg.wait_for_function("typeof drData==='function' && typeof chkRev==='function'", timeout=60000)
+        await pg.evaluate("chkRev()")  # lấy số liệu mới nhất trực tiếp từ Google Sheet
+        await pg.wait_for_function("(()=>{const d=drData();return !!(d&&d.days&&d.days.length)})()", timeout=60000)
+        info = await pg.evaluate("(()=>{drDay='';renderDR();const d=drData();return {day:drDay,tot:d.tot,cums:d.cums}})()")
+        async with pg.expect_download(timeout=60000) as dl:
+            await pg.evaluate("drJpg()")
+        d = await dl.value
+        await d.save_as(str(OUT))
+        await b.close()
+        return info
+
+
+def vnd(n):
+    return f"{int(round(n)):,}".replace(",", ".")
+
+
+def caption(info):
+    t, c = info["tot"], info["cums"]
+    lines = [
+        f"📊 BÁO CÁO SẢN LƯỢNG NGÀY {info['day']}",
+        "Dịch vụ VNPT S-Defender",
+        "",
+        f"• Trong ngày: {vnd(t['sl'])} gói · DT gói cước {vnd(t['dt'])}đ",
+    ]
+    for x in c:
+        lines.append(f"• {x['lb']}: {vnd(x['sl'])} gói · {vnd(x['dt'])}đ")
+    lines += ["", f"Chi tiết: {SITE}"]
+    return "\n".join(lines)
+
+
+def main():
+    if not DRY and not TOKEN:
+        log("Thiếu token bot: hãy thêm secret TELEGRAM_BOT_TOKEN trong Settings → Secrets and variables → Actions.")
+        sys.exit(1)
+    if not DRY:
+        me = tg("getMe")
+        if not me.get("ok"):
+            log("Token bot không hợp lệ:", me.get("description"))
+            sys.exit(1)
+        title, chat_id = resolve_chat()
+    info = asyncio.run(render())
+    log("Ngày báo cáo:", info["day"], "· tổng SL", info["tot"]["sl"])
+    cap = caption(info)
+    if DRY:
+        log(cap)
+        return
+    sent = load("sent.json", {})
+    key = str(chat_id)
+    if sent.get(key) == info["day"] and not FORCE:
+        log(f"Ngày {info['day']} đã gửi vào nhóm này rồi, chưa có số liệu ngày mới nên không gửi lại.")
+        return
+    for attempt in range(2):
+        with OUT.open("rb") as f:
+            j = tg("sendPhoto", {"chat_id": chat_id, "caption": cap}, {"photo": (OUT.name, f, "image/jpeg")})
+        new_id = (j.get("parameters") or {}).get("migrate_to_chat_id")
+        if not j.get("ok") and new_id:
+            chats = load("chats.json", {})
+            chats[title] = new_id
+            save("chats.json", chats)
+            chat_id, key = new_id, str(new_id)
+            continue
+        break
+    if not j.get("ok"):
+        log("Gửi ảnh không thành công:", j.get("description"))
+        sys.exit(1)
+    sent[key] = info["day"]
+    save("sent.json", sent)
+    log("Đã gửi ảnh báo cáo ngày", info["day"])
+
+
+if __name__ == "__main__":
+    main()

@@ -1,0 +1,56 @@
+name: Bot báo cáo sản lượng ngày
+
+on:
+  schedule:
+    # 01:55 UTC = 08:55 giờ Việt Nam; GitHub thường chạy trễ vài phút nên tin đến khoảng 9h
+    - cron: "55 1 * * *"
+  workflow_dispatch:
+    inputs:
+      chat_title:
+        description: "Tên nhóm Telegram (để trống = nhóm mặc định)"
+        required: false
+        default: ""
+      force:
+        description: "Gửi lại kể cả khi ngày này đã gửi"
+        type: boolean
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: tg-daily-report
+  cancel-in-progress: false
+
+jobs:
+  send:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    env:
+      TG_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      # Nhóm nhận báo cáo hằng ngày. Đang chạy thử ở nhóm "Chơi đồ".
+      CHAT_TITLE: ${{ inputs.chat_title || 'Chơi đồ' }}
+      FORCE: ${{ inputs.force && 'true' || 'false' }}
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Cài Playwright
+        run: |
+          pip install -q playwright requests
+          python -m playwright install --with-deps chromium
+      - name: Khôi phục trạng thái bot
+        uses: actions/cache/restore@v4
+        with:
+          path: .bot-state
+          key: tg-state-${{ github.run_id }}
+          restore-keys: tg-state-
+      - name: Xuất ảnh và gửi Telegram
+        run: python bot/send_report.py
+      - name: Lưu trạng thái bot
+        if: always()
+        uses: actions/cache/save@v4
+        with:
+          path: .bot-state
+          key: tg-state-${{ github.run_id }}
