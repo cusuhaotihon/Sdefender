@@ -21,7 +21,7 @@ import time
 import unicodedata
 
 SITE = os.environ.get("SITE", "https://cusuhaotihon.github.io/Sdefender/")
-GATE = "1e7be159cbf5d5a11d0c541090a303da57eb3457726a809a638da63083591d37"
+GATE = "9f7f7b7bc9dca3b1115a783cc90f390847c2767a117a3b33d6527812803b2a68"
 STATE_DIR = pathlib.Path(os.environ.get("STATE_DIR", ".bot-state"))
 OUT = pathlib.Path(os.environ.get("OUT", "bao-cao-ngay.jpg"))
 TOKEN = os.environ.get("TG_TOKEN", "").strip()
