@@ -11,7 +11,7 @@ on:
       mode:
         description: "Loại báo cáo"
         type: choice
-        options: [ngay, tuan]
+        options: [ngay, tuan, xoa]
         default: ngay
       chat_title:
         description: "Tên nhóm Telegram (để trống = nhóm mặc định)"
@@ -21,6 +21,10 @@ on:
         description: "Gửi lại kể cả khi ngày này đã gửi"
         type: boolean
         default: true
+      match:
+        description: "Chế độ xoa: đoạn chữ có trong tin cần xoá"
+        required: false
+        default: ""
       dry_run:
         description: "Chỉ kiểm tra (tìm nhóm, xuất ảnh) — không gửi"
         type: boolean
@@ -46,6 +50,7 @@ jobs:
       # Lịch tự động chỉ gửi số liệu ngày N-2; chạy tay thì lấy N-2 hoặc ngày mới nhất
       STRICT_DAY: ${{ github.event_name == 'schedule' && 'true' || 'false' }}
       FORCE: ${{ inputs.force && 'true' || 'false' }}
+      MATCH: ${{ inputs.match }}
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
@@ -62,7 +67,8 @@ jobs:
           key: tg-state-${{ github.run_id }}
           restore-keys: tg-state-
       - name: Xuất ảnh và gửi Telegram
-        run: python bot/send_report.py
+        run: |
+          if [ "$MODE" = "xoa" ]; then python bot/delete_msg.py; else python bot/send_report.py; fi
       - name: Lưu trạng thái bot
         if: always()
         uses: actions/cache/save@v4
