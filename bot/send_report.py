@@ -12,7 +12,9 @@ Biến môi trường:
 """
 import asyncio
 import json
+import html
 import os
+import re
 import pathlib
 import sys
 import time
@@ -240,18 +242,64 @@ def week_label():
     return now.isocalendar()[1], mon.strftime("%d/%m"), fri.strftime("%d/%m/%Y")
 
 
+def _pd(d):
+    m = re.match(r"\s*(\d{1,2})/(\d{1,2})/(\d{4})", str(d or ""))
+    return (int(m.group(3)), int(m.group(2)), int(m.group(1))) if m else (9999, 12, 31)
+
+
+def progress_lines(info):
+    from datetime import datetime, timedelta, timezone
+
+    now = datetime.now(timezone(timedelta(hours=7)))
+    today = (now.year, now.month, now.day)
+    T = info.get("tasks") or []
+    if not T:
+        return []
+    n, done = len(T), [t for t in T if t["status"] == "Hoàn thành"]
+    act = [t for t in T if t["status"] != "Hoàn thành"]
+    avg = round(sum(t["progress"] for t in act) / len(act)) if act else 100
+
+    def left(t):
+        y, m, d = _pd(t["deadline"])
+        try:
+            return (datetime(y, m, d).date() - datetime(*today).date()).days
+        except ValueError:
+            return 999
+
+    late = [t for t in act if left(t) < 0]
+    out = ["✅ <b>Tiến độ công việc</b>",
+           f"<i>Hoàn thành {len(done)}/{n} việc · đang làm {len(act)} việc, tiến độ TB {avg}%"
+           + (f" · quá hạn {len(late)}" if late else "") + "</i>"]
+    for t in sorted(act, key=lambda t: (_pd(t["deadline"]), -t["progress"])) + sorted(done, key=lambda t: _pd(t["deadline"])):
+        dl = left(t)
+        if t["status"] == "Hoàn thành":
+            ic = "✅"
+        elif dl < 0:
+            ic = "🔴"
+        elif dl <= 7:
+            ic = "🟠"
+        else:
+            ic = "🔵"
+        d = str(t["deadline"])[:5]
+        out.append(f"{ic} <b>{t['progress']}%</b> · {html.escape(str(t['name']))} <i>(hạn {d})</i>")
+    return out
+
+
 def caption_weekly(info):
     wk, mon, fri = week_label()
     w = info.get("wk") or {}
     lines = [f"📋 <b>BÁO CÁO TUẦN {wk} ({mon} – {fri})</b>", "<i>Dịch vụ VNPT S-Defender</i>", ""]
+    pl = progress_lines(info)
+    if pl:
+        lines += pl + [""]
     if w.get("n"):
         rng = w["from"][:5] if w["from"] == w["to"] else f"{w['from'][:5]} – {w['to'][:5]}"
-        lines += [f"📊 <b>Số liệu trong tuần</b> <i>({rng})</i>",
+        lines += [f"📊 <b>Sản lượng, doanh thu trong tuần</b> <i>({rng})</i>",
                   f"     ▫️ Sản lượng: <b>{vnd(w['sl'])}</b> gói",
                   f"     ▫️ DT gói cước: <b>{vnd(w['dt'])} đ</b>",
                   f"     ▫️ DT dịch vụ: <b>{vnd(w['dv'])} đ</b>"]
     else:
-        lines += ["📊 Tuần này chưa có số liệu ngày."]
+        lines += ["📊 Tuần này chưa có số liệu sản lượng, doanh thu ngày."]
     lines += ["", f"🔗 Xem chi tiết: {SITE}"]
     return "\n".join(lines)
 
@@ -287,8 +335,10 @@ def main():
         log(f"Báo cáo {info['day']} đã gửi vào nhóm này rồi nên không gửi lại.")
         return
     for attempt in range(2):
+        long_cap = len(re.sub(r"<[^>]+>", "", cap)) > 1000
+        pcap = cap.split("\n")[0] if long_cap else cap
         with OUT.open("rb") as f:
-            j = tg("sendPhoto", {"chat_id": chat_id, "caption": cap, "parse_mode": "HTML"}, {"photo": (OUT.name, f, "image/jpeg")})
+            j = tg("sendPhoto", {"chat_id": chat_id, "caption": pcap, "parse_mode": "HTML"}, {"photo": (OUT.name, f, "image/jpeg")})
         new_id = (j.get("parameters") or {}).get("migrate_to_chat_id")
         if not j.get("ok") and new_id:
             chats = load("chats.json", {})
@@ -300,6 +350,11 @@ def main():
     if not j.get("ok"):
         log("Gửi ảnh không thành công:", j.get("description"))
         sys.exit(1)
+    if long_cap:
+        j2 = tg("sendMessage", {"chat_id": chat_id, "text": cap, "parse_mode": "HTML", "disable_web_page_preview": "true"})
+        if not j2.get("ok"):
+            log("Gửi nội dung báo cáo không thành công:", j2.get("description"))
+            sys.exit(1)
     sent[key] = info["day"]
     save("sent.json", sent)
     log("Đã gửi ảnh báo cáo", info["day"])
