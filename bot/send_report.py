@@ -207,6 +207,7 @@ async def render_weekly():
         pg = await ctx.new_page()
         await pg.goto(f"{SITE}?bot={int(time.time())}", wait_until="networkidle", timeout=120000)
         await pg.wait_for_function("typeof buildA4==='function' && typeof chkRev==='function' && typeof check==='function'", timeout=60000)
+        await pg.evaluate("window.DR_NODX=true")
         await pg.evaluate("Promise.all([check(),chkRev()])")
         await pg.wait_for_timeout(1500)
         info = await pg.evaluate("""() => {
@@ -217,10 +218,11 @@ async def render_weekly():
           const avg=act.length?Math.round(act.reduce((a,t)=>a+(t.progress||0),0)/act.length):0;
           const rows=(REV.T||[]).filter(r=>/^\\d{2}\\/\\d{4}$/.test(String(r[0])));const last=rows[rows.length-1]||[];const NN=v=>typeof v==='number'?v:(+String(v||'').replace(/[^0-9-]/g,'')||0);const yr=String(last[0]||'').slice(3);const yrows=rows.filter(r=>String(r[0]).slice(3)===yr);const lk=[0,1,8,9].reduce((o,k)=>{o[k]=yrows.reduce((a,r)=>a+(NN(r[k])),0);return o},[]);
           return {n,done:done.length,act:act.length,avg,late:late.length,risk:risks.length,
-            wk:(()=>{const now=new Date();now.setHours(0,0,0,0);const mon=new Date(now);mon.setDate(now.getDate()-((now.getDay()+6)%7));
-              const k=d=>d.slice(6)+d.slice(3,5)+d.slice(0,2),p2=x=>String(x).padStart(2,'0'),ks=x=>''+x.getFullYear()+p2(x.getMonth()+1)+p2(x.getDate());
-              const lo=ks(mon),hi=ks(now),d0=drData();if(!d0)return null;const keep=drDay;
-              const ds=d0.days.filter(d=>k(d)>=lo&&k(d)<=hi).sort((a,b)=>k(a)<k(b)?-1:1);const a={sl:0,dt:0,dv:0,from:ds[0]||'',to:ds[ds.length-1]||'',n:ds.length};
+            wk:(()=>{const p2=x=>String(x).padStart(2,'0'),ks=x=>''+x.getFullYear()+p2(x.getMonth()+1)+p2(x.getDate()),fs=x=>p2(x.getDate())+'/'+p2(x.getMonth()+1)+'/'+x.getFullYear();
+              const end=new Date();end.setHours(0,0,0,0);end.setDate(end.getDate()-2);const st=new Date(end);st.setDate(end.getDate()-6);
+              const k=d=>d.slice(6)+d.slice(3,5)+d.slice(0,2),lo=ks(st),hi=ks(end);
+              const a={sl:0,dt:0,dv:0,from:fs(st),to:fs(end),n:0,have:[]};const d0=drData();if(!d0)return a;const keep=drDay;
+              const ds=d0.days.filter(d=>k(d)>=lo&&k(d)<=hi);a.n=ds.length;a.have=ds;
               ds.forEach(d=>{drDay=d;const t=drData().tot;a.sl+=t.sl;a.dt+=t.dt;a.dv+=t.dv});drDay=keep;return a})(),
             tasks:T.map(t=>({name:t.name,progress:t.progress||0,status:t.status,deadline:t.deadline})),
             month:String(last[0]||''),upto:String(last[12]||''),msl:NN(last[1]),mdv:NN(last[8]),mdt:NN(last[9]),ysl:lk[1]||0,ydv:lk[8]||0,ydt:lk[9]||0};
@@ -245,21 +247,23 @@ def week_label():
 def caption_weekly(info):
     wk, mon, fri = week_label()
     w = info.get("wk") or {}
-    lines = [f"📋 <b>BÁO CÁO TUẦN {wk} ({mon} – {fri})</b>", "<i>Dịch vụ VNPT S-Defender</i>", ""]
+    lines = [f"📋 <b>BÁO CÁO TUẦN {wk} · ngày {fri}</b>", "<i>Dịch vụ VNPT S-Defender</i>", ""]
     if info.get("n"):
         rate = round(info["done"] / info["n"] * 100)
         lines += ["✅ <b>Tiến độ công việc</b>",
                   f"     ▫️ Hoàn thành: <b>{info['done']}/{info['n']}</b> việc ({rate}%)",
                   f"     ▫️ Đang triển khai: <b>{info['act']}</b> việc · tiến độ TB <b>{info['avg']}%</b>",
                   f"     ▫️ Rủi ro / vướng mắc: <b>{info['risk']}</b> · quá hạn: <b>{info['late']}</b>", ""]
+    rng = f"{w.get('from','')[:5]} – {w.get('to','')}"
+    lines += [f"📊 <b>Sản lượng, doanh thu 7 ngày</b> <i>({rng})</i>"]
     if w.get("n"):
-        rng = w["from"][:5] if w["from"] == w["to"] else f"{w['from'][:5]} – {w['to'][:5]}"
-        lines += [f"📊 <b>Sản lượng, doanh thu trong tuần</b> <i>({rng})</i>",
-                  f"     ▫️ Sản lượng: <b>{vnd(w['sl'])}</b> gói",
+        lines += [f"     ▫️ Sản lượng: <b>{vnd(w['sl'])}</b> gói",
                   f"     ▫️ DT gói cước: <b>{vnd(w['dt'])} đ</b>",
                   f"     ▫️ DT dịch vụ: <b>{vnd(w['dv'])} đ</b>"]
+        if w["n"] < 7:
+            lines += [f"     <i>(report mới có số {w['n']}/7 ngày)</i>"]
     else:
-        lines += ["📊 Tuần này chưa có số liệu sản lượng, doanh thu ngày."]
+        lines += ["     <i>Chưa có số liệu trên report.</i>"]
     lines += ["", f"🔗 Xem chi tiết: {SITE}"]
     return "\n".join(lines)
 
