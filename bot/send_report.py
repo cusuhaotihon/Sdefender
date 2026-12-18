@@ -213,10 +213,10 @@ async def render_weekly():
           const open=T.filter(t=>t.status!=='Hoàn thành'),late=open.filter(t=>{const d=pdx(t.deadline);return d&&d<today});
           const risks=T.filter(t=>(t.issue||'').trim()&&!/^\\[/.test(t.issue.trim()));
           const avg=act.length?Math.round(act.reduce((a,t)=>a+(t.progress||0),0)/act.length):0;
-          const rows=(REV.T||[]).filter(r=>/^\\d{2}\\/\\d{4}$/.test(String(r[0])));const last=rows[rows.length-1]||[];const lk=(REV.T||[]).find(r=>/lũy kế/i.test(String(r[0])))||[];
+          const rows=(REV.T||[]).filter(r=>/^\\d{2}\\/\\d{4}$/.test(String(r[0])));const last=rows[rows.length-1]||[];const NN=v=>typeof v==='number'?v:(+String(v||'').replace(/[^0-9-]/g,'')||0);const yr=String(last[0]||'').slice(3);const yrows=rows.filter(r=>String(r[0]).slice(3)===yr);const lk=[0,1,8,9].reduce((o,k)=>{o[k]=yrows.reduce((a,r)=>a+(NN(r[k])),0);return o},[]);
           return {n,done:done.length,act:act.length,avg,late:late.length,risk:risks.length,
             tasks:T.map(t=>({name:t.name,progress:t.progress||0,status:t.status,deadline:t.deadline})),
-            month:String(last[0]||''),upto:String(last[12]||''),msl:last[1]||0,mdv:last[8]||0,mdt:last[9]||0,ysl:lk[1]||0,ydv:lk[8]||0,ydt:lk[9]||0};
+            month:String(last[0]||''),upto:String(last[12]||''),msl:NN(last[1]),mdv:NN(last[8]),mdt:NN(last[9]),ysl:lk[1]||0,ydv:lk[8]||0,ydt:lk[9]||0};
         }""")
         async with pg.expect_download(timeout=90000) as dl:
             await pg.evaluate("document.querySelector('#jmenu [data-g=\"a4\"]').click()")
@@ -272,7 +272,7 @@ def main():
         info = asyncio.run(render_weekly())
         wk, mon, fri = week_label()
         info["day"] = f"tuần {wk} ({mon} – {fri})"
-        log("Báo cáo tuần:", info["day"])
+        log("Báo cáo tuần:", info["day"], "· lũy kế năm SL", info.get("ysl"), "· DT", info.get("ydt"))
         cap = caption_weekly(info)
     else:
         info = asyncio.run(render())
