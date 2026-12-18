@@ -1,6 +1,6 @@
-"""Bot báo cáo sản lượng ngày VNPT S-Defender.
+"""Bot báo cáo SL-DT ngày VNPT S-Defender.
 
-Mở dashboard, xuất ảnh "Báo cáo sản lượng ngày" của ngày mới nhất trên Google Sheet
+Mở dashboard, xuất ảnh "Báo cáo SL-DT ngày" của ngày mới nhất trên Google Sheet
 rồi gửi ảnh vào nhóm Telegram qua bot.
 
 Biến môi trường:
@@ -125,7 +125,7 @@ def vnd(n):
 def caption(info):
     t, c = info["tot"], info["cums"]
     lines = [
-        f"📊 BÁO CÁO SẢN LƯỢNG NGÀY {info['day']}",
+        f"📊 BÁO CÁO SL-DT NGÀY {info['day']}",
         "Dịch vụ VNPT S-Defender",
         "",
         f"• Trong ngày: {vnd(t['sl'])} gói · DT gói cước {vnd(t['dt'])}đ",

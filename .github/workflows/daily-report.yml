@@ -1,4 +1,4 @@
-name: Bot báo cáo sản lượng ngày
+name: Bot báo cáo SL-DT ngày
 
 on:
   schedule:
