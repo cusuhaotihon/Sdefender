@@ -438,7 +438,7 @@ html:not(.ok) .page{display:none}html.ok #gate{display:none}
   <div class="card"><div class="card-head"><div class="card-title">Doanh thu gói cước theo dịch vụ &amp; tháng (triệu đồng)</div></div><div class="card-body"><div class="chart-wrap" style="height:20rem"><canvas id="rv-d"></canvas></div></div></div>
   <div class="card"><div class="card-head"><div class="card-title">Cơ cấu sản lượng theo gói</div></div><div class="card-body"><div class="chart-wrap" style="height:16rem"><canvas id="rv-g"></canvas></div><div class="legend-row" id="rv-gl"></div></div></div>
  </div>
- <div class="card"><div class="card-head"><div class="card-title">Doanh thu theo từng dịch vụ (gói cước)</div><div class="pk-ctl dv-ctl"><label class="pk-sel"><span>Kỳ</span><select id="dv-per" aria-label="Kỳ"></select></label><label class="pk-sel wk-sel" id="dv-wl"><span>Tuần</span><select id="dv-wk" aria-label="Tuần"></select></label></div></div><div class="card-body" style="padding:0"><div class="tw"><table class="dvt"><thead id="dv-head"></thead><tbody id="dv-body"></tbody></table></div></div></div>
+ <div class="card"><div class="card-head"><div class="card-title">Doanh thu theo từng dịch vụ (gói cước)</div><div class="pk-ctl dv-ctl"><label class="pk-sel"><span>Kỳ</span><select id="dv-per" aria-label="Kỳ"></select></label><label class="pk-sel wk-sel" id="dv-wl"><span>Tuần</span><select id="dv-wk" aria-label="Tuần"></select></label><label class="pk-sel wk-sel" id="dv-dl"><span>Ngày</span><select id="dv-dy" aria-label="Ngày"></select></label></div></div><div class="card-body" style="padding:0"><div class="tw"><table class="dvt"><thead id="dv-head"></thead><tbody id="dv-body"></tbody></table></div></div></div>
  <div class="card kn-card" style="margin-top:.9rem"><div class="card-head"><div class="card-title"><span><span id="kn-tt">Sản lượng</span> theo kênh bán · gói S-Defender</span> <small id="kn-range" style="font-weight:600;opacity:.75;text-transform:none;letter-spacing:0"></small></div><div class="pk-ctl"><div class="seg" id="kn-m" role="tablist"><button type="button" data-v="sl" class="on">📦 Sản lượng</button><button type="button" data-v="dt">💰 Doanh thu</button></div></div></div><div class="card-body">
   <div class="kn-grp" id="kn-grp"></div>
   <div class="kn-grid"><div><div class="kn-sub" id="kn-s1">Sản lượng lũy kế theo kênh bán</div><div class="chart-wrap" id="kn-cw" style="height:20rem"><canvas id="rv-k"></canvas></div></div>
@@ -793,18 +793,30 @@ function renderRev(){
 
 
 const FAM=n=>/SDE125/.test(n)?'SDE125':/SCAM99/.test(n)?'SCAM99':/SDE35/.test(n)?'SDE35':/SDE10/.test(n)?'SDE10':'Khác';
-let dvSel='all';
+let dvSel='all',dvDay='all';
+function dyWeeks(m,rows){const y=+m.slice(3),mo=+m.slice(0,2),dow=(new Date(y,mo-1,1).getDay()+6)%7,last=new Date(y,mo,0).getDate(),seen={};rows.forEach(r=>{const d=+String(r[0]).slice(0,2),k=Math.floor((d-1+dow)/7)+1;if(!seen[k]){const a=Math.max(1,(k-1)*7-dow+1),b=Math.min(last,k*7-dow),f=x=>String(x).padStart(2,'0')+'/'+m.slice(0,2);seen[k]={k,a:f(a),b:f(b),da:a,db:b,m}}});return Object.values(seen).sort((x,z)=>x.k-z.k)}
 function SNM(n){return String(n||'').trim().replace(/^MI_/i,'').replace(/^VCLOUD_SDEFENDER_/i,'').replace(/_/g,' ')}
 function renderDV(){const D2=REV.D;if(!D2||D2.length<3)return;const h=D2[0];
  const sl=h.map((x,i)=>({i,m:(String(x).match(/^SL (\d{2}\/\d{4})$/)||[])[1]})).filter(c=>c.m),dc=h.map((x,i)=>({i,m:(String(x).match(/^DT gói cước (\d{2}\/\d{4})/)||[])[1]})).filter(c=>c.m);
  const rows=D2.slice(1).filter(r=>!/^tổng$/i.test(r[0])&&r[0]);if(!rows.length||!dc.length)return;
  const ps=$('dv-per');if(ps){const ms=dc.map(c=>c.m);if(dvSel!=='all'&&!ms.includes(dvSel))dvSel='all';ps.innerHTML='<option value="all">Lũy kế T'+parseInt(ms[0])+'–T'+parseInt(ms[ms.length-1])+UPTO(ms[ms.length-1])+'</option>'+ms.slice().reverse().map(m=>`<option value="${m}">Tháng ${m}${UPTO(m)}</option>`).join('');ps.value=dvSel}
- $('dv-wl').style.display=dvSel==='all'?'none':'';if(dvSel!=='all')dvWk=fillWk($('dv-wk'),dvSel,dvWk);else dvWk='all';
+ const DY=(REV.DY||[]).slice(1).filter(r=>r[0]&&/^\d{2}\/\d{2}\/\d{4}$/.test(String(r[0]))),DYm=dvSel==='all'?[]:DY.filter(r=>String(r[0]).slice(3)===dvSel),hasD=DYm.length>0;
+ $('dv-wl').style.display=dvSel==='all'?'none':'';let WLd=[];
+ if(dvSel!=='all'){if(hasD){WLd=dyWeeks(dvSel,DYm);const sw=$('dv-wk');sw.innerHTML='<option value="all">Cả tháng</option>'+WLd.map(w=>`<option value="${w.k}">${wkLbl(w)}</option>`).join('');if(!WLd.some(w=>String(w.k)===String(dvWk)))dvWk='all';sw.value=dvWk}else dvWk=fillWk($('dv-wk'),dvSel,dvWk)}else dvWk='all';
+ const dsel=$('dv-dy');$('dv-dl').style.display=hasD?'':'none';
+ if(hasD){const cw=WLd.find(w=>String(w.k)===String(dvWk)),days=[...new Set(DYm.map(r=>String(r[0])))].filter(d=>!cw||(+d.slice(0,2)>=cw.da&&+d.slice(0,2)<=cw.db)).sort();if(dvDay!=='all'&&!days.includes(dvDay))dvDay='all';dsel.innerHTML='<option value="all">'+(cw?'Cả tuần':'Cả tháng')+'</option>'+days.map(d=>`<option value="${d}">${d.slice(0,5)}</option>`).join('');dsel.value=dvDay}else dvDay='all';
+ const dyAgg=(pred)=>{const o={};DY.forEach(r=>{if(!pred(String(r[0])))return;const k=String(r[1]).trim(),a=o[k]||(o[k]={sl:0,dt:0});a.sl+=+r[2]||0;a.dt+=+r[3]||0});return o};
  const iDV=h.findIndex(x=>/^DT dịch vụ lũy/.test(x)),chg=(a,b)=>b?`<span class="${a>=b?'up':'dn'}">${sgn(pc(a,b))}</span>`:'–';
  const sum=(r,cs)=>cs.reduce((a,c)=>a+(+r[c.i]||0),0);let H,V;
  if(dvSel==='all'){const lastC=dc[dc.length-1],prevC=dc[dc.length-2],T=t=>'T'+parseInt(t.m)+UPTO(t.m);
   H=['Dịch vụ','Đơn giá PB (đ)','SL lũy kế','DT gói cước lũy kế','Tỉ trọng','DT gói cước '+T(lastC),prevC?'So với '+T(prevC):'So với tháng trước','DT dịch vụ lũy kế'];
   V=r=>({sl:sum(r,sl),dt:sum(r,dc),a:+r[lastC.i]||0,b:prevC?+r[prevC.i]||0:0,dv:+r[iDV]||0})}
+ else if(hasD&&dvDay!=='all'){const ds=[...new Set(DY.map(r=>String(r[0])))].sort((a,b)=>a.slice(6)+a.slice(3,5)+a.slice(0,2)<b.slice(6)+b.slice(3,5)+b.slice(0,2)?-1:1),di=ds.indexOf(dvDay),pd=ds[di-1],cur=dyAgg(d=>d===dvDay),prv=pd?dyAgg(d=>d===pd):{},L=d=>d.slice(0,5);
+  H=['Dịch vụ','Đơn giá PB (đ)','SL ngày '+L(dvDay),'DT gói cước ngày '+L(dvDay),'Tỉ trọng',pd?'DT ngày '+L(pd):'Ngày trước','So với ngày trước','DT dịch vụ ngày '+L(dvDay)];
+  V=r=>{const k=String(r[0]).trim(),o=cur[k]||{sl:0,dt:0},b=(prv[k]||{dt:0}).dt;return{sl:o.sl,dt:o.dt,a:o.dt,b,dv:Math.round(o.sl*(+r[1]||0))}}}
+ else if(hasD&&dvWk!=='all'){const ci=WLd.findIndex(w=>String(w.k)===String(dvWk)),cw=WLd[ci],pw=WLd[ci-1],inW=(d,w)=>d.slice(3)===dvSel&&+d.slice(0,2)>=w.da&&+d.slice(0,2)<=w.db,cur=dyAgg(d=>inW(d,cw)),prv=pw?dyAgg(d=>inW(d,pw)):{},R=w=>w.a+'–'+w.b;
+  H=['Dịch vụ','Đơn giá PB (đ)','SL '+R(cw),'DT gói cước '+R(cw),'Tỉ trọng',pw?'DT tuần trước ('+R(pw)+')':'Tuần trước','So với tuần trước','DT dịch vụ '+R(cw)];
+  V=r=>{const k=String(r[0]).trim(),o=cur[k]||{sl:0,dt:0},b=(prv[k]||{dt:0}).dt;return{sl:o.sl,dt:o.dt,a:o.dt,b,dv:Math.round(o.sl*(+r[1]||0))}}}
  else if(dvWk!=='all'&&REV.W){const all=wkAll(),ci=all.findIndex(w=>w.m===dvSel&&String(w.k)===String(dvWk)),cw=all[ci],pw=all[ci-1],agg={};
   REV.W.slice(1).forEach(r=>{const id=r[1]+'#'+r[2];if(id!==cw.id&&(!pw||id!==pw.id))return;const o=agg[r[0]]||(agg[r[0]]={sl:0,dt:0,b:0});if(id===cw.id){o.sl+=(+r[7]||0);o.dt+=(+r[8]||0)}else o.b+=(+r[8]||0)});
   const R=w=>w.a+'–'+w.b;H=['Dịch vụ','Đơn giá PB (đ)','SL '+R(cw),'DT gói cước '+R(cw),'Tỉ trọng',pw?'DT tuần trước ('+R(pw)+')':'Tuần trước',pw?'So với tuần trước':'So với tuần trước','DT dịch vụ '+R(cw)];
@@ -940,8 +952,8 @@ const num=x=>{const v=parseInt(String(x==null?'':x).replace(/[^\d-]/g,''),10);re
 async function fetchTab(name,numFrom){const r=await fetch(SHEET_BASE+encodeURIComponent(name)+'&t='+Date.now(),{cache:'no-store'});if(!r.ok)throw new Error('rev');
  const rows=csvParse(await r.text()).filter(x=>(x[0]||'').trim());if(rows.length<2)throw new Error('rev');
  return rows.map((x,i)=>i===0?x.map(c=>c.trim()):x.map((c,j)=>j<numFrom?c.trim():num(c)))}
-async function chkRev(){try{const[T,P,G,M,D,K,C,PK2,WK,PP]=await Promise.all([fetchTab('DT theo tháng',1),fetchTab('DT theo tỉnh',1),fetchTab('DT theo gói',1),fetchTab('SL tỉnh theo tháng',1),fetchTab('DT theo dịch vụ',1),fetchTab('SL theo nhóm kênh',1).catch(()=>REV.K),fetchTab('SL theo kênh bán',2).catch(()=>REV.C),fetchTab('Kênh theo gói',4).catch(()=>REV.P),fetchTab('Kênh theo tuần',7).catch(()=>REV.W),fetchTab('SL gói theo tỉnh',2).catch(()=>REV.PP)]);
- const nr={T,P,G,M,D,K,C,P2:PK2,W:WK,PP};if(JSON.stringify(nr)!==JSON.stringify(REV)){REV=nr;renderRev();saveCache()}}catch(e){}}
+async function chkRev(){try{const[T,P,G,M,D,K,C,PK2,WK,PP,DY]=await Promise.all([fetchTab('DT theo tháng',1),fetchTab('DT theo tỉnh',1),fetchTab('DT theo gói',1),fetchTab('SL tỉnh theo tháng',1),fetchTab('DT theo dịch vụ',1),fetchTab('SL theo nhóm kênh',1).catch(()=>REV.K),fetchTab('SL theo kênh bán',2).catch(()=>REV.C),fetchTab('Kênh theo gói',4).catch(()=>REV.P),fetchTab('Kênh theo tuần',7).catch(()=>REV.W),fetchTab('SL gói theo tỉnh',2).catch(()=>REV.PP),fetchTab('DT theo ngày',2).catch(()=>REV.DY)]);
+ const nr={T,P,G,M,D,K,C,P2:PK2,W:WK,PP,DY};if(JSON.stringify(nr)!==JSON.stringify(REV)){REV=nr;renderRev();saveCache()}}catch(e){}}
 
 const CKEY='sd_collapsed_v1';let CS={};try{CS=JSON.parse(localStorage.getItem(CKEY))||{}}catch(e){}
 const CHEV='<svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>';
@@ -956,7 +968,7 @@ function initCollapse(){document.querySelectorAll('.card').forEach(c=>{const h=c
  if(CS[cardKey(c)])setCard(c,true,false)})}
 $('pk-m').querySelectorAll('button').forEach(b=>b.onclick=()=>{pkMet=b.dataset.v;$('pk-m').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));renderPK()});$('pk-p').onchange=e=>{pkSel=e.target.value;pkWk='all';renderPK()};$('pk-wk').onchange=e=>{pkWk=e.target.value;renderPK()};
 $('kn-m').querySelectorAll('button').forEach(b=>b.onclick=()=>{knMet=b.dataset.v;$('kn-m').querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));renderKN()});
-$('dv-per').onchange=e=>{dvSel=e.target.value;dvWk='all';renderDV()};$('dv-wk').onchange=e=>{dvWk=e.target.value;renderDV()};
+$('dv-per').onchange=e=>{dvSel=e.target.value;dvWk='all';dvDay='all';renderDV()};$('dv-wk').onchange=e=>{dvWk=e.target.value;dvDay='all';renderDV()};$('dv-dy').onchange=e=>{dvDay=e.target.value;renderDV()};
 $('pv-per').onchange=e=>{pvSel=e.target.value;renderPV()};
 $('colAll').onclick=()=>{document.querySelectorAll('.card:has(>.card-head .cbtn)').forEach(c=>setCard(c,true,true))};
 $('expAll').onclick=()=>{document.querySelectorAll('.card:has(>.card-head .cbtn)').forEach(c=>setCard(c,false,true));setTimeout(resizeCharts,30)};
