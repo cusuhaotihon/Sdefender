@@ -2,10 +2,15 @@ name: Bot báo cáo SL-DT ngày & báo cáo tuần
 
 on:
   schedule:
-    # 02:55 UTC = 09:55 giờ Việt Nam; GitHub thường chạy trễ vài phút nên tin đến khoảng 10h
+    # Báo cáo ngày: 02:55 UTC = 09:55 giờ Việt Nam (tin đến khoảng 10h).
+    # GitHub đôi khi chạy trễ hoặc bỏ lỡ lịch, nên có thêm 2 lượt dự phòng 10:20 và 10:45;
+    # lượt nào thấy ngày đó đã gửi rồi thì tự bỏ qua, không gửi trùng.
     - cron: "55 2 * * *"
-    # 09:10 UTC thứ 6 = 16:10 giờ Việt Nam: báo cáo tuần tổng hợp toàn trang (đến khoảng 16h15)
+    - cron: "20 3 * * *"
+    - cron: "45 3 * * *"
+    # Báo cáo tuần thứ 6: 09:10 UTC = 16:10 giờ Việt Nam, dự phòng 16:35
     - cron: "10 9 * * 5"
+    - cron: "35 9 * * 5"
   workflow_dispatch:
     inputs:
       mode:
@@ -46,7 +51,7 @@ jobs:
       # Nhóm nhận báo cáo hằng ngày
       CHAT_TITLE: ${{ inputs.chat_title || 'VNPT Sdefender-Tài liệu' }}
       DRY_RUN: ${{ inputs.dry_run && 'true' || 'false' }}
-      MODE: ${{ inputs.mode || (github.event.schedule == '10 9 * * 5' && 'tuan' || 'ngay') }}
+      MODE: ${{ inputs.mode || (endsWith(github.event.schedule, '* * 5') && 'tuan' || 'ngay') }}
       # Lịch tự động chỉ gửi số liệu ngày N-2; chạy tay thì lấy N-2 hoặc ngày mới nhất
       STRICT_DAY: ${{ github.event_name == 'schedule' && 'true' || 'false' }}
       FORCE: ${{ inputs.force && 'true' || 'false' }}
