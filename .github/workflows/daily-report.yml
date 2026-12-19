@@ -2,12 +2,12 @@ name: Bot báo cáo SL-DT ngày & báo cáo tuần
 
 on:
   schedule:
-    # Báo cáo ngày: 02:55 UTC = 09:55 giờ Việt Nam (tin đến khoảng 10h).
-    # GitHub đôi khi chạy trễ hoặc bỏ lỡ lịch, nên có thêm 2 lượt dự phòng 10:20 và 10:45;
-    # lượt nào thấy ngày đó đã gửi rồi thì tự bỏ qua, không gửi trùng.
-    - cron: "55 2 * * *"
-    - cron: "20 3 * * *"
-    - cron: "45 3 * * *"
+    # Báo cáo ngày ~9h30 giờ Việt Nam. Lượt chính do tác vụ hẹn giờ của Claude kích hoạt lúc 9:27
+    # (đẩy .bot-trigger/run, xem bên dưới). Lịch GitHub chỉ là dự phòng vì hay chạy trễ/bỏ lỡ:
+    # 9:30, 9:50, 10:15 — lượt nào thấy ngày đó đã gửi rồi thì tự bỏ qua, không gửi trùng.
+    - cron: "30 2 * * *"
+    - cron: "50 2 * * *"
+    - cron: "15 3 * * *"
     # Báo cáo tuần thứ 6: 09:10 UTC = 16:10 giờ Việt Nam, dự phòng 16:35
     - cron: "10 9 * * 5"
     - cron: "35 9 * * 5"
