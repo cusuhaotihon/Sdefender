@@ -142,7 +142,7 @@ async def render():
         )
         if info["day"] != info["want"]:
             if STRICT:
-                log(f"Chưa có số liệu ngày {info['want']} (N-2) trên Google Sheet nên hôm nay chưa gửi. Ngày mới nhất đang có: {info['day']}.")
+                log(f"Chưa có số liệu ngày {info['want']} (N-2) trên report nên hôm nay chưa gửi (cần đăng nhập report lấy số). Ngày mới nhất đang có: {info['day']}.")
                 await b.close()
                 return None
             log(f"Chưa có số liệu ngày {info['want']}, dùng ngày mới nhất đang có: {info['day']}.")
@@ -163,9 +163,12 @@ def target_day():
 
 
 def is_weekend():
+    """Dùng sheet dự phòng khi ngày gửi là T7/CN, hoặc khi ngày số liệu (N-2) rơi vào T7/CN
+    (thứ 2 gửi số thứ 7, thứ 3 gửi số chủ nhật)."""
     from datetime import datetime, timedelta, timezone
 
-    return datetime.now(timezone(timedelta(hours=7))).weekday() >= 5
+    now = datetime.now(timezone(timedelta(hours=7)))
+    return now.weekday() >= 5 or (now - timedelta(days=2)).weekday() >= 5
 
 
 def vnd(n):
