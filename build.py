@@ -414,6 +414,33 @@ html:not(.ok) .page{display:none}html.ok #gate{display:none}
 .gbox button:hover{filter:brightness(1.05)}.gerr{min-height:1.1rem;margin-top:.6rem;font-size:.8rem;font-weight:600;color:#b91c1c}
 .gbox.shake{animation:gsh .35s}@keyframes gsh{25%{transform:translateX(-7px)}50%{transform:translateX(7px)}75%{transform:translateX(-4px)}}
 .gbox .mark{margin:.9rem 0 0}
+
+/* ---- Hướng dẫn lần đầu ---- */
+#tour{position:fixed;inset:0;z-index:9000;pointer-events:none;display:none}
+#tour.on{display:block}
+#tour .t-catch{position:fixed;inset:0;pointer-events:auto;background:transparent}
+#tour .t-hole{position:fixed;border-radius:1rem;box-shadow:0 0 0 9999px rgba(15,23,42,.58);transition:all .35s cubic-bezier(.2,.8,.2,1);pointer-events:none;outline:3px solid #fbbf24;outline-offset:3px}
+#tour .t-hole.none{left:50%!important;top:42%!important;width:0!important;height:0!important;outline:none}
+#tour .t-box{position:fixed;width:min(23rem,calc(100vw - 1.5rem));background:#fffdf7;border:1px solid #fde4b0;border-radius:1.25rem;box-shadow:0 24px 50px -16px rgba(15,23,42,.45);padding:1rem 1.05rem .85rem;pointer-events:auto;transition:top .35s cubic-bezier(.2,.8,.2,1),left .35s cubic-bezier(.2,.8,.2,1),opacity .2s;font-size:.88rem;color:#1e293b}
+#tour .t-box::before{content:'';position:absolute;width:14px;height:14px;background:#fffdf7;border-left:1px solid #fde4b0;border-top:1px solid #fde4b0;transform:rotate(45deg);left:var(--ax,50%);margin-left:-7px;display:var(--ad,none)}
+#tour .t-box.up::before{top:-8px}#tour .t-box.dn::before{bottom:-8px;transform:rotate(225deg)}
+#tour .t-top{display:flex;align-items:center;gap:.5rem;margin-bottom:.45rem;font-size:.72rem;font-weight:700;color:#94a3b8}
+#tour .t-dots{display:flex;gap:4px}#tour .t-dots i{width:6px;height:6px;border-radius:9px;background:#fde7b0;transition:all .25s}#tour .t-dots i.on{width:18px;background:#f59e0b}#tour .t-dots i.dn{background:#fbbf24}
+#tour .t-row{display:flex;gap:.75rem;align-items:flex-start}
+#tour .t-mas{flex:0 0 3.3rem;width:3.3rem;height:3.3rem;border-radius:1rem;background:linear-gradient(160deg,#fff,#e3edff);box-shadow:0 6px 14px -6px rgba(37,99,235,.45),inset 0 0 0 2px #fff;padding:.28rem;animation:chBob 3.4s ease-in-out infinite}
+#tour .t-mas svg{width:100%;height:100%;overflow:visible}
+#tour h4{margin:.05rem 0 .3rem;font-size:1.02rem;font-weight:800;color:#1e3a8a}
+#tour p{margin:0;line-height:1.5;color:#334155}
+#tour .t-act{display:flex;align-items:center;gap:.45rem;margin-top:.85rem}
+#tour .t-skip{background:none;border:0;color:#64748b;font:inherit;font-size:.8rem;font-weight:600;cursor:pointer;padding:.3rem .2rem;margin-right:auto}
+#tour .t-prev,#tour .t-next{font:inherit;font-weight:800;border-radius:.8rem;cursor:pointer;padding:.48rem .9rem;font-size:.85rem}
+#tour .t-prev{background:#fff;border:1.5px solid #fcd34d;color:#b45309}
+#tour .t-next{background:linear-gradient(180deg,#fbbf24,#f59e0b);border:0;color:#fff;box-shadow:0 4px 0 #d97706;text-shadow:0 1px 0 rgba(0,0,0,.12)}
+#tour .t-next:active{transform:translateY(2px);box-shadow:0 2px 0 #d97706}
+#tour .t-prev[hidden]{display:none}
+html.touring #st-tip{display:none!important}
+@media(max-width:640px){#tour .t-box{left:.75rem!important;right:.75rem;width:auto;font-size:.84rem}#tour .t-mas{flex-basis:2.8rem;width:2.8rem;height:2.8rem}}
+@media(prefers-reduced-motion:reduce){#tour .t-hole,#tour .t-box{transition:none}#tour .t-mas{animation:none}}
 </style><script>try{if(localStorage.getItem('sd_gate_v2')==='9f7f7b7bc9dca3b1115a783cc90f390847c2767a117a3b33d6527812803b2a68')document.documentElement.classList.add('ok')}catch(e){}</script></head><body><div id="gate"><form class="gbox" id="gform" autocomplete="off"><div class="logo">SDF</div><h1>Xác thực truy cập</h1><p>Trả lời câu hỏi để xem dashboard</p><label for="gans">Đây là báo cáo dịch vụ gì?</label><input id="gans" type="text" placeholder="Nhập tên dịch vụ…" autocomplete="off" autocapitalize="off" spellcheck="false"><button type="submit" id="gok">Vào xem</button><div class="gerr" id="gerr"></div><div class="mark">Made by <b>cusuhao</b></div></form></div>
 <div class="page">
 
@@ -507,13 +534,14 @@ html:not(.ok) .page{display:none}html.ok #gate{display:none}
 <div class="st-menu" id="st-menu" role="menu"><div class="st-h">Chọn chế độ xem</div>
 <button type="button" data-v="rv" role="menuitem"><span class="st-ic" style="background:#fff1e6">💰</span><span><b>Doanh thu &amp; sản lượng</b><small>Chỉ xem số liệu kinh doanh</small></span></button>
 <button type="button" data-v="pr" role="menuitem"><span class="st-ic" style="background:#e9f8ef">📋</span><span><b>Tiến độ công việc</b><small>Chỉ xem đầu việc &amp; tiến độ</small></span></button>
-<button type="button" data-v="all" role="menuitem"><span class="st-ic" style="background:#eef4ff">✨</span><span><b>Xem tất cả</b><small>Doanh thu trước, tiến độ sau</small></span></button></div>
+<button type="button" data-v="all" role="menuitem"><span class="st-ic" style="background:#eef4ff">✨</span><span><b>Xem tất cả</b><small>Doanh thu trước, tiến độ sau</small></span></button><button type="button" id="st-tour" role="menuitem" style="margin-top:.25rem;border-top:1px dashed #fde4b0;border-radius:0 0 .8rem .8rem"><span class="st-ic" style="background:#fdf2f8">🧭</span><span><b>Xem hướng dẫn</b><small>Đi một vòng giới thiệu các mục</small></span></button></div>
 <button type="button" class="st-btn" id="st-btn" aria-label="Chọn chế độ xem" aria-haspopup="menu"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><radialGradient id="stg" cx="42%" cy="38%" r="70%"><stop offset="0" stop-color="#fff8c2"/><stop offset=".45" stop-color="#ffd84a"/><stop offset="1" stop-color="#f6a723"/></radialGradient></defs>
 <g class="st-body"><path d="M50.0 17.0 L66.5 33.3 L87.1 43.9 L76.6 64.7 L72.9 87.6 L50.0 84.0 L27.1 87.6 L23.4 64.7 L12.9 43.9 L33.5 33.3 Z" fill="#e8920f" stroke="#e8920f" stroke-width="19" stroke-linejoin="round"/><path d="M50.0 17.0 L66.5 33.3 L87.1 43.9 L76.6 64.7 L72.9 87.6 L50.0 84.0 L27.1 87.6 L23.4 64.7 L12.9 43.9 L33.5 33.3 Z" fill="url(#stg)" stroke="url(#stg)" stroke-width="14" stroke-linejoin="round"/>
 <ellipse cx="40" cy="44" rx="9" ry="5" fill="#fff" opacity=".55" transform="rotate(-25 40 44)"/>
 <ellipse cx="33.5" cy="65.5" rx="5.6" ry="3.4" fill="#ff8fab" opacity=".6"/><ellipse cx="66.5" cy="65.5" rx="5.6" ry="3.4" fill="#ff8fab" opacity=".6"/>
 <g class="st-eyes"><ellipse cx="41.5" cy="57" rx="4.8" ry="6.4" fill="#3a2414"/><ellipse cx="58.5" cy="57" rx="4.8" ry="6.4" fill="#3a2414"/><circle cx="43.3" cy="54.2" r="2" fill="#fff"/><circle cx="60.3" cy="54.2" r="2" fill="#fff"/><circle cx="40.4" cy="59.6" r=".9" fill="#fff" opacity=".8"/><circle cx="57.4" cy="59.6" r=".9" fill="#fff" opacity=".8"/></g>
 <path d="M46 66.5 Q50 70.5 54 66.5" fill="none" stroke="#3a2414" stroke-width="2.2" stroke-linecap="round"/></g></svg></button></div>
+<div id="tour" aria-live="polite"><div class="t-catch"></div><div class="t-hole none"></div><div class="t-box" role="dialog" aria-label="Hướng dẫn sử dụng"><div class="t-top"><span class="t-n"></span><span class="t-dots"></span></div><div class="t-row"><div class="t-mas"></div><div><h4 class="t-h"></h4><p class="t-p"></p></div></div><div class="t-act"><button type="button" class="t-skip">Bỏ qua</button><button type="button" class="t-prev" aria-label="Quay lại">←</button><button type="button" class="t-next">Tiếp →</button></div></div></div>
 <script>
 let D=__DATA__;
 let REV=__REV__;
@@ -1166,7 +1194,7 @@ render();renderRev();initCollapse();check();checkVer();chkRev();setInterval(chec
  menu.querySelectorAll('button').forEach(b=>b.onclick=e=>{e.stopPropagation();set(b.dataset.v,true);menu.classList.remove('on')});
  document.addEventListener('click',e=>{if(!menu.contains(e.target))menu.classList.remove('on')});
  document.addEventListener('keydown',e=>{if(e.key==='Escape')menu.classList.remove('on')});
- const showTip=()=>{if(!H.classList.contains('ok'))return setTimeout(showTip,800);if(menu.classList.contains('on'))return;tip.classList.add('on');setTimeout(()=>tip.classList.remove('on'),5000)};setTimeout(showTip,1500);
+ const showTip=()=>{if(!H.classList.contains('ok')||H.classList.contains('touring'))return setTimeout(showTip,1500);if(menu.classList.contains('on'))return;tip.classList.add('on');setTimeout(()=>tip.classList.remove('on'),5000)};setTimeout(showTip,1500);
 })();
 
 (function(){const cv=document.createElement('canvas');cv.id='bgfx';cv.setAttribute('aria-hidden','true');document.body.prepend(cv);
@@ -1191,6 +1219,54 @@ render();renderRev();initCollapse();check();checkVer();chkRev();setInterval(chec
   ctx.globalAlpha=1}
  let to;addEventListener('resize',()=>{clearTimeout(to);to=setTimeout(setup,150)});RM.addEventListener&&RM.addEventListener('change',setup);
  setup();requestAnimationFrame(frame);
+})();
+
+/* ---- Hướng dẫn lần đầu (nhân vật SDF) ---- */
+(function(){const H=document.documentElement,K='sd_tour_v1',T=$('tour');if(!T)return;
+ const box=T.querySelector('.t-box'),hole=T.querySelector('.t-hole'),nEl=T.querySelector('.t-n'),dots=T.querySelector('.t-dots'),hEl=T.querySelector('.t-h'),pEl=T.querySelector('.t-p'),prev=T.querySelector('.t-prev'),next=T.querySelector('.t-next'),skip=T.querySelector('.t-skip');
+ const lg=document.querySelector('.chibi-logo svg');if(lg)T.querySelector('.t-mas').appendChild(lg.cloneNode(true));
+ const S=[
+  {h:'Chào bạn! 👋',p:'Tớ là SDF – bạn đồng hành của dashboard VNPT S-Defender. Đi một vòng với tớ chưa tới 1 phút để biết mỗi mục dùng làm gì nhé!'},
+  {t:'.topbar .tb-pills',h:'Thông tin báo cáo',p:'Người phụ trách, tuần báo cáo, đơn vị và trạng thái chung. Dòng chấm xanh cho biết lần cuối đồng bộ số liệu từ Google Sheet.'},
+  {t:'#jpg',h:'Xuất ảnh JPG',p:'Chọn phần muốn chụp thành ảnh: báo cáo tuần A4, tổng quan, doanh thu, tiến độ… để gửi nhanh qua Zalo/Telegram.'},
+  {t:'#rld',h:'Tải lại',p:'Lấy ngay số liệu mới nhất. Khi có phiên bản web mới, nút này cũng tự cập nhật giúp bạn.'},
+  {t:'#pdf',h:'Xuất PDF',p:'Lưu toàn bộ dashboard thành file PDF để in hoặc đính kèm email.'},
+  {t:'.tabs',h:'Thanh mục',p:'Bấm để nhảy nhanh tới từng phần: Tổng quan, Doanh thu, Báo cáo ngày, Báo cáo tuần… Trên điện thoại thì vuốt ngang để xem thêm.'},
+  {t:'#rv-kpis',fb:'#g-rv',h:'Sản lượng & doanh thu',p:'Các ô số chính: doanh thu gói cước, sản lượng lũy kế và tháng hiện tại, kèm so sánh với tháng trước.'},
+  {t:'#dr-card',h:'Báo cáo SL-DT ngày',p:'Chọn ngày để xem sản lượng, doanh thu từng gói, cộng dồn tháng và năm. Nút JPG xuất ảnh báo cáo ngày.'},
+  {t:'#tab-wk',h:'Báo cáo tuần',p:'Một chạm là có ảnh A4 tổng hợp cả trang: tiến độ công việc và biểu đồ doanh thu, sản lượng.'},
+  {t:'#kpis',fb:'#g-pr',h:'Tiến độ công việc',p:'Số đầu việc hoàn thành, đang triển khai, rủi ro và tỉ lệ hoàn thành. Kéo xuống dưới để xem tiến độ từng việc.'},
+  {t:'#g-dt .card-head',h:'Danh sách chi tiết',p:'Bấm “Hiện” để mở bảng đầy đủ: phụ trách, deadline và kết quả của từng đầu việc.'},
+  {t:'#st-btn',h:'Ngôi sao chế độ xem ⭐',p:'Chạm vào ngôi sao để chọn chỉ xem doanh thu, chỉ xem tiến độ hoặc xem tất cả. Muốn xem lại hướng dẫn này thì cũng bấm vào đây nhé!'},
+  {h:'Sẵn sàng rồi! 🎉',p:'Vậy là xong một vòng. Chúc bạn làm việc hiệu quả với S-Defender!'}];
+ let L=[],k=0,on=false;
+ const vis=el=>{if(!el)return false;const r=el.getBoundingClientRect();return r.width>0&&r.height>0&&getComputedStyle(el).visibility!=='hidden'};
+ const pick=s=>{if(!s.t)return null;let el=document.querySelector(s.t);if(!vis(el)&&s.fb)el=document.querySelector(s.fb);return vis(el)?el:null};
+ function place(){if(!on)return;const s=L[k],el=s.el,vw=innerWidth,vh=innerHeight,pad=8,m=window.matchMedia('(max-width:640px)').matches;
+  box.classList.remove('up','dn');box.style.setProperty('--ad','none');
+  if(!el){hole.classList.add('none');const bw=box.offsetWidth,bh=box.offsetHeight;box.style.left=Math.max(12,(vw-bw)/2)+'px';box.style.top=Math.max(12,(vh-bh)/2)+'px';return}
+  hole.classList.remove('none');const r=el.getBoundingClientRect();const top=Math.max(6,r.top-pad),bot=Math.min(vh-6,r.bottom+pad,top+Math.max(120,vh*.5));
+  const lft=Math.max(6,r.left-pad),rgt=Math.min(vw-6,r.right+pad);
+  Object.assign(hole.style,{left:lft+'px',top:top+'px',width:(rgt-lft)+'px',height:Math.max(0,bot-top)+'px'});
+  const bw=box.offsetWidth,bh=box.offsetHeight,gap=14;let y,cls;
+  if(bot+gap+bh<vh-8){y=bot+gap;cls='up'}else if(top-gap-bh>8){y=top-gap-bh;cls='dn'}else{y=vh-bh-12;cls=''}
+  const cx=(lft+rgt)/2;let x=m?12:Math.min(vw-bw-12,Math.max(12,cx-bw/2));
+  box.style.left=x+'px';box.style.top=y+'px';if(cls){box.classList.add(cls);box.style.setProperty('--ad','block');box.style.setProperty('--ax',Math.min(bw-22,Math.max(22,cx-x))+'px')}}
+ function go(i){k=Math.max(0,Math.min(L.length-1,i));const s=L[k];
+  nEl.textContent=(k+1)+'/'+L.length;dots.innerHTML=L.map((_,j)=>'<i class="'+(j===k?'on':j<k?'dn':'')+'"></i>').join('');
+  hEl.textContent=s.h;pEl.textContent=s.p;prev.hidden=k===0;next.textContent=k===L.length-1?'Bắt đầu thôi!':'Tiếp →';skip.style.visibility=k===L.length-1?'hidden':'visible';
+  if(s.el){const r=s.el.getBoundingClientRect();if(r.top<70||r.bottom>innerHeight-220){const y=scrollY+r.top-Math.max(80,(innerHeight-Math.min(r.height,innerHeight*.5))/2-90);window.scrollTo({top:Math.max(0,y),behavior:'smooth'});setTimeout(place,420)}}
+  place();setTimeout(place,60);next.focus({preventScroll:true})}
+ function start(){if(on)return;$('st-menu')&&$('st-menu').classList.remove('on');L=S.map(s=>Object.assign({},s,{el:pick(s)})).filter(s=>!s.t||s.el);if(!L.length)return;on=true;H.classList.add('touring');T.classList.add('on');go(0)}
+ function end(){on=false;T.classList.remove('on');H.classList.remove('touring');try{localStorage.setItem(K,'1')}catch(e){}}
+ next.onclick=()=>{k>=L.length-1?end():go(k+1)};prev.onclick=()=>go(k-1);skip.onclick=end;
+ T.querySelector('.t-catch').onclick=()=>{box.animate([{transform:'scale(1)'},{transform:'scale(1.03)'},{transform:'scale(1)'}],{duration:220})};
+ document.addEventListener('keydown',e=>{if(!on)return;if(e.key==='Escape')end();else if(e.key==='ArrowRight'||e.key==='Enter'){e.preventDefault();next.click()}else if(e.key==='ArrowLeft'&&k>0)go(k-1)});
+ addEventListener('resize',()=>place());addEventListener('scroll',()=>{if(on)requestAnimationFrame(place)},{passive:true});
+ window.sdTour=start;
+ const tb=$('st-tour');if(tb)tb.onclick=e=>{e.stopPropagation();$('st-menu').classList.remove('on');setTimeout(start,150)};
+ const auto=()=>{let seen=false;try{seen=!!localStorage.getItem(K)}catch(e){}if(seen)return;if(!H.classList.contains('ok'))return setTimeout(auto,800);setTimeout(start,1200)};
+ if(!/[?&](bot|notour)=/.test(location.search))auto();
 })();
 </script></body></html>'''
 import time
