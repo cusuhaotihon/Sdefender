@@ -136,13 +136,15 @@ async def render():
         await pg.evaluate("chkRev()")  # lấy số liệu mới nhất trực tiếp từ Google Sheet
         await pg.wait_for_function("(()=>{const d=drData();return !!(d&&d.days&&d.days.length)})()", timeout=60000)
         # Ngày gửi là thứ 7/CN: được dùng số liệu sheet dự phòng (giá niêm yết) khi report chưa có ngày N-2
-        await pg.evaluate("(w)=>{window.DR_NODX=!w}", is_weekend() or not STRICT)
+        # Số report được ưu tiên; ngày nào report chưa có (chưa đăng nhập lấy số trước giờ gửi)
+        # thì lấy từ sheet dự phòng, khi có số report thì web tự cập nhật lại theo report.
+        await pg.evaluate("()=>{window.DR_NODX=false}")
         info = await pg.evaluate(
             "(t)=>{drDay=t;renderDR();const d=drData();return {day:drDay,want:t,tot:d.tot,cums:d.cums}}", target_day()
         )
         if info["day"] != info["want"]:
             if STRICT:
-                log(f"Chưa có số liệu ngày {info['want']} (N-2) trên report nên hôm nay chưa gửi (cần đăng nhập report lấy số). Ngày mới nhất đang có: {info['day']}.")
+                log(f"Chưa có số liệu ngày {info['want']} (N-2) trên report lẫn sheet dự phòng nên hôm nay chưa gửi. Ngày mới nhất đang có: {info['day']}.")
                 await b.close()
                 return None
             log(f"Chưa có số liệu ngày {info['want']}, dùng ngày mới nhất đang có: {info['day']}.")
