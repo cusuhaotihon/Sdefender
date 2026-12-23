@@ -188,7 +188,8 @@ def tb_block(tb):
     return [f"👥 <b>Tình trạng thuê bao tháng {tb['m']}</b>{note}",
             f"     ▫️ TB active: <b>{vnd(tb['cuoi'])}</b> · PTM: <b>{vnd(tb['ptm'])}</b>",
             f"     ▫️ Tỷ lệ gia hạn: <b>{pct(tb.get('rgh'))}</b> · rời gói: <b>{pct(tb.get('roi'))}</b>",
-            f"     ▫️ Hủy PTM 7 ngày: <b>{pct(tb.get('r7'))}</b> · 30 ngày: <b>{pct(tb.get('r30'))}</b>"]
+            f"     ▫️ Hủy PTM 7 ngày: <b>{pct(tb.get('r7'))}</b> · 30 ngày: <b>{pct(tb.get('r30'))}</b>",
+            f"     ▫️ MAU: <b>{vnd(tb.get('mau') or 0)}</b> · tỷ lệ MAU: <b>{pct(tb.get('rmau'))}</b>"]
 
 
 def caption(info):
