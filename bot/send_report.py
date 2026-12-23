@@ -184,7 +184,7 @@ def pct(v):
 def tb_block(tb):
     if not tb:
         return []
-    note = " <i>(đến nay, IT cấp)</i>" if tb.get("partial") else " <i>(IT cấp)</i>"
+    note = " <i>(đến nay)</i>" if tb.get("partial") else ""
     return [f"👥 <b>Tình trạng thuê bao tháng {tb['m']}</b>{note}",
             f"     ▫️ TB active: <b>{vnd(tb['cuoi'])}</b> · PTM: <b>{vnd(tb['ptm'])}</b>",
             f"     ▫️ Tỷ lệ gia hạn: <b>{pct(tb.get('rgh'))}</b> · rời gói: <b>{pct(tb.get('roi'))}</b>",
