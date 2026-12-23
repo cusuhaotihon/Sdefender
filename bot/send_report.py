@@ -140,7 +140,7 @@ async def render():
         # thì lấy từ sheet dự phòng, khi có số report thì web tự cập nhật lại theo report.
         await pg.evaluate("()=>{window.DR_NODX=false}")
         info = await pg.evaluate(
-            "(t)=>{drDay=t;renderDR();const d=drData();return {day:drDay,want:t,tot:d.tot,cums:d.cums}}", target_day()
+            "(t)=>{drDay=t;renderDR();const d=drData();let tb=null;try{tb=tbSum()}catch(e){}return {day:drDay,want:t,tot:d.tot,cums:d.cums,tb}}", target_day()
         )
         if info["day"] != info["want"]:
             if STRICT:
@@ -177,6 +177,20 @@ def vnd(n):
     return f"{int(round(n)):,}".replace(",", ".")
 
 
+def pct(v):
+    return "–" if v is None else f"{v*100:.1f}%".replace(".", ",")
+
+
+def tb_block(tb):
+    if not tb:
+        return []
+    note = " <i>(đến nay, IT cấp)</i>" if tb.get("partial") else " <i>(IT cấp)</i>"
+    return [f"👥 <b>Tình trạng thuê bao tháng {tb['m']}</b>{note}",
+            f"     ▫️ TB active: <b>{vnd(tb['cuoi'])}</b> · PTM: <b>{vnd(tb['ptm'])}</b>",
+            f"     ▫️ Tỷ lệ gia hạn: <b>{pct(tb.get('rgh'))}</b> · rời gói: <b>{pct(tb.get('roi'))}</b>",
+            f"     ▫️ Hủy PTM 7 ngày: <b>{pct(tb.get('r7'))}</b> · 30 ngày: <b>{pct(tb.get('r30'))}</b>"]
+
+
 def caption(info):
     """Nội dung tin nhắn (HTML của Telegram)."""
     t, c = info["tot"], info["cums"]
@@ -196,6 +210,8 @@ def caption(info):
         lines += [""] + block("🔸", f"Lũy kế tháng {int(day[3:5])}", f" <i>(đến {day[:5]})</i>", c[0])
     if len(c) > 1:
         lines += [""] + block("📈", f"Lũy kế năm {day[6:]}", f" <i>(đến {day[:5]})</i>", c[1])
+    if info.get("tb"):
+        lines += [""] + tb_block(info["tb"])
     lines += ["", f"🔗 Xem chi tiết: {SITE}"]
     return "\n".join(lines)
 
@@ -230,6 +246,7 @@ async def render_weekly():
               const ds=d0.days.filter(d=>k(d)>=lo&&k(d)<=hi);a.n=ds.length;a.have=ds;
               ds.forEach(d=>{drDay=d;const t=drData().tot;a.sl+=t.sl;a.dt+=t.dt;a.dv+=t.dv});drDay=keep;return a})(),
             tasks:T.map(t=>({name:t.name,progress:t.progress||0,status:t.status,deadline:t.deadline})),
+            tb:(()=>{try{return tbSum()}catch(e){return null}})(),
             month:String(last[0]||''),upto:String(last[12]||''),msl:NN(last[1]),mdv:NN(last[8]),mdt:NN(last[9]),ysl:lk[1]||0,ydv:lk[8]||0,ydt:lk[9]||0};
         }""")
         async with pg.expect_download(timeout=90000) as dl:
@@ -269,6 +286,8 @@ def caption_weekly(info):
             lines += [f"     <i>(report mới có số {w['n']}/7 ngày)</i>"]
     else:
         lines += ["     <i>Chưa có số liệu trên report.</i>"]
+    if info.get("tb"):
+        lines += [""] + tb_block(info["tb"])
     lines += ["", f"🔗 Xem chi tiết: {SITE}"]
     return "\n".join(lines)
 
