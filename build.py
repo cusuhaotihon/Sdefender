@@ -1158,9 +1158,9 @@ async function rpJpg(m){const b=$(m.btn),lb=b.querySelector('span'),o0=lb.textCo
  const a=document.createElement('a');a.download=m.file;a.href=cv.toDataURL('image/jpeg',.95);document.body.appendChild(a);a.click();a.remove()
  }catch(e){alert('Không tạo được ảnh, vui lòng thử lại.')}b.disabled=false;lb.textContent=o0}
 
-function drModel(){const d=drData();if(!d)return null;const tp=(()=>{try{return tbPkg(drDay)}catch(e){return null}})();return{btn:'dr-jpg',title:'BÁO CÁO SL-DT NGÀY '+drDay,list:d.list,file:'SDF-bao-cao-SL-DT-ngay-'+drDay.split('/').reverse().join('-')+'.jpg',
- tail:[{c:['','Tổng',nf(d.tot.sl),nf(d.tot.dt),nf(d.tot.dv)],tot:1}].concat(d.cums.map(c=>({c:['',c.ls+c.up,nf(c.sl),nf(c.dt),nf(c.dv)],cum:1}))),
- l1:'',t2:false&&tp?{title:'SỐ LIỆU IT CẤP · TÌNH TRẠNG THUÊ BAO THÁNG '+tp._m+(tp._m===drDay.slice(3)?' (ĐẾN NAY)':''),hd:['STT','Gói cước','TB active','Gia hạn','Rời gói','Hủy PTM 7N','MAU'],rows:d.list.map((r,i)=>[String(i+1),r.name].concat(tbCells(tp[r.name]))),tot:['','Tổng'].concat(tbCells(tp._t))}:null}}
+function drModel(){const d=drData();if(!d)return null;const tp=(()=>{try{return tbPkg(drDay)}catch(e){return null}})();d.list=d.list.map(r=>Object.assign({},r,tp?{ext:tbCells(tp[r.name])}:{}));return{btn:'dr-jpg',title:'BÁO CÁO SL-DT NGÀY '+drDay,list:d.list,file:'SDF-bao-cao-SL-DT-ngay-'+drDay.split('/').reverse().join('-')+'.jpg',
+ tail:[{c:['','Tổng',nf(d.tot.sl),nf(d.tot.dt),nf(d.tot.dv)].concat(tp?tbCells(tp._t):[]),tot:1}].concat(d.cums.map(c=>({c:['',c.ls+c.up,nf(c.sl),nf(c.dt),nf(c.dv)].concat(tp?['','','','','']:[]),cum:1}))),
+ tbh:tp?['TB active','Gia hạn','Rời gói','Hủy PTM 7N','MAU']:null,tbg:tp?'THUÊ BAO T'+parseInt(tp._m)+(tp._m===drDay.slice(3)?' (ĐẾN NAY)':''):''}}
 function drJpg(){const m=drModel();if(m)return rpJpg(m)}
 
 $('dr-jpg').onclick=e=>{e.stopPropagation();drJpg()};$('dr-day').onchange=e=>{drDay=e.target.value;renderDR()};
