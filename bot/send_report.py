@@ -211,8 +211,6 @@ def caption(info):
         lines += [""] + block("🔸", f"Lũy kế tháng {int(day[3:5])}", f" <i>(đến {day[:5]})</i>", c[0])
     if len(c) > 1:
         lines += [""] + block("📈", f"Lũy kế năm {day[6:]}", f" <i>(đến {day[:5]})</i>", c[1])
-    if info.get("tb"):
-        lines += [""] + tb_block(info["tb"])
     lines += ["", f"🔗 Xem chi tiết: {SITE}"]
     return "\n".join(lines)
 
